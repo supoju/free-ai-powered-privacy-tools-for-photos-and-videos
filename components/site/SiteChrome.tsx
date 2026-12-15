@@ -1,14 +1,18 @@
+"use client";
 import { Header, Footer } from "../Layout";
-import { AccountArea } from "../AccountArea";
+import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig, Route } from "@/lib/site-config";
 export function SiteHeader({
   config,
-  route,
+  currentPath,
 }: {
   config: SiteConfig;
-  route: Route;
+  route?: Route;
+  currentPath?: string;
 }) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname;
   const u = uiStringsFor(config.language);
   return (
     <>
@@ -28,12 +32,11 @@ export function SiteHeader({
           <a
             key={l.href}
             href={l.href}
-            aria-current={route.path === l.href ? "page" : undefined}
+            aria-current={path?.replace(/\/$/, "") === l.href.replace(/\/$/, "") ? "page" : undefined}
           >
             {l.label}
           </a>
         ))}
-        actions={<AccountArea />}
         menuLabel={u.bfMenu}
       />
     </>

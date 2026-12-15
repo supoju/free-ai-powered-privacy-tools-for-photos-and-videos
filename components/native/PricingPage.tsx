@@ -76,7 +76,7 @@ export default function PricingPage({
                 </table>
               </div>
             ) : null}
-            {s.id === "faq" && c.faq ? <Faq items={c.faq} /> : null}
+            {s.id === "faq" && c.faq ? <div className="bf-answers"><Faq items={c.faq} /></div> : null}
           </Section>
         ))}
       </main>

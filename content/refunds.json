@@ -8,17 +8,17 @@
     {
       "id": "cancel",
       "title": "Stop your subscription",
-      "body": "Before your next renewal, [send a cancellation request](/contact/) with your account email and plan name. Ask for confirmation of the last day of paid access."
+      "body": "[Contact support](/contact/) before renewal with the email and plan name on your receipt. Ask when access ends. The [single-photo editor](/) remains free."
     },
     {
       "id": "review",
       "title": "Request a refund",
-      "body": "Identify the transaction by date, amount and receipt reference. Explain what went wrong, such as a duplicate payment or missing access to the [plan you purchased](/pricing/)."
+      "body": "Include the date, amount and receipt reference for the charge. Describe the issue, such as a duplicate payment or missing access to the [plan](/pricing/). Keep your photos private."
     },
     {
       "id": "outcome",
       "title": "How requests are resolved",
-      "body": "If a paid service can’t be delivered, you’ll receive a refund for the undelivered purchase. Other requests are reviewed individually, subject to your rights under applicable law."
+      "body": "If we can’t deliver a paid service, we’ll refund the undelivered purchase. We review other requests individually. Your rights under applicable law still apply."
     }
   ],
   "schema": {

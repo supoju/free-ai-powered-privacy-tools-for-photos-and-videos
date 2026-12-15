@@ -3,14 +3,7 @@
   "description": "Use the account you paid with to access your Blur Face subscription. Find help if your plan is missing.",
   "h1": "Sign in to Blur Face",
   "heroText": "Use the Google account you chose at checkout to access your subscription.",
-  "ctas": [
-    {
-      "label": "Sign in with Google",
-      "href": "/login/",
-      "primary": true,
-      "action": "google_login"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "missing",

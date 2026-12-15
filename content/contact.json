@@ -8,17 +8,17 @@
     {
       "id": "photo",
       "title": "Photo problems and suggestions",
-      "body": "For a wrong result, describe the file type, browser, expected coverage and what appeared in the PNG. For a feature request, explain what you couldn’t do in the [free photo editor](/)."
+      "body": "Tell us your browser and file type. Did a mask miss a face in the [free photo editor](/), or did the downloaded PNG look different from the review? Describe what you expected to see."
     },
     {
       "id": "billing",
       "title": "Payments and plans",
-      "body": "Include the plan, payment date and receipt reference, if available. For a disputed payment, see [refunds and cancellation](/refunds/)."
+      "body": "For a billing question, include the plan name, payment date and receipt reference if available. See [refunds and cancellation](/refunds/) for disputes."
     },
     {
       "id": "data",
       "title": "Privacy and deletion",
-      "body": "Specify the account or message you want reviewed or deleted. Support can’t recover a picture you edited locally or remove copies you posted elsewhere."
+      "body": "Identify the support message or account you want us to review or delete. We can’t recover a local photo or remove copies you shared elsewhere."
     }
   ],
   "schema": {

@@ -8,34 +8,6 @@
       "label": "Review a photo for free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Subscribe to Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Subscribe to Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly"
-    },
-    {
-      "label": "Subscribe to Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Subscribe to Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly"
     }
   ],
   "sections": [

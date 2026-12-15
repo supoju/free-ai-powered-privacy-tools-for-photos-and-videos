@@ -99,6 +99,19 @@ export default function Editor({ u }: { u: UiStrings }) {
           fail();
           return;
         }
+        if(data.tile){
+          try {
+            const {x,y,width,height,scale,size}=data.tile;
+            const tile=document.createElement('canvas');
+            tile.width=tile.height=size;
+            const ctx=tile.getContext('2d')!;
+            ctx.fillRect(0,0,size,size);
+            ctx.drawImage(source,x,y,width,height,0,0,width*scale,height*scale);
+            const pixels=ctx.getImageData(0,0,size,size).data;
+            scan.postMessage(pixels,[pixels.buffer]);
+          } catch { fail(); }
+          return;
+        }
         setBoxes(data.boxes);
         setBusy(u.bfScan);
         setProgress(data.step / data.total);

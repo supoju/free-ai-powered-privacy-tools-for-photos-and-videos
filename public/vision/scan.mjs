@@ -33,11 +33,17 @@ async function scan(image,gpu){
  const w=image.width,h=image.height,boxes=[],tiles=[[0,0,w,h]];
  const edge=Math.max(560,Math.ceil(Math.max(w,h)*.57));
  if(Math.max(w,h)>edge)for(const x of new Set([0,Math.max(0,w-edge)]))for(const y of new Set([0,Math.max(0,h-edge)]))tiles.push([x,y,Math.min(w,edge),Math.min(h,edge)]);
- const ctx=new OffscreenCanvas(size,size).getContext('2d',{willReadFrequently:true});
+ const ctx=typeof OffscreenCanvas==='undefined'?null:new OffscreenCanvas(size,size).getContext('2d',{willReadFrequently:true});
  for(const [i,[x,y,width,height]] of tiles.entries()){
   const scale=size/Math.max(width,height);
-  ctx.fillRect(0,0,size,size);ctx.drawImage(image,x,y,width,height,0,0,width*scale,height*scale);
-  const pixels=ctx.getImageData(0,0,size,size).data, buffer=new Float32Array(plane*3);
+  let pixels;
+  if(ctx){ctx.fillRect(0,0,size,size);ctx.drawImage(image,x,y,width,height,0,0,width*scale,height*scale);
+  pixels=ctx.getImageData(0,0,size,size).data;}
+  else pixels=await new Promise(resolve=>{
+    self.onmessage=e=>resolve(e.data);
+    postMessage({tile:{x,y,width,height,scale,size}});
+  });
+  const buffer=new Float32Array(plane*3);
   for(let k=0;k<plane;k++){
    buffer[k]=pixels[k*4+2];buffer[k+plane]=pixels[k*4+1];buffer[k+plane*2]=pixels[k*4];
   }

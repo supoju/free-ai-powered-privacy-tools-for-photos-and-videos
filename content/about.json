@@ -8,27 +8,27 @@
     {
       "id": "method",
       "title": "How detection works",
-      "body": "The [free photo editor](/) looks for faces in your picture and applies blur in your browser, on your device. You can inspect the full-size PNG before saving it.",
+      "body": "The [free photo editor](/) looks for faces in your browser and places a mask over each match. Tap a mask to leave that person visible. Review the actual PNG before you save it.",
       "items": [
         {
           "title": "Missed faces",
-          "body": "Detection can miss side profiles or faces partly hidden behind someone else. If you spot one, draw a box around it to cover it."
+          "body": "A profile or a face behind another person can escape detection. Drag across the missing face to cover it, then check the edges at full size."
         },
         {
           "title": "Large photos",
-          "body": "A large image may need more memory than your browser has available. Try a smaller copy if the image won’t open."
+          "body": "Creating and reopening a full-size PNG takes memory. If the browser runs out, try a smaller copy of the photo."
         }
       ]
     },
     {
       "id": "scope",
       "title": "What stays out",
-      "body": "The editor doesn’t identify people by name or track them through video. The [privacy policy](/privacy/) explains what happens to your picture."
+      "body": "The editor finds faces without identifying people by name. It works on still photos, not video. See the [privacy policy](/privacy/) for details."
     },
     {
       "id": "owner",
       "title": "Who runs it",
-      "body": "Blur Face is an independent site run by its owner. [Contact the owner](/contact/) to report a problem with a mask or suggest a change."
+      "body": "Blur Face is an independent site. [Contact the owner](/contact/) to describe a missed face or suggest a change without sending your photo."
     }
   ],
   "schema": {
