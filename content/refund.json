@@ -1,0 +1,35 @@
+{
+  "title": "Blur Face – Request a Refund",
+  "description": "Request a refund for a Blur Face charge. See which receipt details to include and how to explain a photo issue without sharing the image.",
+  "h1": "Request a refund",
+  "heroText": "Use the [Blur Face support form](/contact/) to request a refund. If you also want to stop future renewals, see [Refunds and Cancellation](/refunds/).",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "charge",
+      "title": "Identify the charge",
+      "body": "Include the email you used at checkout, the charge date and amount, and the receipt number if available. Leave out your card details and password."
+    },
+    {
+      "id": "reason",
+      "title": "Explain what went wrong",
+      "body": "For a duplicate charge, list both transactions. For a photo issue, describe the result without sending the image.",
+      "items": [
+        {
+          "title": "Example: overlapping faces",
+          "body": "“The blur on the person in front covers part of the face I wanted to keep clear.”"
+        },
+        {
+          "title": "Example: visible features",
+          "body": "“The blur strength was too low for my group photo. When I zoom in on the PNG, I can still recognize people in the back row.”"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Request a refund",
+    "url": "https://site.example/refund/"
+  }
+}

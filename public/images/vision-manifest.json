@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15T04:51:43.511Z",
+  "assets": {
+    "/images/graduation.jpg": {
+      "path": "/images/graduation.jpg",
+      "width": 948,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Three women in graduation caps, black gowns, white stoles and hijabs pose against a dark backdrop. Two stand behind a seated woman wearing a bright red dress and matching hijab.",
+      "subjectTags": [
+        "graduation",
+        "graduates",
+        "group portrait",
+        "hijabs",
+        "mortarboards",
+        "academic gowns"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-15T04:51:43.511Z",
+      "sourceEtag": "9f5c276e94079e0b0c72721469c57349"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-15T04:51:43.511Z"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Sign in to Blur Face – Subscription Access",
+  "description": "Use the account you paid with to access your Blur Face subscription. Find help if your plan is missing.",
+  "h1": "Sign in to Blur Face",
+  "heroText": "Use the Google account you chose at checkout to access your subscription.",
+  "ctas": [
+    {
+      "label": "Sign in with Google",
+      "href": "/login/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "missing",
+      "title": "Plan missing?",
+      "body": "Don’t buy again. If your receipt shows the same email address as your Google account, [contact support](/contact/) with your order reference and purchase date, not your card details."
+    },
+    {
+      "id": "photo",
+      "title": "Just editing one photo?",
+      "body": "[Edit a photo for free](/) without signing in. For larger jobs, [compare plans](/pricing/) or read [how account data is handled](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Blur Face",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sign in",
+            "item": "https://site.example/login/"
+          }
+        ]
+      }
+    ]
+  }
+}

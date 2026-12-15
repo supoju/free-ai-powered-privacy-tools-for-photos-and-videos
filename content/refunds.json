@@ -1,0 +1,42 @@
+{
+  "title": "Blur Face Refunds and Cancellation",
+  "description": "Stop renewal of a batch review plan or request a refund for a billing error or an undelivered purchase.",
+  "h1": "Blur Face refunds and cancellation",
+  "heroText": "Cancellation stops future renewals. If you also want a past charge reviewed, ask for a refund in the same message.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Stop your subscription",
+      "body": "Before your next renewal, [send a cancellation request](/contact/) with your account email and plan name. Ask for confirmation of the last day of paid access."
+    },
+    {
+      "id": "review",
+      "title": "Request a refund",
+      "body": "Identify the transaction by date, amount and receipt reference. Explain what went wrong, such as a duplicate payment or missing access to the [plan you purchased](/pricing/)."
+    },
+    {
+      "id": "outcome",
+      "title": "How requests are resolved",
+      "body": "If a paid service can’t be delivered, you’ll receive a refund for the undelivered purchase. Other requests are reviewed individually, subject to your rights under applicable law."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Refunds",
+        "item": "https://site.example/refunds/"
+      }
+    ]
+  }
+}

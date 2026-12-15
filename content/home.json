@@ -1,0 +1,208 @@
+{
+  "title": "Blur Face Online for Free – Review Your Photo Before Download",
+  "description": "Use Blur Face for free to hide bystanders in a group photo. Keep selected faces clear, cover missed spots and inspect the finished PNG before saving it.",
+  "h1": "Blur Face Online for Free",
+  "heroText": "Blur Face processes one photo at a time for free in your browser, on your device. Choose who stays visible and check the finished copy before sharing it.",
+  "ctas": [
+    {
+      "label": "Blur Faces in Photos",
+      "href": "/#editor",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "Start with your photo",
+      "body": "Choose a JPEG, PNG or WebP image. Automatic face detection blurs the faces it finds, so you can start with everyone it spotted covered.",
+      "items": [
+        {
+          "title": "Pick the final frame",
+          "body": "If you took several shots in a burst, settle on the one you plan to publish first. A guest might step into the background between shots."
+        },
+        {
+          "title": "Use the clearest source",
+          "body": "Work from the camera photo rather than a screenshot of a message. You’ll want the extra detail when deciding whether a distant figure is facing the camera."
+        },
+        {
+          "title": "Check permission",
+          "body": "Decide whose faces you have permission to show for this particular use. A private album and a public event announcement may have different audiences. See the [terms of use](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Keep the graduate clear",
+      "body": "Imagine a graduation photo with the graduate in front, a friend leaning over her shoulder and a guest just entering the frame. Only the graduate has agreed to appear in the newsletter.",
+      "steps": [
+        {
+          "title": "Reveal the graduate",
+          "body": "Choose the face under the graduation cap to reveal it. Use the tassel and gown to confirm which person you meant to keep clear, especially if the two friends are standing cheek to cheek."
+        },
+        {
+          "title": "Check the overlap",
+          "body": "Look along the line where the friends’ cheeks meet. If the friend’s eye is visible in the gap, add a small mask over that area without covering the graduate’s smile."
+        },
+        {
+          "title": "Cover the guest",
+          "body": "At the edge of the picture, only half of the guest’s face shows. Draw a box around the visible part, extending all the way to the edge so there’s no clear strip beside the ear."
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "Blur or pixelation?",
+      "body": "Choose the effect that fits how you want the edited area to look. The same treatment can look quite different on a close portrait and a person across the room.",
+      "items": [
+        {
+          "title": "Blur softens detail",
+          "body": "Neighboring colors blend together. Try this for a bystander against an out-of-focus background when you want attention to stay on the foreground subject."
+        },
+        {
+          "title": "Pixelation shows blocks",
+          "body": "Squares of color make the edit conspicuous. That can help when a colleague needs to spot which parts of the photo you deliberately obscured."
+        },
+        {
+          "title": "Judge what remains",
+          "body": "On a large face, check whether you can still distinguish the shape of the eyes. If someone remains recognizable, choose a different shot rather than relying on the effect."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Where to look for misses",
+      "body": "The [published detection tests](https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/README.md) report lower scores on difficult images than on easy ones. Treat an empty result as a reason to look for missed faces yourself.",
+      "items": [
+        {
+          "title": "Back rows",
+          "body": "Follow the gaps between shoulders in the front row. A child standing on a step behind the group may be visible only through a narrow opening."
+        },
+        {
+          "title": "Side profiles",
+          "body": "Trace the direction people are looking. At a ceremony, guests often turn toward the stage, leaving a single eye and the outline of a nose in view."
+        },
+        {
+          "title": "Reflections and screens",
+          "body": "Look inside windows, mirrors and phone displays. A person with their back to the camera can still be looking straight at you in a reflection."
+        },
+        {
+          "title": "Bright windows",
+          "body": "Look into the darker area just inside a doorway. Give your eyes a moment to adjust before deciding that a shape in shadow is part of the furniture."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Inspect the actual PNG",
+      "body": "Blur Face reopens the full-size PNG for review. When you download it, you get that same file, so you can judge the finished pixels without editor markings in the way.",
+      "steps": [
+        {
+          "title": "Start wide",
+          "body": "Look at the picture as a whole and compare the visible people with your list. Check for anyone you meant to show who has disappeared behind a patch of blur."
+        },
+        {
+          "title": "Inspect in strips",
+          "body": "Zoom in until you can make out the smallest heads. Read across the photo like lines of text, starting at the top. Include a little of the previous strip each time so nobody falls between passes."
+        },
+        {
+          "title": "Recheck after a correction",
+          "body": "If you find a problem, return to the photo and correct it. Inspect the new copy at the spot you changed and on both sides of it, where the edit might have caught a neighbor."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Share the right copy",
+      "body": "Keep your original apart from the files you intend to send. Two versions can look almost identical in a small attachment preview.",
+      "steps": [
+        {
+          "title": "Name the approved file",
+          "body": "Give the reviewed copy a distinct name such as graduation-newsletter.png. Put it in a folder reserved for publication and move earlier drafts out of that folder."
+        },
+        {
+          "title": "Check the caption",
+          "body": "Read the text that will accompany the picture. A caption naming everyone from left to right can identify a person even when their face is hidden. Consider what a jersey number or name badge gives away, too."
+        },
+        {
+          "title": "Verify the attachment",
+          "body": "Open the attachment from the draft message before sending it. If you’re sharing a folder link instead, check which other files the recipient can reach through that link."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Your photo next",
+      "body": "[Blur faces in your photo](#editor)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I edit a video here?",
+      "answer": "No. This editor works on still photos. Saving a single edited frame won’t change the rest of a clip. As [Mozilla’s guide to browser video](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API) explains, video consists of individual frames, each with its own timing."
+    },
+    {
+      "question": "Can I reveal a face that was already blurred?",
+      "answer": "No. If the picture you received already contains a blur, the clear features aren’t available to reveal. Ask the photographer for an authorized original."
+    },
+    {
+      "question": "What if my photo won’t open?",
+      "answer": "Try opening it in your device’s photo viewer. If it opens there, export a fresh copy rather than changing the filename extension. If that fails, [report the issue](/contact/) with your browser, file type and error message. Leave the private photo out."
+    },
+    {
+      "question": "Where can I check how my data is handled?",
+      "answer": "Read [how detection works](/about/) for the image processing steps and the [privacy policy](/privacy/) for details on account information and deletion requests."
+    },
+    {
+      "question": "What if I have a whole event album?",
+      "answer": "[Compare batch review plans](/pricing/) to see how many photos you can review together. If you already have a subscription, [sign in](/login/) with the account you used to buy it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Blur Face",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Blur Face",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Blur Face",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I edit a video here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This editor works on still photos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I reveal a face that was already blurred?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. If the picture you received already contains a blur, the clear features aren’t available to reveal. Ask the photographer for an authorized original."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

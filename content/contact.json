@@ -1,0 +1,42 @@
+{
+  "title": "Contact Blur Face Support",
+  "description": "Report a missed face, ask about a charge or request deletion. Find out what to include without sharing your original picture.",
+  "h1": "Contact Blur Face support",
+  "heroText": "Use this form to write to the site owner and leave a reply address. Don’t include private photos, passwords or card numbers.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "photo",
+      "title": "Photo problems and suggestions",
+      "body": "For a wrong result, describe the file type, browser, expected coverage and what appeared in the PNG. For a feature request, explain what you couldn’t do in the [free photo editor](/)."
+    },
+    {
+      "id": "billing",
+      "title": "Payments and plans",
+      "body": "Include the plan, payment date and receipt reference, if available. For a disputed payment, see [refunds and cancellation](/refunds/)."
+    },
+    {
+      "id": "data",
+      "title": "Privacy and deletion",
+      "body": "Specify the account or message you want reviewed or deleted. Support can’t recover a picture you edited locally or remove copies you posted elsewhere."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://site.example/contact/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Blur Face Privacy Policy",
+  "description": "See what stays in your browser when you edit a photo and what information you share when you sign in, pay or contact support.",
+  "h1": "Blur Face privacy policy",
+  "heroText": "The [free photo editor](/) processes your picture locally. It doesn’t send the photo to the site for face detection or PNG creation.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "records",
+      "title": "Information you share",
+      "body": "Other activities on the site involve separate records.",
+      "items": [
+        {
+          "title": "Sign-in",
+          "body": "The site uses your account identifier to link you to your plan. See [how cookies work](/cookies/) for session details."
+        },
+        {
+          "title": "Subscriptions",
+          "body": "The payment provider processes your billing details. The site uses payment status and usage records to manage paid access and monthly limits."
+        },
+        {
+          "title": "Support",
+          "body": "The site saves your message and reply details for the owner to investigate and respond."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Access or deletion",
+      "body": "[Send a privacy request](/contact/) to ask the owner for a copy, correction or deletion of your information. Some transaction records may need to be kept to meet legal obligations."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}

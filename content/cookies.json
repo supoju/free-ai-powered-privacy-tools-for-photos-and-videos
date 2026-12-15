@@ -1,0 +1,37 @@
+{
+  "title": "Blur Face Cookies and Browser Settings",
+  "description": "Learn how cookies support sign-in, what happens when you block them and why clearing site data won’t remove a downloaded photo.",
+  "h1": "Blur Face cookies",
+  "heroText": "Cookies are small pieces of information that a browser saves for a site. They can keep you signed in as you move between pages.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "controls",
+      "title": "Manage your session",
+      "body": "Use your browser’s privacy settings to block cookies or clear data for this site. You may need to [sign in again](/login/) to access a paid plan."
+    },
+    {
+      "id": "files",
+      "title": "On a shared device",
+      "body": "Clearing cookies won’t delete a PNG from your downloads folder. Remove the file separately and check the [privacy policy](/privacy/) for information about account records."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cookies",
+        "item": "https://site.example/cookies/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "About Blur Face – Who Stays Visible in a Group Photo?",
+  "description": "Learn how Blur Face finds faces in a photo, why it can miss side profiles and who runs the site.",
+  "h1": "About Blur Face",
+  "heroText": "Blur Face helps you share a group photo when only some people want to appear in it. You choose whose faces to keep clear.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How detection works",
+      "body": "The [free photo editor](/) looks for faces in your picture and applies blur in your browser, on your device. You can inspect the full-size PNG before saving it.",
+      "items": [
+        {
+          "title": "Missed faces",
+          "body": "Detection can miss side profiles or faces partly hidden behind someone else. If you spot one, draw a box around it to cover it."
+        },
+        {
+          "title": "Large photos",
+          "body": "A large image may need more memory than your browser has available. Try a smaller copy if the image won’t open."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What stays out",
+      "body": "The editor doesn’t identify people by name or track them through video. The [privacy policy](/privacy/) explains what happens to your picture."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs it",
+      "body": "Blur Face is an independent site run by its owner. [Contact the owner](/contact/) to report a problem with a mask or suggest a change."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

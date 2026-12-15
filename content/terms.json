@@ -1,0 +1,42 @@
+{
+  "title": "Blur Face Terms of Use",
+  "description": "Read your responsibilities when editing and sharing photos, the limits of face masking and the terms for paid batch review.",
+  "h1": "Blur Face terms of use",
+  "heroText": "By using Blur Face, you agree to edit only pictures you have permission to use and to respect the privacy of the people shown.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "publication",
+      "title": "Before you publish",
+      "body": "You’re responsible for reviewing the finished image and obtaining any consent needed to share it. Masking a face doesn’t guarantee anonymity: a name badge, uniform or location can still identify someone."
+    },
+    {
+      "id": "access",
+      "title": "Account access",
+      "body": "Keep your sign-in details private and don’t bypass usage limits. [Report unauthorized use](/contact/) if someone else has accessed your account."
+    },
+    {
+      "id": "subscription",
+      "title": "Paid batch review",
+      "body": "Your [selected plan](/pricing/) sets your batch size, monthly allowance and recurring charge. You authorize renewal for the selected billing period until you cancel under the [refund and cancellation policy](/refunds/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}
