@@ -1,0 +1,86 @@
+import type { NativeRouteProps } from "./registry";
+import { Section, Points, Faq } from "../Layout";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { inline } from "./inline";
+import { Plans } from "../Layout";
+export default function PricingPage({
+  content: c,
+  config,
+  route,
+}: NativeRouteProps) {
+  const u = uiStringsFor(config.language);
+  return (
+    <>
+      <SiteHeader config={config} route={route} />
+      <main id="main" className="bf-pricing">
+        <Section title={c.h1} level={1} lead={inline(c.heroText)} />
+        {c.sections.map((s) => (
+          <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
+            {s.items?.length ? (
+              <Plans periods={{ month: u.bfMonth, year: u.bfYear }}>
+                {s.items.map((item, i) => {
+                  const [price, ...features] = item.body.split(" · ");
+                  return (
+                    <article
+                      key={item.title}
+                      className="bf-tier"
+                      data-period={
+                        i === 0 ? undefined : i % 2 ? "month" : "year"
+                      }
+                    >
+                      <h3>{item.title}</h3>
+                      <strong>{price}</strong>
+                      <ul>
+                        {features.map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                      {i === 0 ? (
+                        <a className="ss-primary" href="/">
+                          {c.ctas[0].label}
+                        </a>
+                      ) : (
+                        <p>{u.bfPaused}</p>
+                      )}
+                    </article>
+                  );
+                })}
+              </Plans>
+            ) : null}
+            {s.table ? (
+              <div className="ss-scroll">
+                <table>
+                  <caption>
+                    {s.table.caption}{" "}
+                    <time dateTime={s.table.lastCheckedAt}>
+                      {s.table.lastCheckedAt}
+                    </time>
+                  </caption>
+                  <thead>
+                    <tr>
+                      {s.table.columns.map((h) => (
+                        <th key={h}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((r, j) => (
+                      <tr key={j}>
+                        {r.cells.map((v, k) => (
+                          <td key={k}>{v}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+            {s.id === "faq" && c.faq ? <Faq items={c.faq} /> : null}
+          </Section>
+        ))}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

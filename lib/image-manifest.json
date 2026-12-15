@@ -1,1 +1,18 @@
-{}
+{
+  "/images/graduation.jpg": {
+    "width": 948,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/graduation.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

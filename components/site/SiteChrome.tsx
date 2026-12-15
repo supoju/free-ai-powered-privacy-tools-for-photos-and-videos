@@ -1,0 +1,57 @@
+import { Header, Footer } from "../Layout";
+import { AccountArea } from "../AccountArea";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig, Route } from "@/lib/site-config";
+export function SiteHeader({
+  config,
+  route,
+}: {
+  config: SiteConfig;
+  route: Route;
+}) {
+  const u = uiStringsFor(config.language);
+  return (
+    <>
+      <a className="skip" href="#main">
+        {u.bfSkip}
+      </a>
+      <Header
+        brand={
+          <a className="brand" href="/">
+            {config.brandLogo && (
+              <img src={config.brandLogo} width={36} height={36} alt="" />
+            )}
+            {config.brandName}
+          </a>
+        }
+        links={config.nav.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            aria-current={route.path === l.href ? "page" : undefined}
+          >
+            {l.label}
+          </a>
+        ))}
+        actions={<AccountArea />}
+        menuLabel={u.bfMenu}
+      />
+    </>
+  );
+}
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  return (
+    <Footer smallprint={config.footerNote}>
+      {config.footerGroups?.map((g) => (
+        <div key={g.title}>
+          <strong>{g.title}</strong>
+          {g.links.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
+          ))}
+        </div>
+      ))}
+    </Footer>
+  );
+}

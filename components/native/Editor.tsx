@@ -1,0 +1,419 @@
+"use client";
+import { useState, useRef, useEffect, type PointerEvent } from "react";
+import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
+import type { UiStrings } from "@/lib/ui-strings";
+import { render, reopen, type Box, type Options } from "./photo";
+const defaults = { strength: 75, effect: "blur", shape: "oval" };
+export default function Editor({ u }: { u: UiStrings }) {
+  const [image, setImage] = useState<ImageBitmap>(),
+    [boxes, setBoxes] = useState<Box[]>([]),
+    [history, setHistory] = useState<Box[][]>([]),
+    [opt, setOpt] = useState<Options>(defaults),
+    [proof, setProof] = useState(""),
+    [zoom, setZoom] = useState(1),
+    [busy, setBusy] = useState(""),
+    [message, setMessage] = useState(""),
+    [over, setOver] = useState(false),
+    [progress, setProgress] = useState(0),
+    [draft, setDraft] = useState<Box>();
+  const canvas = useRef<HTMLCanvasElement>(null),
+    job = useRef(0),
+    worker = useRef<Worker | null>(null),
+    start = useRef<number[]>([]);
+  useEffect(
+    () => () => {
+      job.current++;
+      worker.current?.terminate();
+    },
+    [],
+  );
+  useEffect(() => () => image?.close(), [image]);
+  useEffect(
+    () => () => {
+      if (proof) URL.revokeObjectURL(proof);
+    },
+    [proof],
+  );
+  useEffect(() => {
+    if (image && canvas.current)
+      render(canvas.current, image, boxes, opt, 1600);
+  }, [image, boxes, opt, proof]);
+  function reset() {
+    job.current++;
+    worker.current?.terminate();
+    setImage(undefined);
+    setBoxes([]);
+    setHistory([]);
+    setOpt(defaults);
+    setProof("");
+    setBusy("");
+    setMessage("");
+    setProgress(0);
+    setZoom(1);
+    setDraft(undefined);
+  }
+  async function load(files: FileList | null) {
+    if (!files?.length) return;
+    reset();
+    const token = job.current;
+    if (files.length !== 1 || !/^image\/(png|jpeg|webp)$/.test(files[0].type)) {
+      setMessage(u.bfInvalid);
+      return;
+    }
+    setBusy(u.bfLoad);
+    let source: ImageBitmap;
+    try {
+      source = await createImageBitmap(files[0]);
+    } catch {
+      if (token === job.current) {
+        setBusy("");
+        setMessage(u.bfInvalid);
+      }
+      return;
+    }
+    if (token !== job.current) {
+      source.close();
+      return;
+    }
+    setImage(source);
+    const fail = () => {
+      if (token === job.current) {
+        worker.current?.terminate();
+        setBusy("");
+        setMessage(u.bfManual);
+      }
+    };
+    try {
+      const copy = await createImageBitmap(source);
+      if (token !== job.current) {
+        copy.close();
+        return;
+      }
+      const scan = (worker.current = new Worker("/vision/scan.mjs", {
+        type: "module",
+      }));
+      scan.onerror = fail;
+      scan.onmessage = ({ data }) => {
+        if (token !== job.current) return;
+        if (data.error) {
+          fail();
+          return;
+        }
+        setBoxes(data.boxes);
+        setBusy(u.bfScan);
+        setProgress(data.step / data.total);
+        if (data.step === data.total) {
+          scan.terminate();
+          setBusy("");
+        }
+      };
+      scan.postMessage(copy, [copy]);
+    } catch {
+      fail();
+    }
+  }
+  function update(next: Box[]) {
+    setHistory([...history.slice(-39), boxes]);
+    setBoxes(next);
+    setMessage("");
+  }
+  function point(e: PointerEvent<HTMLDivElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map(
+      (v) => Math.max(0, Math.min(1, v)),
+    );
+  }
+  function drag(e: PointerEvent<HTMLDivElement>) {
+    if (!start.current.length) return;
+    const [a, b] = start.current,
+      [x, y] = point(e);
+    const box = {
+      x: Math.min(x, a),
+      y: Math.min(y, b),
+      w: Math.abs(x - a),
+      h: Math.abs(y - b),
+      on: true,
+    };
+    if (e.type === "pointerup") {
+      if (box.w > 0.003 && box.h > 0.003) update([...boxes, box]);
+      setDraft(undefined);
+      start.current = [];
+    } else setDraft(box);
+  }
+  async function create() {
+    if (!image || busy) return;
+    const token = job.current;
+    setBusy(u.bfEncode);
+    setProgress(0);
+    setMessage("");
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 45));
+      const output = document.createElement("canvas");
+      render(output, image, boxes, opt);
+      setProgress(0.5);
+      const png = await new Promise<Blob>((yes, no) =>
+        output.toBlob((b) => (b ? yes(b) : no()), "image/png"),
+      );
+      output.width = 1;
+      const url = await reopen(png, image);
+      if (token !== job.current) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      setProof(url);
+      setZoom(1);
+    } catch {
+      if (token === job.current) setMessage(u.bfFailure);
+    } finally {
+      if (token === job.current) setBusy("");
+    }
+  }
+  const state = busy
+    ? "working"
+    : proof
+      ? "result"
+      : message
+        ? "error"
+        : image
+          ? "ready"
+          : "idle";
+  return (
+    <div
+      data-capability="face-proof"
+      data-operation="tool-spec"
+      data-state={state}
+      data-error={message ? "photo" : undefined}
+      data-tool-implementation="client"
+    >
+      <ToolFrame id="editor" label={u.bfTitle} className="studio">
+        {!image && !busy && (
+          <div
+            onDrop={(e) => {
+              e.preventDefault();
+              setOver(false);
+              load(e.dataTransfer.files);
+            }}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setOver(true);
+            }}
+            onDragLeave={() => setOver(false)}
+          >
+            <Dropzone over={over} className={over ? "drag-over" : ""}>
+              <svg
+                width="72"
+                height="72"
+                viewBox="0 0 64 64"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 22V11Q6 6 11 6H22M42 6H53Q58 6 58 11V22M58 42V53Q58 58 53 58H42M22 58H11Q6 58 6 53V42M32 44V19M21 30L32 19L43 30" />
+              </svg>
+              <label className="ss-file ss-primary">
+                {u.bfChoose}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  data-tool-input="file"
+                  onChange={(e) => load(e.target.files)}
+                />
+              </label>
+              <p>{u.bfHint}</p>
+            </Dropzone>
+          </div>
+        )}
+        {image && (
+          <div className="viewport" data-state={state}>
+            {proof ? (
+              <img
+                alt={u.bfProof}
+                src={proof}
+                style={{
+                  width: zoom === 1 ? "auto" : `${zoom * 100}%`,
+                  maxWidth: zoom === 1 ? "100%" : "none",
+                  maxHeight: zoom === 1 ? "40vh" : "none",
+                }}
+              />
+            ) : (
+              <div
+                className="paper"
+                onPointerDown={(e) => {
+                  if (busy || e.target !== canvas.current) return;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  start.current = point(e);
+                }}
+                onPointerMove={drag}
+                onPointerUp={drag}
+                onPointerCancel={() => {
+                  start.current = [];
+                  setDraft(undefined);
+                }}
+              >
+                <canvas ref={canvas} aria-label={u.bfPreview} />
+                {[...boxes, ...(draft ? [draft] : [])].map((b, i) => (
+                  <button
+                    key={i}
+                    className="mask"
+                    disabled={!!busy || b === draft}
+                    style={{
+                      left: `${100 * b.x}%`,
+                      top: `${100 * b.y}%`,
+                      width: `${100 * b.w}%`,
+                      height: `${100 * b.h}%`,
+                      borderRadius: opt.shape === "oval" ? "50%" : 0,
+                    }}
+                    aria-label={`${u.bfMask} ${i + 1}`}
+                    aria-pressed={b.on}
+                    onClick={() =>
+                      update(
+                        boxes.map((item) =>
+                          item === b ? { ...item, on: !item.on } : item,
+                        ),
+                      )
+                    }
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        {message && <p role="alert">{message}</p>}
+        {busy ? (
+          <div role="status">
+            {busy}
+            <progress aria-label={busy} max={1} value={progress || undefined} />
+            <button className="quiet" onClick={reset}>
+              {u.bfCancel}
+            </button>
+          </div>
+        ) : (
+          image && (
+            <>
+              {proof ? (
+                <div data-tool-output="png" className="proof">
+                  <p>
+                    {u.bfProof} ({image.width} × {image.height}). {u.bfReview}
+                  </p>
+                  <div className="actions">
+                    <button
+                      className="ss-secondary"
+                      onClick={() => setZoom(zoom >= 4 ? 1 : zoom * 2)}
+                    >
+                      {zoom >= 4 ? u.bfFit : u.bfZoom}
+                    </button>
+                    <button
+                      className="ss-secondary"
+                      onClick={() => setProof("")}
+                    >
+                      {u.bfEdit}
+                    </button>
+                    <a
+                      className="ss-primary"
+                      href={proof}
+                      download="blur-face.png"
+                    >
+                      {u.bfDownload}
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p role="status">
+                    {boxes.length
+                      ? `${u.bfMasks}: ${boxes.filter((b) => b.on).length}. ${u.bfHelp}`
+                      : !message && u.bfEmpty}
+                  </p>
+                  <div className="actions">
+                    <button
+                      className="ss-secondary"
+                      onClick={() =>
+                        update([
+                          ...boxes,
+                          { x: 0.38, y: 0.35, w: 0.24, h: 0.3, on: true },
+                        ])
+                      }
+                    >
+                      {u.bfAdd}
+                    </button>
+                    <button
+                      className="ss-secondary"
+                      disabled={!history.length}
+                      onClick={() => {
+                        setBoxes(history[history.length - 1]);
+                        setHistory(history.slice(0, -1));
+                      }}
+                    >
+                      {u.bfUndo}
+                    </button>
+                    <details>
+                      <summary>{u.bfMore}</summary>
+                      <div className="settings">
+                        <label>
+                          {u.bfEffect}
+                          <select
+                            data-tool-input="effect"
+                            id="effect"
+                            value={opt.effect}
+                            onChange={(e) =>
+                              setOpt({ ...opt, effect: e.target.value })
+                            }
+                          >
+                            <option value="blur">{u.bfBlur}</option>
+                            <option value="pixelate">{u.bfPixel}</option>
+                            <option value="solid">{u.bfSolid}</option>
+                          </select>
+                        </label>
+                        <label>
+                          {u.bfShape}
+                          <select
+                            data-tool-input="shape"
+                            id="shape"
+                            value={opt.shape}
+                            onChange={(e) =>
+                              setOpt({ ...opt, shape: e.target.value })
+                            }
+                          >
+                            <option value="oval">{u.bfOval}</option>
+                            <option value="rectangle">{u.bfRect}</option>
+                          </select>
+                        </label>
+                        {opt.effect !== "solid" && (
+                          <label>
+                            {u.bfStrength} <output>{opt.strength}</output>
+                            <input
+                              type="range"
+                              data-tool-input="strength"
+                              min={10}
+                              max={100}
+                              value={opt.strength}
+                              onChange={(e) =>
+                                setOpt({
+                                  ...opt,
+                                  strength: Number(e.target.value),
+                                })
+                              }
+                            />
+                          </label>
+                        )}
+                      </div>
+                    </details>
+                  </div>
+                  <PrimaryAction data-tool-run="" onClick={create}>
+                    {u.bfCreate}
+                  </PrimaryAction>
+                </>
+              )}
+              <button className="quiet" onClick={reset}>
+                {u.bfReset}
+              </button>
+            </>
+          )
+        )}
+      </ToolFrame>
+    </div>
+  );
+}

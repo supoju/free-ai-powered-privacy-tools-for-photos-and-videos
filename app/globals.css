@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope/index.css";
+@import "@fontsource-variable/source-sans-3/index.css";
 @import "./frame-theme.css";
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the
@@ -43,3 +45,4 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+.skip:not(:focus){position:absolute;clip-path:inset(100%)}.skip:focus{position:absolute;z-index:10;top:8px;left:8px;background:white;padding:12px}.brand{display:flex;gap:10px;align-items:center;font:800 23px 'Manrope Variable',sans-serif;letter-spacing:-.05em}header a:hover,footer a:hover,[aria-current=page],.quiet,summary{text-decoration:underline;text-underline-offset:4px}footer{background:#e2fbef}footer strong,footer a{display:block;padding-block:6px}button,summary,select,.ss-file{cursor:pointer}.quiet,summary{color:var(--accent);padding:8px;font-weight:650}.quiet:hover,summary:hover{color:#102e29}.quiet:active,summary:active{background:#73d5ae}.actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.viewport{width:100%;overflow:auto;max-height:40vh}.viewport img{margin:auto}.paper{position:relative;width:fit-content;max-width:100%;margin:auto;touch-action:none}.paper canvas{display:block;max-width:100%;max-height:40vh;width:auto;height:auto;cursor:crosshair}.paper button{position:absolute;border:2px solid white;outline:2px solid #102e29}.paper button[aria-pressed=false]{border-style:dashed;outline-style:dashed}.paper button:hover,.paper button:focus-visible{outline:4px solid #a1f3cf}.paper button:active{background:#00574470}.ss-tool select{min-height:44px;margin-inline-start:8px;padding:4px 12px}.ss-tool progress{display:block;margin:8px auto;accent-color:var(--accent)}.ss-tool input[type=range]{display:block;width:100%;min-height:30px}.ss-file:focus-within{outline:4px solid #102e29;outline-offset:4px}.ss-tool [role=alert]{background:white;color:#87182b;padding:10px;border-radius:12px}.ss-tool{text-align:center}.ss-tool p{margin-inline:auto}figcaption{margin-top:12px}figure img{border-radius:var(--radius)}
