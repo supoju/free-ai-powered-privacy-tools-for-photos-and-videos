@@ -13,7 +13,7 @@ export default function AboutPage({
     <>
       <SiteHeader config={config} route={route} />
       <main id="main" className="bf-about">
-        <Section title={c.h1} level={1} lead={inline(c.heroText)} />
+        <Section className="[&_h1]:text-5" title={c.h1} level={1} lead={inline(c.heroText)} />
         {c.sections.map((s, i) => (
           <Section
             key={s.id}
