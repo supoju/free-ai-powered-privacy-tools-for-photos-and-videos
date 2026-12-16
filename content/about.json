@@ -1,8 +1,8 @@
 {
-  "title": "About Blur Face – Who Stays Visible in a Group Photo?",
-  "description": "Learn how Blur Face finds faces in a photo, why it can miss side profiles and who runs the site.",
+  "title": "About Blur Face – How Face Detection Works in Your Browser",
+  "description": "Does Blur Face upload your photos? Learn what your browser downloads, how detection differs from recognition and why some faces need a manual check.",
   "h1": "About Blur Face",
-  "heroText": "Blur Face helps you share a group photo when only some people want to appear in it. You choose whose faces to keep clear.",
+  "heroText": "Your photo stays on your device. The first time you open a picture, your browser downloads the face detector. It doesn’t send your photo back for analysis.",
   "ctas": [],
   "sections": [
     {
