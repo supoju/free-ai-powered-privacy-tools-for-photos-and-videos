@@ -36,6 +36,28 @@ export default function HomePage({
                 }
               />
             </Fragment>
+          ) : s.id === "delivery" && s.steps ? (
+            <Section key={s.id} id={s.id}>
+              <Faq
+                items={[
+                  {
+                    question: s.title,
+                    answer: (
+                      <>
+                        <p>{s.body}</p>
+                        <Points
+                          ordered
+                          items={s.steps.map((p) => ({
+                            title: p.title,
+                            text: p.body,
+                          }))}
+                        />
+                      </>
+                    ),
+                  },
+                ]}
+              />
+            </Section>
           ) : (
             <Section
               key={s.id}
