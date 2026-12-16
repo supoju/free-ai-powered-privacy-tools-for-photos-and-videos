@@ -2,7 +2,7 @@
   "title": "About Blur Face – How Face Detection Works in Your Browser",
   "description": "Does Blur Face upload your photos? Learn what your browser downloads, how detection differs from recognition and why some faces need a manual check.",
   "h1": "About Blur Face",
-  "heroText": "Your photo stays on your device. The first time you open a picture, your browser downloads the face detector. It doesn’t send your photo back for analysis.",
+  "heroText": "Does Blur Face upload my photos? No. Your browser downloads the face detector on first use and processes your photos on your device.",
   "ctas": [],
   "sections": [
     {
