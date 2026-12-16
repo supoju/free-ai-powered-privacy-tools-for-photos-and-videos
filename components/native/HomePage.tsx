@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { NativeRouteProps } from "./registry";
 import { HeroTool, Section, Points, Closing, Faq } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -18,7 +19,7 @@ export default function HomePage({
         </HeroTool>
         {c.sections.map((s, i) =>
           i === c.sections.length - 1 ? (
-            <div key={s.id}>
+            <Fragment key={s.id}>
               {c.faq?.length ? (
                 <Section title={u.bfFaq}>
                   <Faq items={c.faq} />
@@ -34,12 +35,11 @@ export default function HomePage({
                   </a>
                 }
               />
-            </div>
+            </Fragment>
           ) : (
             <Section
               key={s.id}
               id={s.id === "editor" ? "start" : s.id}
-              band={i % 2 === 1}
               title={s.title}
               lead={s.body}
               aside={
