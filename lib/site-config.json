@@ -6,608 +6,326 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Blur Face Online for Free – Review Your Photo Before Download",
-    "description": "Use Blur Face for free to hide bystanders in a group photo. Keep selected faces clear, cover missed spots and inspect the finished PNG before saving it.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Blur Face",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9429cfdad5f0bc730e3b3f6ac51ebb7cb2fdc52451470ee209c654002ad5a27a",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:10cc07fd03bcb3582b46f08c215f9496bbb414f6a08e80cdf3d6de3540fe1eb5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Blur Face Pricing – Batch Photo Review",
-    "description": "Compare Blur Face pricing for occasional photos and event albums. See batch sizes, monthly allowances and annual savings for Pro and Studio.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:2c37e7aba1ec132f81b987df0be861321e1541b1f64ed8cb52f2cc2c136e67a3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Blur Face – Who Stays Visible in a Group Photo?",
-    "description": "Learn how Blur Face finds faces in a photo, why it can miss side profiles and who runs the site.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5dc45d128c819055b3549c5ca6f19afc1f5c058a82b0b3b54661ca343e48f9ff",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9089ebecf322b589b6aff7c5a9b250e00de678aeebc76e6c94c2f173c0a627df",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Blur Face Support",
-    "description": "Report a missed face, ask about a charge or request deletion. Find out what to include without sharing your original picture.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "0b587d2e6705ed08a82c2231f722baaa8028ad060ee7e01103c806469d90556a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:49309051bdb0aa3045e06e75cda287fbeb996726d18cf0355644226ac17240c2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Blur Face Privacy Policy",
-    "description": "See what stays in your browser when you edit a photo and what information you share when you sign in, pay or contact support.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:996c3681e506281271607ea4a2f5a7d0654bc117ed211148b01198a61931ce51",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Blur Face Terms of Use",
-    "description": "Read your responsibilities when editing and sharing photos, the limits of face masking and the terms for paid batch review.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:30537467e312dd452fa8381af86571fd80598d97f644c062022dc4bdf7b711a8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Blur Face Refunds and Cancellation",
-    "description": "Stop renewal of a batch review plan or request a refund for a billing error or an undelivered purchase.",
-    "index": false,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3d58a97b4ee03325e633ff3b7c219668b8e4d4cb9ce2fa05f4cd05983a3557bd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Blur Face Cookies and Browser Settings",
-    "description": "Learn how cookies support sign-in, what happens when you block them and why clearing site data won’t remove a downloaded photo.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Blur Face Cookies and Browser Settings",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e74400b0f3efdff5a5cedee17755e750251b270e5c51c7f667883c0d5baf8132",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Blur Face – Request a Refund",
-    "description": "Request a refund for a Blur Face charge. See which receipt details to include and how to explain a photo issue without sharing the image.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Blur Face – Request a Refund",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "75f76e7e34e6a985bfd08773e17b50f19768189ce1377de42831fb06e62932c7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:75d283bac7985bebceebe88986e579f297fb75de204790eeb644cf405d7e0f5a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-15"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Blur Face Online for Free – Review Your Photo Before Download",
+      "description": "Use Blur Face for free to hide bystanders in a group photo. Keep selected faces clear, cover missed spots and inspect the finished PNG before saving it.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Blur Face",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9429cfdad5f0bc730e3b3f6ac51ebb7cb2fdc52451470ee209c654002ad5a27a",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:10cc07fd03bcb3582b46f08c215f9496bbb414f6a08e80cdf3d6de3540fe1eb5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "BlurFace pricing – Batch Photo Review",
+      "description": "Compare Blur Face pricing for occasional photos and event albums. See batch sizes, monthly allowances and annual savings for Pro and Studio.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:2c37e7aba1ec132f81b987df0be861321e1541b1f64ed8cb52f2cc2c136e67a3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Blur Face – Who Stays Visible in a Group Photo?",
+      "description": "Learn how Blur Face finds faces in a photo, why it can miss side profiles and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5dc45d128c819055b3549c5ca6f19afc1f5c058a82b0b3b54661ca343e48f9ff",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9089ebecf322b589b6aff7c5a9b250e00de678aeebc76e6c94c2f173c0a627df",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Blur Face Support",
+      "description": "Report a missed face, ask about a charge or request deletion. Find out what to include without sharing your original picture.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0b587d2e6705ed08a82c2231f722baaa8028ad060ee7e01103c806469d90556a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:49309051bdb0aa3045e06e75cda287fbeb996726d18cf0355644226ac17240c2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Blur Face Privacy Policy",
+      "description": "See what stays in your browser when you edit a photo and what information you share when you sign in, pay or contact support.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:996c3681e506281271607ea4a2f5a7d0654bc117ed211148b01198a61931ce51",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Blur Face Terms of Use",
+      "description": "Read your responsibilities when editing and sharing photos, the limits of face masking and the terms for paid batch review.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:30537467e312dd452fa8381af86571fd80598d97f644c062022dc4bdf7b711a8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Blur Face Refunds and Cancellation",
+      "description": "Stop renewal of a batch review plan or request a refund for a billing error or an undelivered purchase.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3d58a97b4ee03325e633ff3b7c219668b8e4d4cb9ce2fa05f4cd05983a3557bd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Blur Face Cookies and Browser Settings",
+      "description": "Learn how cookies support sign-in, what happens when you block them and why clearing site data won’t remove a downloaded photo.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Blur Face Cookies and Browser Settings",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e74400b0f3efdff5a5cedee17755e750251b270e5c51c7f667883c0d5baf8132",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Blur Face – Request a Refund",
+      "description": "Request a refund for a Blur Face charge. See which receipt details to include and how to explain a photo issue without sharing the image.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Blur Face – Request a Refund",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "75f76e7e34e6a985bfd08773e17b50f19768189ce1377de42831fb06e62932c7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:75d283bac7985bebceebe88986e579f297fb75de204790eeb644cf405d7e0f5a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-15"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#ffffff",
-  "surface": "#a1f3cf",
-  "text": "#102e29",
-  "accent": "#005744",
-  "font": "Source Sans 3, sans-serif"
-},
-  "visual": {
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.32,
-  "headingWeight": 800,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#ffffff",
     "surface": "#a1f3cf",
     "text": "#102e29",
     "accent": "#005744",
-    "secondary": "#337361",
-    "gradient": {
-      "angle": 195,
-      "from": "#e0ebe9",
-      "to": "#b3cdc7"
+    "font": "Source Sans 3, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.32,
+    "headingWeight": 800,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ffffff",
+      "surface": "#a1f3cf",
+      "text": "#102e29",
+      "accent": "#005744",
+      "secondary": "#337361",
+      "gradient": {
+        "angle": 195,
+        "from": "#e0ebe9",
+        "to": "#b3cdc7"
+      },
+      "font": "Source Sans 3, sans-serif",
+      "headingFont": "Manrope, sans-serif"
     },
-    "font": "Source Sans 3, sans-serif",
-    "headingFont": "Manrope, sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 0.9
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 0.9
+      },
+      "textureOpacity": 0
     },
-    "textureOpacity": 0
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Keep the graduate clear",
+      "lede": "Choose who stays visible and check the finished copy before sharing it."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Keep the graduate clear",
-    "lede": "Choose who stays visible and check the finished copy before sharing it."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "hero"
-      },
-      {
-        "type": "tool",
-        "variant": "半像素头像取景角在重开成品时消失",
-        "capability": "face-proof"
-      },
-      {
-        "type": "prose",
-        "source": "editor"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "media",
-            "source": "example",
-            "span": 5
-          },
-          {
-            "type": "steps",
-            "source": "example",
-            "span": 7
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose",
-            "source": "effects"
-          },
-          {
-            "type": "prose",
-            "source": "limits"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "review"
-      },
-      {
-        "type": "steps",
-        "source": "delivery"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "return"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/login/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "prose",
-          "source": "missing"
-        },
-        {
-          "type": "prose",
-          "source": "photo"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "联系表单与提交状态"
-        },
-        {
-          "type": "prose",
-          "source": "photo"
-        },
-        {
-          "type": "prose",
-          "source": "billing"
-        },
-        {
-          "type": "prose",
-          "source": "data"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "method"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "owner"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -674,242 +392,545 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/login/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "prose",
+            "source": "missing"
+          },
+          {
+            "type": "prose",
+            "source": "photo"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "联系表单与提交状态"
+          },
+          {
+            "type": "prose",
+            "source": "photo"
+          },
+          {
+            "type": "prose",
+            "source": "billing"
+          },
+          {
+            "type": "prose",
+            "source": "data"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "半像素头像取景角在重开成品时消失",
+            "capability": "face-proof"
+          },
+          {
+            "type": "prose",
+            "source": "editor"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "media",
+                "source": "example",
+                "span": 5
+              },
+              {
+                "type": "steps",
+                "source": "example",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "effects"
+              },
+              {
+                "type": "prose",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "review"
+          },
+          {
+            "type": "steps",
+            "source": "delivery"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "return"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "face-proof",
-    "title": "Blur Faces in Photos",
-    "jtbd": "Detect and blur faces locally in a JPEG, PNG or WebP photo, let users reveal selected faces, add masks or pixelate, then reopen the full-size PNG for zoom review and download that same file.",
-    "inputs": [
-      {
-        "id": "file",
-        "kind": "file",
-        "label": "Choose a photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "12 MP event JPEG, 3–6 MB",
-          "content": "group portrait with visible faces"
+    {
+      "id": "face-proof",
+      "title": "Blur Faces in Photos",
+      "jtbd": "Detect and blur faces locally in a JPEG, PNG or WebP photo, let users reveal selected faces, add masks or pixelate, then reopen the full-size PNG for zoom review and download that same file.",
+      "inputs": [
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "Choose a photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "12 MP event JPEG, 3–6 MB",
+            "content": "group portrait with visible faces"
+          }
+        },
+        {
+          "id": "effect",
+          "kind": "select",
+          "label": "Effect",
+          "options": [
+            {
+              "value": "blur",
+              "label": "Blur"
+            },
+            {
+              "value": "pixelate",
+              "label": "Pixelate"
+            },
+            {
+              "value": "solid",
+              "label": "Solid mask"
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "kind": "select",
+          "label": "Shape",
+          "options": [
+            {
+              "value": "oval",
+              "label": "Oval"
+            },
+            {
+              "value": "rectangle",
+              "label": "Rectangle"
+            }
+          ]
+        },
+        {
+          "id": "strength",
+          "kind": "number",
+          "label": "Strength"
         }
+      ],
+      "output": {
+        "label": "Download PNG",
+        "description": "首次选图后显示实际模型与运行库下载量、分块扫描进度，默认遮全部，点脸恢复、拖框补漏或调整效果，编码后重开原尺寸 PNG 可放大并下载同一文件。"
       },
-      {
-        "id": "effect",
-        "kind": "select",
-        "label": "Effect",
-        "options": [
-          {
-            "value": "blur",
-            "label": "Blur"
-          },
-          {
-            "value": "pixelate",
-            "label": "Pixelate"
-          },
-          {
-            "value": "solid",
-            "label": "Solid mask"
-          }
-        ]
-      },
-      {
-        "id": "shape",
-        "kind": "select",
-        "label": "Shape",
-        "options": [
-          {
-            "value": "oval",
-            "label": "Oval"
-          },
-          {
-            "value": "rectangle",
-            "label": "Rectangle"
-          }
-        ]
-      },
-      {
-        "id": "strength",
-        "kind": "number",
-        "label": "Strength"
-      }
+      "acceptance": [
+        {
+          "id": "manual-proof",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "file",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "Add mask"
+            },
+            {
+              "do": "click",
+              "target": "More options"
+            },
+            {
+              "do": "select",
+              "target": "#effect",
+              "value": "pixelate"
+            },
+            {
+              "do": "click",
+              "target": "Create PNG for review"
+            },
+            {
+              "do": "click",
+              "target": "Zoom in"
+            },
+            {
+              "do": "download",
+              "target": "Download PNG",
+              "type": "png"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "同源按需加载 YuNet 和 ONNX Runtime Web，本地工作线程处理，不发送照片。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Detect and blur faces locally in a JPEG, PNG or WebP photo, let users reveal selected faces, add masks or pixelate, then reopen the full-size PNG for zoom review and download that same file."
     ],
-    "output": {
-      "label": "Download PNG",
-      "description": "首次选图后显示实际模型与运行库下载量、分块扫描进度，默认遮全部，点脸恢复、拖框补漏或调整效果，编码后重开原尺寸 PNG 可放大并下载同一文件。"
-    },
-    "acceptance": [
-      {
-        "id": "manual-proof",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "file",
-            "fixture": "image-png"
-          },
-          {
-            "do": "click",
-            "target": "Add mask"
-          },
-          {
-            "do": "click",
-            "target": "More options"
-          },
-          {
-            "do": "select",
-            "target": "#effect",
-            "value": "pixelate"
-          },
-          {
-            "do": "click",
-            "target": "Create PNG for review"
-          },
-          {
-            "do": "click",
-            "target": "Zoom in"
-          },
-          {
-            "do": "download",
-            "target": "Download PNG",
-            "type": "png"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "同源按需加载 YuNet 和 ONNX Runtime Web，本地工作线程处理，不发送照片。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Detect and blur faces locally in a JPEG, PNG or WebP photo, let users reveal selected faces, add masks or pixelate, then reopen the full-size PNG for zoom review and download that same file."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "cc00b05252b1ef876190642b087f3b3053ef346bb3f0193a862280fdb27bcd63",
   "assetPlan": [
-  {
-    "path": "/images/graduation.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "Graduates posing together",
-    "source": "https://images.pexels.com/photos/33568693/pexels-photo-33568693.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/three-female-graduates-in-traditional-attire-33568693/",
-    "license": "pexels-license",
-    "attribution": "Skylight Views via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "example",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/entities/event.svg",
-    "subject": "One event",
-    "purpose": "",
-    "alt": "One event",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "event",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/albums.svg",
-    "subject": "Events per monthly batch allowance",
-    "purpose": "",
-    "alt": "Events per monthly batch allowance",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "albums",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/graduation.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "Graduates posing together",
+      "source": "https://images.pexels.com/photos/33568693/pexels-photo-33568693.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/three-female-graduates-in-traditional-attire-33568693/",
+      "license": "pexels-license",
+      "attribution": "Skylight Views via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/event.svg",
+      "subject": "One event",
+      "purpose": "",
+      "alt": "One event",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "event",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/albums.svg",
+      "subject": "Events per monthly batch allowance",
+      "purpose": "",
+      "alt": "Events per monthly batch allowance",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "albums",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#ffffff;--surface:#a1f3cf;--surface-alt:#e2fbef;--text:#102e29;--accent:#005744;--on-accent:#fff;--line:#337361;--radius:20px}body{background:white;color:var(--text);font-family:'Source Sans 3',sans-serif;line-height:1.55}h1,h2,h3,.ss-primary{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.035em}.ss-tool,.ss-drop{background:var(--surface);border-radius:var(--radius)}.ss-drop{border:2px dashed var(--line);border-radius:12px}.ss-drop:hover,.ss-drop.drag-over{background:#82e8bc;border-style:solid}.ss-primary,.ss-secondary,input,select,textarea{border:2px solid var(--accent);border-radius:12px;background:white;color:var(--text);transition:background-color 140ms ease}.ss-primary{background:var(--accent);color:white}.ss-primary:hover{background:#003f31}.ss-primary:active{background:#00291f}.ss-secondary:hover,input:hover,select:hover,textarea:hover{background:#d2f8e7}.ss-secondary:active{background:#92deb9}:focus-visible{outline:3px solid #102e29;outline-offset:4px}:disabled,[aria-disabled=true]{opacity:.55}input[type=range]{accent-color:var(--accent)}a{color:var(--accent)}a:hover{color:#102e29}a:active{background:#a1f3cf}@keyframes proof{from{opacity:.3;transform:translateY(2px)}to{opacity:1;transform:none}}[data-state=success] canvas{animation:proof 160ms ease-out}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "face-proof"
+    "executableCapabilityIds": [
+      "face-proof"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap"],
   "ogImage": "/images/graduation.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Photos",
-    "links": [
-      {
-        "label": "Blur Face",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refunds/"
-      },
-      {
-        "label": "Request a refund",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
+    {
+      "title": "Photos",
+      "links": [
+        {
+          "label": "Blur Face",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Request a refund",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Blur Face is an independent site run by its owner.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "Blur Face is an independent site run by its owner."
 }

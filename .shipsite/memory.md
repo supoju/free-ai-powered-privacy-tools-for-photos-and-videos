@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-15 · Keep the WebKit main-thread tile drawing path and recheck WASM memory limits when updating ONNX Runtime. — why: WebKit failed real group-photo detection before these changes; desktop and phone tests now detect three faces without WebGPU. (from run_f526ae89-a96)

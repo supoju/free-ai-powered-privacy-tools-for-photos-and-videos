@@ -24,8 +24,8 @@ export default function PricingPage({
                   return (
                     <article
                       key={item.title}
-                      className="bf-tier"
-                      data-period={
+                      className="ss-plan bf-tier"
+                      data-billing={
                         i === 0 ? undefined : i % 2 ? "month" : "year"
                       }
                     >

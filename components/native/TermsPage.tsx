@@ -15,7 +15,7 @@ export default function TermsPage({
       <main id="main" className="bf-terms">
         <Section title={c.h1} level={1} lead={inline(c.heroText)} />
         <div className="ss-lines bf-policy">
-          <nav aria-label={c.h1}>
+          <nav className="ss-cluster" aria-label={c.h1}>
             {c.sections.map((s) => (
               <a key={s.id} href={"#" + s.id}>
                 {s.title}
