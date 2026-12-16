@@ -1,6 +1,6 @@
 {
   "title": "About Blur Face – How Face Detection Works in Your Browser",
-  "description": "Does Blur Face upload your photos? Learn what your browser downloads, how detection differs from recognition and why some faces need a manual check.",
+  "description": "Blur Face processes photos in your browser without uploading them. Learn how face detection works and how to cover faces it misses.",
   "h1": "About Blur Face",
   "heroText": "Does Blur Face upload my photos? No. Your browser downloads the face detector on first use and processes your photos on your device.",
   "ctas": [

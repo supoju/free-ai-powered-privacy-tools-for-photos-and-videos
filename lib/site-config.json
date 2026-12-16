@@ -77,7 +77,7 @@
       "path": "/about/",
       "contentKey": "about",
       "title": "About Blur Face – How Face Detection Works in Your Browser",
-      "description": "Does Blur Face upload your photos? Learn what your browser downloads, how detection differs from recognition and why some faces need a manual check.",
+      "description": "Blur Face processes photos in your browser without uploading them. Learn how face detection works and how to cover faces it misses.",
       "index": true,
       "canonical": "/about/",
       "navLabel": "About",
