@@ -929,6 +929,7 @@
     }
   ],
   "footerNote": "Blur Face is an independent site run by its owner.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -937,7 +938,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-J7VW5YEN1D",
     "clarity": "zuh6ldosdg",

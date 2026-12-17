@@ -23,6 +23,7 @@ export default function HomePage({
               {c.faq?.length ? (
                 <Section title={u.bfFaq}>
                   <Faq items={c.faq} />
+                  <small>Last updated <time dateTime="2026-12-17">December 17, 2026</time></small>
                 </Section>
               ) : null}
               <Closing

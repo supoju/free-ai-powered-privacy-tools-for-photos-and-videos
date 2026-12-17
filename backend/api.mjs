@@ -64,7 +64,7 @@ export async function api(request, env) {
     const props = Object.fromEntries(
       Object.entries(b.props || {}).filter(
         ([k, v]) =>
-          /^(probe|retry|moment|where|reason|tier|tier_id|plan|product|offer|offer_id|experiment|variant|operation|capability|tool|error|duration_ms|amount_usd|value|count|format|source|device|referrer_host)$/.test(
+          /^(entrance|probe|retry|moment|where|reason|tier|tier_id|plan|product|offer|offer_id|experiment|variant|operation|capability|tool|error|duration_ms|amount_usd|value|count|format|source|device|referrer_host)$/.test(
             k,
           ) &&
           ["boolean", "number", "string"].includes(typeof v) &&
@@ -73,7 +73,7 @@ export async function api(request, env) {
     );
     await sql(
       "INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)",
-      uid(),
+      "evt_" + uid().replaceAll("-", "").slice(0, 16),
       b.name,
       String(b.path || "/")
         .split(/[?#]/)[0]
