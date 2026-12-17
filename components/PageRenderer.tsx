@@ -319,7 +319,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const organizationSchema = isHome ? {
     "@context": "https://schema.org",
     "@type": "Organization",
-    email: "hello@blurface.org",
+    email: "support@blurface.org",
     "@id": `${homeUrl}#organization`,
     name: config.brandName,
     url: homeUrl,

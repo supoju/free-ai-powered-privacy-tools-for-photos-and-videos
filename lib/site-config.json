@@ -897,8 +897,8 @@
           "href": "/contact/"
         },
         {
-          "label": "hello@blurface.org",
-          "href": "mailto:hello@blurface.org"
+          "label": "support@blurface.org",
+          "href": "mailto:support@blurface.org"
         },
         {
           "label": "Refunds",
@@ -939,6 +939,7 @@
   },
   "analyticsTags": {
     "ga4": "G-J7VW5YEN1D",
+    "clarity": "zuh6ldosdg",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "blurface.org"
