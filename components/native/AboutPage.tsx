@@ -38,6 +38,9 @@ export default function AboutPage({
                 text: inline(p.body),
               }))}
             />
+            {s.id === "scope" && (
+              <p><a href="/ai-baby-face-generator/">Baby face generator privacy guide</a></p>
+            )}
           </Section>
         ))}
         {c.faq?.length ? (

@@ -266,6 +266,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/ai-baby-face-generator/",
+      "contentKey": "ai-baby-face-generator",
+      "role": "guide",
+      "title": "AI Baby Face Generator: Family Photo Privacy Guide",
+      "description": "Check how baby face generators handle family photos, what to ask before uploading, and how to hide source portraits before sharing a collage.",
+      "index": true,
+      "navLabel": "Baby face generator privacy guide",
+      "lastModified": "2026-12-17",
+      "canonical": "/ai-baby-face-generator/"
     }
   ],
   "nav": [
@@ -882,6 +893,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Baby face generator privacy guide",
+          "href": "/ai-baby-face-generator/"
         }
       ]
     },
@@ -931,9 +946,8 @@
   "footerNote": "Blur Face is an independent site run by its owner.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "payment_platform"
     ]
