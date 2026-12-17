@@ -1,0 +1,62 @@
+{
+  "title": "AI Baby Face Generator: Family Photo Privacy Guide",
+  "description": "Check how baby face generators handle family photos, what to ask before uploading, and how to hide source portraits before sharing a collage.",
+  "h1": "AI Baby Face Generator: A Guide to Protecting Family Photos",
+  "heroText": "This is a family photo privacy guide, not a baby face generator. Generated baby faces are illustrations, not genetic predictions of what a future child will look like.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "before-you-upload",
+      "title": "What to check before you upload",
+      "body": "Before using a free online generator, get permission from everyone pictured to upload their photo to that service. Then check the service’s privacy policy and sharing settings.",
+      "items": [
+        {
+          "title": "Photo storage",
+          "body": "How long does the service keep your original photos? How long does it keep the generated images?"
+        },
+        {
+          "title": "Model training",
+          "body": "Does the service use uploads or results to train AI models? Can you opt out before uploading?"
+        },
+        {
+          "title": "Deletion",
+          "body": "How do you delete both the originals and the results? When does deletion take effect?"
+        },
+        {
+          "title": "Public access",
+          "body": "Are results public by default? Can anyone with a sharing link open the collage?"
+        }
+      ]
+    },
+    {
+      "id": "what-masking-protects",
+      "title": "What masking a collage protects",
+      "body": "Masking a finished collage hides details in the copy you share. It can’t undo an earlier upload or remove photos stored by the generator. If the service doesn’t explain how it handles your photos, skip the upload."
+    },
+    {
+      "id": "collage-example",
+      "title": "Before and after: an illustrative collage",
+      "body": "In this example, you want to share the generated baby image without identifying anyone in the source photos.",
+      "items": [
+        {
+          "title": "Before — original collage",
+          "body": "Two source portraits sit above the baby image, with a name beneath each portrait. Part of a bystander’s face appears at the far right edge of the second portrait."
+        },
+        {
+          "title": "After — sharing copy",
+          "body": "Mask both source portraits. Draw a separate mask over the bystander’s face, extending it to the edge of the collage. Cover each name with a manual mask and leave the baby image visible."
+        }
+      ]
+    },
+    {
+      "id": "mask-your-copy",
+      "title": "Make your sharing copy",
+      "body": "[Mask faces on your device](/) with BlurFace. Open the finished collage, adjust the masks and save the edited image as a separate copy."
+    },
+    {
+      "id": "review-the-export",
+      "title": "Review the saved image before sharing",
+      "body": "Reopen the exported copy and zoom in along the edges and over the portrait areas. Look for missed faces and check whether you can still read any part of a name. If you spot a gap, fix the mask and review the new export. Share only the copy you reviewed, not the original collage."
+    }
+  ]
+}
