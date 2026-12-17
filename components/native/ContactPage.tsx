@@ -18,6 +18,7 @@ export default function ContactPage({
         <div className="ss-lines bf-support">
           <Support u={u} />
           <div>
+            <a href="mailto:hello@blurface.org">hello@blurface.org</a>
             {c.sections.map((s) => (
               <article key={s.id} id={s.id}>
                 <h2>{s.title}</h2>

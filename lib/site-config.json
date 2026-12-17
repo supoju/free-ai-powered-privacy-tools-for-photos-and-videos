@@ -897,6 +897,10 @@
           "href": "/contact/"
         },
         {
+          "label": "hello@blurface.org",
+          "href": "mailto:hello@blurface.org"
+        },
+        {
           "label": "Refunds",
           "href": "/refunds/"
         },

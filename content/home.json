@@ -162,6 +162,7 @@
     "@graph": [
       {
         "@type": "Organization",
+        "email": "hello@blurface.org",
         "name": "Blur Face",
         "url": "https://site.example/"
       },
