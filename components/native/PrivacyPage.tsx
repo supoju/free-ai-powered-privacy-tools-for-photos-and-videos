@@ -31,6 +31,13 @@ export default function PrivacyPage({
                 band={i === 3}
                 lead={inline(s.body)}
               >
+                {s.id === "your-files" && (
+                  <p>
+                    Your browser downloads the face detector the first time you
+                    open a photo. The photo stays on your device.{" "}
+                    <a href="/">Blur faces in a photo</a>
+                  </p>
+                )}
                 {i === 3 ? <a href="/contact/">{u.bfRights}</a> : null}
               </Section>
             ))}

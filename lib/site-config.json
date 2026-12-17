@@ -155,7 +155,7 @@
       "copyContractRef": "copy:996c3681e506281271607ea4a2f5a7d0654bc117ed211148b01198a61931ce51",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-15"
+      "lastModified": "2026-12-17"
     },
     {
       "path": "/terms/",
@@ -934,6 +934,10 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-J7VW5YEN1D"
+    "ga4": "G-J7VW5YEN1D",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "blurface.org"
+    }
   }
 }
