@@ -32,20 +32,16 @@
     },
     {
       "id": "example",
-      "title": "Keep the graduate clear",
-      "body": "Imagine a photograph for a school newsletter. The graduate has agreed to appear, but her friend leaning in from behind and a guest walking past the camera haven’t.",
-      "steps": [
+      "title": "How to blur faces but keep one graduate clear",
+      "body": "Tap the middle graduate’s mask to keep her face clear, then drag from outside a mask to cover any exposed part of a neighboring face.",
+      "items": [
         {
-          "title": "Find the right face",
-          "body": "Follow the graduation cap down to the forehead. Tap that mask and check that you see the graduate’s eyes, not those of the friend just over her shoulder."
+          "title": "Original",
+          "body": "Look at the graduate on the left. A narrow strip along the outer edge of her face fell outside the first oval."
         },
         {
-          "title": "Look where their cheeks meet",
-          "body": "A sliver of the friend’s face can remain visible between the two outlines. Start a short drag outside the existing masks to cover the gap without hiding the graduate’s smile."
-        },
-        {
-          "title": "Follow the frame to the edge",
-          "body": "Only half the guest’s face made it into the shot. Draw a mask all the way to the picture edge. Look for an exposed eye near the corner, where the curved end of an oval can leave a gap."
+          "title": "Exported PNG",
+          "body": "The extra mask softens that left edge. The middle graduate’s eyes are clear, while neither neighbor’s eyes are distinct."
         }
       ]
     },
