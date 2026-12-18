@@ -37,6 +37,28 @@ export default function HomePage({
                 }
               />
             </Fragment>
+          ) : s.id === "example" ? (
+            <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+              <div className="ss-repel" data-nowrap>
+                {s.items?.map((item, index) => (
+                  <figure className="ss-flow" key={item.title}>
+                    <img
+                      src={index === 0 ? "/images/graduation.jpg" : "/images/graduation-blurred.png"}
+                      alt={index === 0 ? "Three graduates posing together" : "Only the middle graduate’s face remains clear"}
+                      width={948}
+                      height={1300}
+                      loading="lazy"
+                    />
+                    <figcaption><strong>{item.title}.</strong> {item.body}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <small>
+                <a href="https://www.pexels.com/photo/three-female-graduates-in-traditional-attire-33568693/">Photo by Skylight Views</a>
+                {" · "}<a href="https://www.pexels.com/license/">Pexels License</a>
+                {" · "}Edited with Blur Face in photo review mode.
+              </small>
+            </Section>
           ) : s.id === "delivery" && s.steps ? (
             <Section key={s.id} id={s.id}>
               <Faq
@@ -65,14 +87,6 @@ export default function HomePage({
               id={s.id === "editor" ? "start" : s.id}
               title={s.title}
               lead={s.body}
-              aside={
-                s.id === "example" && c.hero ? (
-                  <figure>
-                    <img src={c.hero.src} alt={c.hero.alt} loading="lazy" />
-                    <figcaption>{c.hero.caption}</figcaption>
-                  </figure>
-                ) : undefined
-              }
             >
               <Points
                 ordered={!!s.steps}
