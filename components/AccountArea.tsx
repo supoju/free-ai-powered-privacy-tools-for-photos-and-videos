@@ -7,7 +7,7 @@
 // (--accent, --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control); every word is a prop.
 //
 //   - Signed out: one "Sign in" control (data-shipsite-google-login) from GET /api/auth/config: ready, a link to
-//     /api/auth/google/start?returnTo=<this page>; not ready or no answer, a disabled "Sign-in coming soon" button.
+//     /api/auth/google/start?returnTo=<this page>; not ready or no answer, no control.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
@@ -32,7 +32,8 @@ export type Account =
 
 const HINT_COOKIE = "shipsite_session_hint";
 
-let current: Account = { status: "loading" };
+const initial: Account = { status: "loading" };
+let current: Account = initial;
 let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
@@ -63,7 +64,7 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+    .then((response) => response.ok ? response.json() : null).then((body) => body?.sign_in_ready === true && body?.google === true).catch(() => false);
   if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
@@ -86,11 +87,13 @@ export function refreshAccount(): Promise<void> {
   return pending;
 }
 
-/** Ends the session: the Worker clears its cookies, the header shows Sign in again at once. The fetch marker keeps the JSON answer — this is a button that fetches, never a bare link to the API. */
+/** Ends the session: the Worker clears its cookies, the header checks Google readiness again. The fetch marker keeps the JSON answer — this is a button that fetches, never a bare link to the API. */
 export async function signOut(): Promise<void> {
-  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
+  const result = await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).catch(() => null);
+  if (!result?.ok) return;
   clearSessionHint();
-  publish({ status: "signed-out", signInReady: true });
+  publish(initial);
+  await refreshAccount();
 }
 
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
@@ -98,7 +101,7 @@ export function useAccount(): Account {
   const account = useSyncExternalStore(
     (listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
     () => current,
-    () => ({ status: "loading" }) as Account,
+    () => initial,
   );
   useEffect(() => {
     if (current.status === "loading") void refreshAccount();
@@ -122,7 +125,7 @@ export type AccountAreaLabels = {
 };
 
 const ENGLISH: AccountAreaLabels = {
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in with Google", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -141,7 +144,6 @@ const look: Record<string, CSSProperties> = {
   area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
-  disabled: { opacity: 0.6, cursor: "not-allowed" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
@@ -191,11 +193,10 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
+    if (!ready) return null;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+        <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
       </div>
     );
   }
