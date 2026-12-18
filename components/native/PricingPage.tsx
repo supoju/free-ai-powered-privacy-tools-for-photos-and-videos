@@ -14,7 +14,7 @@ export default function PricingPage({
     <>
       <SiteHeader config={config} route={route} />
       <main id="main" className="bf-pricing">
-        <Section className="[&_h1]:text-5" title={c.h1} level={1} lead={inline(c.heroText)} />
+        <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} lead={inline(c.heroText)} />
         {c.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
             {s.items?.length ? (
