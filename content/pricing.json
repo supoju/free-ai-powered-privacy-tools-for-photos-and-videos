@@ -1,11 +1,11 @@
 {
-  "title": "BlurFace pricing – Batch Photo Review",
-  "description": "Compare Blur Face pricing for occasional photos and event albums. See batch sizes, monthly allowances and annual savings for Pro and Studio.",
-  "h1": "Blur Face pricing",
-  "heroText": "Sharing a photo from a meetup or reviewing a whole event album? Choose a plan that fits your busiest shoot.",
+  "title": "Blur Face Pricing | Batch Photo Review",
+  "description": "Compare Blur Face pricing for individual photos and event galleries. See batch sizes, monthly allowances and annual savings.",
+  "h1": "Blur Face Pricing",
+  "heroText": "Choose a plan for occasional posts, recurring events or full galleries.",
   "ctas": [
     {
-      "label": "Review a photo for free",
+      "label": "Edit a photo for free",
       "href": "/",
       "primary": false
     }
@@ -14,38 +14,38 @@
     {
       "id": "plans",
       "title": "Monthly or yearly",
-      "body": "Try a photo before paying.",
+      "body": "No account needed for free editing.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0 · One photo at a time · Selective face blur · Manual masks · Full-size PNG review"
+          "title": "Free · Occasional posts",
+          "body": "$0. Edit one photo at a time. Blur faces, adjust masks and review the full-size PNG."
         },
         {
-          "title": "Pro",
-          "body": "$10/month · Batch photo review · Up to 50 photos per batch · 500 photos per month"
+          "title": "Pro · Event photographers",
+          "body": "$10 a month. Review event sets, correct masks and download PNGs. 500 photos per month, 50 photos per batch."
         },
         {
-          "title": "Pro (yearly)",
-          "body": "$7/month · Save 30% · Billed $84 yearly · Batch photo review · Up to 50 photos per batch · 500 photos per month"
+          "title": "Pro · Regular events",
+          "body": "$7 a month, billed $84 yearly. Save 30%. Batch review, mask corrections and PNG downloads. 500 photos per month, 50 photos per batch."
         },
         {
-          "title": "Studio",
-          "body": "$30/month · Large album review · Up to 200 photos per batch · 2000 photos per month"
+          "title": "Studio · Large galleries",
+          "body": "$30 a month. Review larger sets, adjust face coverage and export PNGs. 2000 photos per month, 200 photos per batch."
         },
         {
-          "title": "Studio (yearly)",
-          "body": "$23/month · Save 23% · Billed $276 yearly · Large album review · Up to 200 photos per batch · 2000 photos per month"
+          "title": "Studio · Year-round galleries",
+          "body": "$23 a month, billed $276 yearly. Save about 23%. Large batch review, mask adjustments and PNG exports. 2000 photos per month, 200 photos per batch."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare album sizes",
-      "body": "Here’s how a 100-photo event fits each plan.",
+      "title": "Compare review capacity",
+      "body": "For a gallery of 100 photos, compare how many sets you’ll need.",
       "table": {
-        "caption": "Batch review for 100-photo albums",
+        "caption": "Review workload by plan",
         "columns": [
-          "Workload",
+          "Capacity",
           "Free",
           "Pro",
           "Studio"
@@ -53,52 +53,49 @@
         "rows": [
           {
             "cells": [
-              "One event",
-              "100 individual reviews",
-              "2 batches",
-              "1 batch"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "event",
-            "observedAt": "2026-12-15"
+              "Photos per batch",
+              "Single photo",
+              "50",
+              "200"
+            ]
           },
           {
             "cells": [
-              "Events per monthly batch allowance",
-              "No batch review",
-              "5",
-              "20"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "albums",
-            "observedAt": "2026-12-15"
+              "Photos per month",
+              "No batch plan",
+              "500",
+              "2000"
+            ]
+          },
+          {
+            "cells": [
+              "Sets for 100 photos",
+              "100 individual edits",
+              "2 batches",
+              "1 batch"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-15"
+        ]
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "For a charge you don’t recognize, [contact support](/contact/)."
+      "body": "Check the billing period on your receipt before matching it to a bank charge."
     }
   ],
   "faq": [
     {
-      "question": "When do I pay?",
-      "answer": "You pay for the full billing period at checkout. Your subscription renews on the same schedule unless you cancel. See the [subscription terms](/terms/)."
-    },
-    {
-      "question": "Can I use my whole year’s allowance at once?",
-      "answer": "No. Usage resets monthly even when you pay annually."
+      "question": "When will I pay again?",
+      "answer": "Your plan renews at the selected rate each month or year unless you cancel. Annual billing does not combine monthly allowances into one yearly pool."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Follow the [cancellation instructions](/refunds/) before your next billing date."
+      "answer": "[Sign in](/login/) with the account used to subscribe. If you can’t find the cancellation option, [contact support](/contact/) before renewal."
     },
     {
-      "question": "Does cancellation refund my payment?",
-      "answer": "No. Ask explicitly for a refund when you cancel and include the charge date and reason."
+      "question": "Does cancelling refund a payment?",
+      "answer": "No. Follow the [refund and cancellation instructions](/refunds/) to request a review of an existing charge."
     }
   ],
   "schema": {
@@ -111,13 +108,13 @@
             "@type": "ListItem",
             "position": 1,
             "name": "Blur Face",
-            "item": "https://site.example/"
+            "item": "https://blurface.org/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "item": "https://blurface.org/pricing/"
           }
         ]
       },
@@ -126,18 +123,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When do I pay?",
+            "name": "When will I pay again?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You pay for the full billing period at checkout. Your subscription renews on the same schedule unless you cancel."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use my whole year’s allowance at once?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Usage resets monthly even when you pay annually."
+              "text": "Your plan renews at the selected rate each month or year unless you cancel. Annual billing does not combine monthly allowances into one yearly pool."
             }
           },
           {
@@ -145,15 +134,15 @@
             "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Follow the cancellation instructions before your next billing date."
+              "text": "Sign in with the account used to subscribe. If you can’t find the cancellation option, contact support before renewal."
             }
           },
           {
             "@type": "Question",
-            "name": "Does cancellation refund my payment?",
+            "name": "Does cancelling refund a payment?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Ask explicitly for a refund when you cancel and include the charge date and reason."
+              "text": "No. Follow the refund and cancellation instructions to request a review of an existing charge."
             }
           }
         ]

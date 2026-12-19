@@ -1,24 +1,43 @@
 {
   "title": "Contact Blur Face Support",
-  "description": "Report a missed face, ask about a charge or request deletion. Find out what to include without sharing your original picture.",
-  "h1": "Contact Blur Face support",
-  "heroText": "Use this form to write to the site owner and leave a reply address. Don’t include private photos, passwords or card numbers.",
+  "description": "Report a missed face, a Google sign-in problem or a billing issue without sending your original photo.",
+  "h1": "Contact Blur Face Support",
+  "heroText": "Use this form to write to the site owner. Leave out photos, passwords, sign-in codes and card details.",
   "ctas": [],
   "sections": [
     {
-      "id": "photo",
-      "title": "Photo problems and suggestions",
-      "body": "Tell us your browser and file type. Did a mask miss a face in the [free photo editor](/), or did the downloaded PNG look different from the review? Describe what you expected to see."
+      "id": "editor",
+      "title": "Editing and feature requests",
+      "body": "Give the file type, browser and expected result. For example, “I covered a face at the left edge, but it was visible in the PNG.”",
+      "items": [
+        {
+          "title": "Missing feature",
+          "body": "Describe the task you couldn’t finish in the [free editor](/) and what you needed to share."
+        },
+        {
+          "title": "Lost file",
+          "body": "Support can’t recover a local photo from your browser."
+        }
+      ]
     },
     {
-      "id": "billing",
-      "title": "Payments and plans",
-      "body": "For a billing question, include the plan name, payment date and receipt reference if available. See [refunds and cancellation](/refunds/) for disputes."
-    },
-    {
-      "id": "data",
-      "title": "Privacy and deletion",
-      "body": "Identify the support message or account you want us to review or delete. We can’t recover a local photo or remove copies you shared elsewhere."
+      "id": "requests",
+      "title": "Account and privacy requests",
+      "body": "Include a reply address so the owner can follow up.",
+      "items": [
+        {
+          "title": "Google sign-in",
+          "body": "Say whether the error appeared before or after returning to Blur Face. Include the error text, not the return URL."
+        },
+        {
+          "title": "Billing",
+          "body": "Include your receipt reference and charge date. For a disputed payment, see [refund help](/refund/)."
+        },
+        {
+          "title": "Deletion",
+          "body": "Identify the account or message you want deleted and when you used it."
+        }
+      ]
     }
   ],
   "schema": {
@@ -29,13 +48,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Blur Face",
-        "item": "https://site.example/"
+        "item": "https://blurface.org/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Contact",
-        "item": "https://site.example/contact/"
+        "item": "https://blurface.org/contact/"
       }
     ]
   }

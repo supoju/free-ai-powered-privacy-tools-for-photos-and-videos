@@ -1,25 +1,25 @@
 {
-  "title": "Cookie Policy — Blur Face",
-  "description": "Cookie Policy for Blur Face: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Blur Face. Practices change only after this page is updated.",
+  "title": "Cookies and Sign-In | Blur Face",
+  "description": "How cookies affect sign-in, how to clear site data and what to report if your session ends unexpectedly.",
+  "h1": "Cookies and sign-in",
+  "heroText": "A session cookie can keep you signed in as you move between pages. You can edit a photo for free on Blur Face without signing in.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "clear",
+      "title": "Clear site data",
+      "body": "In your browser’s privacy settings, search for blurface.org under site data and remove its cookies. This may sign you out of this browser without signing you out of Google."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "trouble",
+      "title": "Unexpected sign-outs",
+      "body": "If you return from Google and see another sign-in request, check whether your browser blocks cookies for this site. Use the [support form](/contact/) to report your browser and where the loop starts, without sending cookie values or return links."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-15"
+    "name": "Cookies and sign-in",
+    "url": "https://blurface.org/cookies/"
   }
 }

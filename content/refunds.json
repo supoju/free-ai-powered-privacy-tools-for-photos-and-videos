@@ -1,24 +1,31 @@
 {
   "title": "Blur Face Refunds and Cancellation",
-  "description": "Stop renewal of a batch review plan or request a refund for a billing error or an undelivered purchase.",
-  "h1": "Blur Face refunds and cancellation",
-  "heroText": "Cancellation stops future renewals. If you also want a past charge reviewed, ask for a refund in the same message.",
+  "description": "Stop subscription renewal or request a review of a Blur Face charge. Find out what to include if you were billed twice.",
+  "h1": "Blur Face Refunds and Cancellation",
+  "heroText": "Cancellation stops future renewals. A refund request concerns money already paid and needs a separate review.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancel",
+      "id": "renewal",
       "title": "Stop your subscription",
-      "body": "[Contact support](/contact/) before renewal with the email and plan name on your receipt. Ask when access ends. The [single-photo editor](/) remains free."
+      "body": "[Sign in](/login/) with the Google account used at checkout and cancel before your next renewal. Keep the cancellation confirmation.",
+      "items": [
+        {
+          "title": "Can’t access the account?",
+          "body": "[Contact support](/contact/) with the subscription reference and specify that you want to stop renewal. Signing out alone won’t change your billing."
+        }
+      ]
     },
     {
-      "id": "review",
+      "id": "charges",
       "title": "Request a refund",
-      "body": "Include the date, amount and receipt reference for the charge. Describe the issue, such as a duplicate payment or missing access to the [plan](/pricing/). Keep your photos private."
-    },
-    {
-      "id": "outcome",
-      "title": "How requests are resolved",
-      "body": "If we can’t deliver a paid service, we’ll refund the undelivered purchase. We review other requests individually. Your rights under applicable law still apply."
+      "body": "Use [refund help](/refund/) to identify the charge and explain what went wrong. For duplicate payments, include both receipt references so the owner can compare the transactions.",
+      "items": [
+        {
+          "title": "Undelivered purchases",
+          "body": "If we cannot deliver a paid service you purchased, we will refund it. Your rights under applicable law are unaffected."
+        }
+      ]
     }
   ],
   "schema": {
@@ -29,13 +36,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Blur Face",
-        "item": "https://site.example/"
+        "item": "https://blurface.org/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Refunds",
-        "item": "https://site.example/refunds/"
+        "item": "https://blurface.org/refunds/"
       }
     ]
   }

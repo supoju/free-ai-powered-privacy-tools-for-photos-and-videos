@@ -1,40 +1,34 @@
 {
-  "title": "About Blur Face – How Face Detection Works in Your Browser",
-  "description": "Blur Face processes photos in your browser without uploading them. Learn how face detection works and how to cover faces it misses.",
+  "title": "About Blur Face | How Photo Review Works",
+  "description": "See how Blur Face finds faces, why a side view can escape detection and how to check the file you share.",
   "h1": "About Blur Face",
-  "heroText": "Does Blur Face upload my photos? No. Your browser downloads the face detector on first use and processes your photos on your device.",
-  "ctas": [
-    {
-      "label": "Open the photo editor",
-      "href": "/#editor",
-      "primary": true
-    }
-  ],
+  "heroText": "Blur Face helps you share a group photo when only some people want to be visible.",
+  "ctas": [],
   "sections": [
     {
       "id": "method",
-      "title": "How detection works",
-      "body": "The free photo editor looks for faces in your browser and places a mask over each match. Tap a mask to leave that person visible. Review the actual PNG before you save it.",
+      "title": "From photo to PNG",
+      "body": "The [free editor](/) detects faces in a JPEG, PNG or WebP on your device. Large photos can exceed browser memory when you reopen the full-size PNG for review.",
       "items": [
         {
-          "title": "Missed faces",
-          "body": "A profile or a face behind another person can escape detection. Drag across the missing face to cover it, then check the edges at full size."
+          "title": "Check the back row",
+          "body": "Detection can miss small faces and side profiles. Zoom in and draw a box around anyone left exposed."
         },
         {
-          "title": "Large photos",
-          "body": "Creating and reopening a full-size PNG takes memory. If the browser runs out, try a smaller copy of the photo."
+          "title": "Keep someone visible",
+          "body": "Reveal a selected face before exporting, then check that adjacent masks still cover the right people."
         }
       ]
     },
     {
-      "id": "scope",
-      "title": "What stays out",
-      "body": "The editor finds faces without identifying people by name. It works on still photos, not video. See the [privacy policy](/privacy/) for details."
+      "id": "identity",
+      "title": "Faces without names",
+      "body": "The editor locates faces without telling you who they belong to or who has agreed to appear."
     },
     {
       "id": "owner",
       "title": "Who runs it",
-      "body": "Blur Face is an independent site. [Contact the owner](/contact/) to describe a missed face or suggest a change without sending your photo."
+      "body": "Blur Face is an independent site run by its owner. [Send a question](/contact/) or read the [photo privacy policy](/privacy/)."
     }
   ],
   "schema": {
@@ -45,13 +39,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Blur Face",
-        "item": "https://site.example/"
+        "item": "https://blurface.org/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "About",
-        "item": "https://site.example/about/"
+        "item": "https://blurface.org/about/"
       }
     ]
   }
