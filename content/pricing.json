@@ -91,7 +91,7 @@
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "[Sign in](/login/) with the account used to subscribe. Open the account menu and select Manage subscription to cancel. If it’s unavailable, [contact support](/contact/) before renewal."
+      "answer": "[Sign in](/login/) with the account used to subscribe. Choose Manage or cancel subscription on the pricing page. If it’s unavailable, [contact support](/contact/) before renewal."
     },
     {
       "question": "Does cancelling refund a payment?",
@@ -134,7 +134,7 @@
             "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sign in with the account used to subscribe. Open the account menu and select Manage subscription to cancel. If it’s unavailable, contact support before renewal."
+              "text": "Sign in with the account used to subscribe. Choose Manage or cancel subscription on the pricing page. If it’s unavailable, contact support before renewal."
             }
           },
           {

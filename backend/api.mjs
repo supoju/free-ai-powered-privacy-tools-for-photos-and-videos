@@ -270,10 +270,10 @@ export async function api(request, env) {
       project: env.SHIPSITE_PROJECT_ID,
       products: {},
     });
-  if (p.startsWith("pay/") && p !== "pay/plan")
+  if (p.startsWith("pay/") && p !== "pay/plan" && p !== "pay/portal")
     return (html || request.headers.get("Sec-Fetch-Mode") === "navigate")
       ? new Response(null, { status: 303, headers: {
-          Location: p === "pay/portal" ? "/contact/" : "/pricing/",
+          Location: "/pricing/",
           "Cache-Control": "no-store",
         } })
       : fail("payments_not_configured", 503);
@@ -294,6 +294,12 @@ export async function api(request, env) {
       ).first()),
     tier = sub?.plan || "free",
     limits = plans[tier];
+  if (p === "pay/portal") {
+    const state = !owner ? "signin" : !sub ? "none" : "support";
+    return new Response(null, { status: 303, headers: {
+      Location: `/pricing/?billing=${state}#subscription`, "Cache-Control": "no-store",
+    } });
+  }
   if (p === "pay/plan") return json({ plans, plan: tier, tier, active: !!sub, limits });
   if (!owner) return fail("sign_in_required", 401);
   if (p === "auth/me")

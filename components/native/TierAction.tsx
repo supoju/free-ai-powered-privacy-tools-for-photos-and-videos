@@ -17,12 +17,15 @@ export function useTierReady(tier:string) {
 
       controller = new AbortController();
       const {signal} = controller;
-      fetch('/api/pay/status', {cache:'no-store', signal})
-        .then(r => r.ok ? r.json() : null)
-        .then(s => {
-          const product = s?.products?.[tier];
+      Promise.all(['/api/pay/status','/api/pay/plan','/api/auth/config','/api/auth/me'].map(path =>
+        fetch(path, {cache:'no-store', signal}).then(r => r.ok ? r.json() : null)))
+        .then(([s, plan, auth, me]) => {
+          const limits = plan?.plans?.[tier];
+          const pro = tier.startsWith('pro');
           if (!signal.aborted && s?.keysBound === true && s.ready === true &&
-              ['test','live'].includes(s.mode) && typeof product === 'string' && product.trim()) {
+              ['test','live'].includes(s.mode) && typeof s.products?.[tier] === 'string' && s.products[tier].trim() &&
+              auth?.sign_in_ready === true && me?.email && plan?.active === false &&
+              limits?.batch_limit === (pro ? 50 : 200) && limits.monthly_limit === (pro ? 500 : 2000)) {
             setReadyTier(tier);
           }
         })
@@ -47,11 +50,18 @@ export function TierAction({tier,label,paused,title,price,features}:{tier:string
     <h3>{name}</h3><p>{audience}</p>
     <strong>{price}</strong>
     <ul>{features.map(f => <li key={f}>{f}</li>)}</ul>
-    <div role={ready ? undefined : "status"} aria-label={ready ? undefined : paused}>
-      <a inert={!ready} href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}
+    {ready ? <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}
         data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier}
-        aria-disabled={!ready} tabIndex={ready ? undefined : -1}
-        className={ready ? 'ss-primary' : undefined}>{ready ? label : paused}</a>
-    </div>
+        className="ss-primary">{label}</a> : <p role="status">{paused}</p>}
   </article>;
+}
+
+export function BillingNotice() {
+  const [state, setState] = useState('');
+  useEffect(() => setState(new URLSearchParams(location.search).get('billing') || ''), []);
+  return <div role="status">
+    {state === 'signin' && <p>Sign in with Google using the account you subscribed with, then choose Manage or cancel subscription again.</p>}
+    {state === 'none' && <p>No active subscription was found for this account. Check which Google account you used or <a href="/contact/">contact support</a>.</p>}
+    {state === 'support' && <p>Self-service billing is unavailable. <a href="/contact/">Contact support to manage or cancel before renewal</a>.</p>}
+  </div>;
 }

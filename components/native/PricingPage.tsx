@@ -3,6 +3,7 @@ import { Section, Points, Faq } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { inline } from "./inline";
+import { BillingNotice } from "./TierAction";
 import { Plans } from "../Layout";
 import { TierAction } from "./TierAction";
 const tierIds = ['free', 'pro', 'pro-year', 'studio', 'studio-year'];
@@ -20,6 +21,7 @@ export default function PricingPage({
         {c.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
             {s.items?.length ? (
+              <>
               <Plans periods={{ month: u.bfMonth, year: u.bfYear }}>
                 {s.items.map((item, i) => {
                   const [price, ...features] = item.body.split(/(?<=\.) /);
@@ -40,6 +42,9 @@ export default function PricingPage({
                   );
                 })}
               </Plans>
+              <p id="subscription"><a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel subscription</a></p>
+              <BillingNotice />
+              </>
             ) : null}
             {s.table ? (
               <div className="ss-scroll">
