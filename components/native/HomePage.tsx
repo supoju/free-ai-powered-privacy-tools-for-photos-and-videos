@@ -95,9 +95,6 @@ export default function HomePage({
                   text: p.body,
                 }))}
               />
-              {s.id === "review" && (
-                <p><a href="/ai-baby-face-generator/">Baby face generator privacy guide</a></p>
-              )}
             </Section>
           ),
         )}

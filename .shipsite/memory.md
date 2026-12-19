@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-15 · 成品复核必须重新解码即将下载的同一份原尺寸文件，修改遮罩后撤销旧下载。 — why: 只隐藏编辑框不能验证交片文件；图库合照与草稿范围不代表检测结果。 (from run_cf7d25d3-912-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-19 · QA keeps finding: commerce:site-payment-unwired:pro:/pricing/ — the pricing page sells the "pro" plan but has no checkout link for it: give that plan's call to action <a href="/api/pay/checkout?plan=pro" data-shipsite-ch — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 7×] (from run_55f2e7f8-bd9-infra-qa)
 
 ## Lessons
 - 2026-12-15 · Keep the WebKit main-thread tile drawing path and recheck WASM memory limits when updating ONNX Runtime. — why: WebKit failed real group-photo detection before these changes; desktop and phone tests now detect three faces without WebGPU. (from run_f526ae89-a96)
