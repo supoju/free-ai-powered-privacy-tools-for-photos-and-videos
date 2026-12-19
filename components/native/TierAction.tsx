@@ -35,11 +35,19 @@ export function TierAction({tier,label,paused}:{tier:string;label:string;paused:
     };
   }, [tier]);
 
-  if (readyTier !== tier) return <p role="status">{paused}</p>;
-  return <a
-    href={`/api/pay/checkout?plan=${tier}`}
-    data-shipsite-checkout data-product={tier}
-    data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier}
-    className="ss-primary"
-  >{label}</a>;
+  // Both periods ship in the static page. Only expose the selected offer
+  // after the Worker confirms that its specific product can be purchased.
+  const disabled = readyTier !== tier;
+  return <>
+    {disabled && <p role="status">{paused}</p>}
+    <a
+      href={`/api/pay/checkout?plan=${tier}`}
+      data-shipsite-checkout data-product={tier}
+      data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier}
+      hidden={disabled} inert={disabled} aria-disabled={disabled}
+      style={disabled ? {display:'none'} : undefined}
+      onClick={event => { if (disabled) event.preventDefault(); }}
+      className="ss-primary"
+    >{label}</a>
+  </>;
 }
