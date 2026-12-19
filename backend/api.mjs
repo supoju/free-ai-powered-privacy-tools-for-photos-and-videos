@@ -44,6 +44,35 @@ export async function api(request, env) {
     (!isPost && request.method !== "GET")
   )
     return fail("method", 405);
+  if (p === "pay/webhook") {
+    const secret = env.SHIPSITE_ENVIRONMENT === "production"
+      ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET;
+    const fields = (request.headers.get("stripe-signature") || "").split(",").map(v => v.trim());
+    const timestamp = fields.find(v => /^t=\d+$/.test(v))?.slice(2);
+    const signatures = fields.filter(v => /^v1=[0-9a-f]{64}$/i.test(v));
+    if (!secret || !timestamp || !signatures.length || Math.abs(Date.now()/1000 - Number(timestamp)) > 300)
+      return fail("invalid_signature");
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", encoder.encode(secret),
+      { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+    const raw = await request.arrayBuffer();
+    const prefix = encoder.encode(timestamp + ".");
+    const signed = new Uint8Array(prefix.length + raw.byteLength);
+    signed.set(prefix);
+    signed.set(new Uint8Array(raw), prefix.length);
+    for (const field of signatures) {
+      const mac = Uint8Array.from(field.slice(3).match(/../g), byte => parseInt(byte, 16));
+      if (await crypto.subtle.verify("HMAC", key, mac, signed)) {
+        try {
+          const event = JSON.parse(new TextDecoder().decode(raw));
+          if (!event?.type || !event.data?.object) return fail("invalid_event");
+        } catch { return fail("invalid_json"); }
+        // Never acknowledge delivery until a provider is connected for fulfillment.
+        return fail("payments_not_configured", 503);
+      }
+    }
+    return fail("invalid_signature");
+  }
   let b = {};
   if (isPost) {
     if (Number(request.headers.get("content-length")) > 20000)
@@ -185,8 +214,9 @@ export async function api(request, env) {
       ).first())
     )
       return html
-        ? Response.redirect(url.origin + "/?auth=failed")
+        ? Response.redirect(url.origin + "/login/?auth=failed")
         : fail("invalid_state");
+    try {
     const tokens = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       body: new URLSearchParams({
@@ -197,7 +227,7 @@ export async function api(request, env) {
         redirect_uri: callback,
       }),
     }).then((r) => r.json());
-    if (!tokens.id_token) return fail("invalid_code");
+    if (!tokens.id_token) return html ? Response.redirect(url.origin + "/login/?auth=failed") : fail("invalid_code");
     const profile = await fetch(
       "https://oauth2.googleapis.com/tokeninfo?id_token=" +
         encodeURIComponent(tokens.id_token),
@@ -212,7 +242,7 @@ export async function api(request, env) {
       !profile.sub ||
       !profile.email
     )
-      return fail("invalid_identity", 403);
+      return html ? Response.redirect(url.origin + "/login/?auth=failed") : fail("invalid_identity", 403);
     const token = uid() + uid();
     await sql(
       "INSERT INTO shipsite_sessions VALUES(?,?,?,?,?)",
@@ -223,6 +253,9 @@ export async function api(request, env) {
       new Date(Date.now() + 604800000).toISOString(),
     ).run();
     return redirect("/", 302, token);
+    } catch {
+      return html ? Response.redirect(url.origin + "/login/?auth=failed") : fail("sign_in_unavailable",503);
+    }
   }
   const digest = await hash(cookie("shipsite_session"));
   if (p === "auth/logout") {

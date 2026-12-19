@@ -4,6 +4,8 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { inline } from "./inline";
 import { Plans } from "../Layout";
+import { TierAction } from "./TierAction";
+const tierIds = ['free', 'pro', 'pro-year', 'studio', 'studio-year'];
 export default function PricingPage({
   content: c,
   config,
@@ -20,7 +22,7 @@ export default function PricingPage({
             {s.items?.length ? (
               <Plans periods={{ month: u.bfMonth, year: u.bfYear }}>
                 {s.items.map((item, i) => {
-                  const [price, ...features] = item.body.split(" · ");
+                  const [price, ...features] = item.body.split(/(?<=\.) /);
                   return (
                     <article
                       key={item.title}
@@ -29,7 +31,7 @@ export default function PricingPage({
                         i === 0 ? undefined : i % 2 ? "month" : "year"
                       }
                     >
-                      <h3>{item.title}</h3>
+                      <h3>{item.title.split(" · ")[0]}</h3><p>{item.title.split(" · ")[1]}</p>
                       <strong>{price}</strong>
                       <ul>
                         {features.map((f) => (
@@ -41,7 +43,7 @@ export default function PricingPage({
                           {c.ctas[0].label}
                         </a>
                       ) : (
-                        <p>{u.bfPaused}</p>
+                        <TierAction tier={tierIds[i]} label={`${u.bfChoosePlan} ${item.title.split(" · ")[0]} ${price}`} paused={u.bfPaused} />
                       )}
                     </article>
                   );
