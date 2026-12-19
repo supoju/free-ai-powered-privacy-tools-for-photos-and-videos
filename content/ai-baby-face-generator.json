@@ -2,13 +2,13 @@
   "title": "AI Baby Face Generator: Family Photo Privacy Guide",
   "description": "Check how baby face generators handle family photos, what to ask before uploading, and how to hide source portraits before sharing a collage.",
   "h1": "AI Baby Face Generator: A Guide to Protecting Family Photos",
-  "heroText": "This is a family photo privacy guide, not a baby face generator. Generated baby faces are illustrations, not genetic predictions of what a future child will look like.",
+  "heroText": "Masking changes only the copy you share. It can’t undo an upload or delete photos a generator has stored. Blur Face edits photos on your device. It doesn’t generate baby faces.",
   "ctas": [],
   "sections": [
     {
       "id": "before-you-upload",
       "title": "What to check before you upload",
-      "body": "Before using a free online generator, get permission from everyone pictured to upload their photo to that service. Then check the service’s privacy policy and sharing settings.",
+      "body": "Ask everyone pictured for permission to send their photo to that specific service. Check its privacy policy and sharing settings first. If the answers below aren’t clear, skip the upload.",
       "items": [
         {
           "title": "Photo storage",
@@ -30,33 +30,53 @@
     },
     {
       "id": "what-masking-protects",
-      "title": "What masking a collage protects",
-      "body": "Masking a finished collage hides details in the copy you share. It can’t undo an earlier upload or remove photos stored by the generator. If the service doesn’t explain how it handles your photos, skip the upload."
+      "title": "What a baby image tells you",
+      "body": "An AI baby face generator makes an illustration, not a genetic prediction of what a future child will look like."
     },
     {
       "id": "collage-example",
-      "title": "Before and after: an illustrative collage",
-      "body": "In this example, you want to share the generated baby image without identifying anyone in the source photos.",
+      "title": "One collage, before and after",
+      "body": "Compare the original with the PNG saved from Blur Face. We used stock photos and fictitious names. The baby photo stands in for the result you want to keep clear.",
       "items": [
         {
-          "title": "Before — original collage",
-          "body": "Two source portraits sit above the baby image, with a name beneath each portrait. Part of a bystander’s face appears at the far right edge of the second portrait."
+          "title": "Original collage",
+          "body": "Look past Mira Vale and Theo Knox to the strip of a third portrait at the right edge."
         },
         {
-          "title": "After — sharing copy",
-          "body": "Mask both source portraits. Draw a separate mask over the bystander’s face, extending it to the edge of the collage. Cover each name with a manual mask and leave the baby image visible."
+          "title": "Saved PNG",
+          "body": "Five solid rectangles cover both portraits, both names and the strip at the edge. The baby photo stays visible."
         }
       ]
     },
     {
       "id": "mask-your-copy",
       "title": "Make your sharing copy",
-      "body": "[Mask faces on your device](/) with BlurFace. Open the finished collage, adjust the masks and save the edited image as a separate copy."
+      "body": "[Choose a photo in Blur Face](/#editor) and open the finished collage from your device.",
+      "items": [
+        {
+          "title": "Set the mask",
+          "body": "Open More options. Choose Solid mask and Rectangle. If face detection marked the baby, tap that mask to leave the result clear."
+        },
+        {
+          "title": "Cover the source photos",
+          "body": "Drag across each portrait from corner to corner. Include the background if it shows a recognizable place. Draw a separate rectangle over the bystander, all the way to the right edge."
+        },
+        {
+          "title": "Hide the names",
+          "body": "Draw a box around each line of text. Leave space beyond the first and last letters. Check for usernames in the corners, too."
+        }
+      ]
     },
     {
       "id": "review-the-export",
       "title": "Review the saved image before sharing",
-      "body": "Reopen the exported copy and zoom in along the edges and over the portrait areas. Look for missed faces and check whether you can still read any part of a name. If you spot a gap, fix the mask and review the new export. Share only the copy you reviewed, not the original collage."
+      "body": "Select Create PNG for review, then Download PNG. Reopen the downloaded file in your photo viewer and zoom in. In this example, look for the final “e” in Vale and “x” in Knox. Scan all four edges for slivers of a face, then check that the baby image is still clear.",
+      "items": [
+        {
+          "title": "If you spot a gap",
+          "body": "Extend the mask in the editor, create a new PNG and repeat the check. Share only the file you reviewed, not the original or a link to the generator’s gallery."
+        }
+      ]
     }
   ]
 }

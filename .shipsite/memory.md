@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-19 · 首页账号入口放在菜单外；不能把配置就绪或跳到 Google 当作登录成功。 — why: 正式站配置两项均真但页头无入口，必须在电脑和手机确认回站会话、刷新保持与退出。 (from run_41255b61-def-design)
 
 ## Product decisions
 - 2026-12-15 · 成品复核必须重新解码即将下载的同一份原尺寸文件，修改遮罩后撤销旧下载。 — why: 只隐藏编辑框不能验证交片文件；图库合照与草稿范围不代表检测结果。 (from run_cf7d25d3-912-design)
