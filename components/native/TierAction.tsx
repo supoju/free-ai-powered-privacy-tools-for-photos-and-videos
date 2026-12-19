@@ -43,18 +43,15 @@ export function TierAction({tier,label,paused,title,price,features}:{tier:string
   const ready = useTierReady(tier);
   const [name, audience] = title.split(' · ');
   const period = tier.endsWith('-year') ? 'year' : 'month';
-  if (!ready) return <div className="ss-plan bf-tier" data-billing={period}>
-    <h3>{name}</h3>
-    <ul>{features.map(f => <li key={f}>{f}</li>)}</ul>
-    <p>Reference price: {price}</p>
-    <p role="status">{paused}</p>
-  </div>;
   return <article className="ss-plan bf-tier" data-billing={period}>
     <h3>{name}</h3><p>{audience}</p>
     <strong>{price}</strong>
     <ul>{features.map(f => <li key={f}>{f}</li>)}</ul>
-    <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}
-      data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier}
-      className="ss-primary">{label}</a>
+    <div role={ready ? undefined : "status"} aria-label={ready ? undefined : paused}>
+      <a inert={!ready} href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}
+        data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier}
+        aria-disabled={!ready} tabIndex={ready ? undefined : -1}
+        className={ready ? 'ss-primary' : undefined}>{ready ? label : paused}</a>
+    </div>
   </article>;
 }
