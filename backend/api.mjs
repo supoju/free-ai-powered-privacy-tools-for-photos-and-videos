@@ -265,13 +265,17 @@ export async function api(request, env) {
   if (p === "pay/status")
     return json({
       keysBound: false,
+      ready: false,
       mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
       project: env.SHIPSITE_PROJECT_ID,
-      products: [],
+      products: {},
     });
   if (p.startsWith("pay/") && p !== "pay/plan")
-    return html
-      ? new Response("Payments are not set up yet.", { status: 503 })
+    return (html || request.headers.get("Sec-Fetch-Mode") === "navigate")
+      ? new Response(null, { status: 303, headers: {
+          Location: p === "pay/portal" ? "/contact/" : "/pricing/",
+          "Cache-Control": "no-store",
+        } })
       : fail("payments_not_configured", 503);
   const user =
       cookie("shipsite_session") &&
@@ -290,13 +294,14 @@ export async function api(request, env) {
       ).first()),
     tier = sub?.plan || "free",
     limits = plans[tier];
-  if (p === "pay/plan") return json({ plans, plan: tier, tier, active: !!sub });
+  if (p === "pay/plan") return json({ plans, plan: tier, tier, active: !!sub, limits });
   if (!owner) return fail("sign_in_required", 401);
   if (p === "auth/me")
     return json({
       email: user.user_email,
       user: { email: user.user_email },
       plan: tier,
+      subscription: !!sub,
     });
   let period = "",
     resets_at = null;

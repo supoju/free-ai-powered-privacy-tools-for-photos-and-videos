@@ -1,10 +1,11 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-export function TierAction({tier,label,paused}:{tier:string;label:string;paused:string}) {
+export function useTierReady(tier:string) {
   const [readyTier, setReadyTier] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!['pro','pro-year','studio','studio-year'].includes(tier)) return;
     // Plans switches visibility with CSS, so both periods stay mounted.
     const inputs = document.querySelectorAll<HTMLInputElement>('input[name="ss-billing"]');
     const period = tier.endsWith('-year') ? 'year' : 'month';
@@ -35,19 +36,25 @@ export function TierAction({tier,label,paused}:{tier:string;label:string;paused:
     };
   }, [tier]);
 
-  // Both periods ship in the static page. Only expose the selected offer
-  // after the Worker confirms that its specific product can be purchased.
-  const disabled = readyTier !== tier;
-  return <>
-    {disabled && <p role="status">{paused}</p>}
-    <a
-      href={`/api/pay/checkout?plan=${tier}`}
-      data-shipsite-checkout data-product={tier}
+  return readyTier === tier;
+}
+
+export function TierAction({tier,label,paused,title,price,features}:{tier:string;label:string;paused:string;title:string;price:string;features:string[]}) {
+  const ready = useTierReady(tier);
+  const [name, audience] = title.split(' · ');
+  const period = tier.endsWith('-year') ? 'year' : 'month';
+  if (!ready) return <div className="ss-plan bf-tier" data-billing={period}>
+    <h3>{name}</h3>
+    <ul>{features.map(f => <li key={f}>{f}</li>)}</ul>
+    <p>Reference price: {price}</p>
+    <p role="status">{paused}</p>
+  </div>;
+  return <article className="ss-plan bf-tier" data-billing={period}>
+    <h3>{name}</h3><p>{audience}</p>
+    <strong>{price}</strong>
+    <ul>{features.map(f => <li key={f}>{f}</li>)}</ul>
+    <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}
       data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier}
-      hidden={disabled} inert={disabled} aria-disabled={disabled}
-      style={disabled ? {display:'none'} : undefined}
-      onClick={event => { if (disabled) event.preventDefault(); }}
-      className="ss-primary"
-    >{label}</a>
-  </>;
+      className="ss-primary">{label}</a>
+  </article>;
 }

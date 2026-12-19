@@ -71,6 +71,12 @@ export function offerIsShowable(offer: PaywallOffer | null | undefined): offer i
 
 // The entry contract supplies a plan URL and a separate offer id. Carry
 // introductory terms through a plain link even without analytics or JS.
+import { useTierReady } from './native/TierAction';
+function useAvailableOffer(source: PaywallOffer | null | undefined) {
+  const offer = checkoutOffer(source);
+  const ready = useTierReady(offer?.tierId ?? '');
+  return ready ? offer : null;
+}
 function checkoutOffer(offer: PaywallOffer | null | undefined): PaywallOffer | null {
   if (!offer || typeof offer.id !== "string" || !TAG.test(offer.id) || !TAG.test(offer.tierId)
     || typeof offer.button !== "string" || !offer.button.trim() || !/^\/api\/pay\/checkout\/?\?/.test(offer.href)) return null;
@@ -242,7 +248,7 @@ export type OfferCardProps = Marks & {
 };
 
 export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
-  const offer = checkoutOffer(source);
+  const offer = useAvailableOffer(source);
   const mine = useMomentSlot(moment, marks.experiment, !!offer && !!title?.trim());
   const titleId = useTitleId();
   if (!mine || !offer) return null;
@@ -297,7 +303,7 @@ export type WaitCompareProps = Marks & {
 };
 
 export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, ...marks }: WaitCompareProps) {
-  const offer = checkoutOffer(source);
+  const offer = useAvailableOffer(source);
   const mine = useMomentSlot("wait", marks.experiment, !!offer && !!title?.trim() && waitIsComparable(freeSeconds, paidSeconds));
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
@@ -376,7 +382,7 @@ export type LimitCardProps = Marks & {
 };
 
 export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
-  const offer = checkoutOffer(source);
+  const offer = useAvailableOffer(source);
   const mine = useMomentSlot("limit", marks.experiment, !!offer && !!title?.trim()
     && allowanceIsComparable(limit) && (limit.paid !== null || !!unlimitedLabel?.trim()));
   const titleId = useTitleId();

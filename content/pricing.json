@@ -2,7 +2,7 @@
   "title": "Blur Face Pricing | Batch Photo Review",
   "description": "Compare Blur Face pricing for individual photos and event galleries. See batch sizes, monthly allowances and annual savings.",
   "h1": "Blur Face Pricing",
-  "heroText": "Choose a plan for occasional posts, recurring events or full galleries.",
+  "heroText": "Compare album sizes for occasional posts, recurring events or full galleries.",
   "ctas": [
     {
       "label": "Edit a photo for free",
@@ -91,7 +91,7 @@
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "[Sign in](/login/) with the account used to subscribe. If you can’t find the cancellation option, [contact support](/contact/) before renewal."
+      "answer": "[Sign in](/login/) with the account used to subscribe. Open the account menu and select Manage subscription to cancel. If it’s unavailable, [contact support](/contact/) before renewal."
     },
     {
       "question": "Does cancelling refund a payment?",
@@ -134,7 +134,7 @@
             "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sign in with the account used to subscribe. If you can’t find the cancellation option, contact support before renewal."
+              "text": "Sign in with the account used to subscribe. Open the account menu and select Manage subscription to cancel. If it’s unavailable, contact support before renewal."
             }
           },
           {

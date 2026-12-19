@@ -23,14 +23,11 @@ export default function PricingPage({
               <Plans periods={{ month: u.bfMonth, year: u.bfYear }}>
                 {s.items.map((item, i) => {
                   const [price, ...features] = item.body.split(/(?<=\.) /);
+                  if (i) return <TierAction key={tierIds[i]} tier={tierIds[i]} title={item.title}
+                    price={price} features={features} paused={u.bfPaused}
+                    label={`${u.bfChoosePlan} ${item.title.split(" · ")[0]} ${price}`} />;
                   return (
-                    <article
-                      key={item.title}
-                      className="ss-plan bf-tier"
-                      data-billing={
-                        i === 0 ? undefined : i % 2 ? "month" : "year"
-                      }
-                    >
+                    <article key={item.title} className="ss-plan bf-tier">
                       <h3>{item.title.split(" · ")[0]}</h3><p>{item.title.split(" · ")[1]}</p>
                       <strong>{price}</strong>
                       <ul>
@@ -38,13 +35,7 @@ export default function PricingPage({
                           <li key={f}>{f}</li>
                         ))}
                       </ul>
-                      {i === 0 ? (
-                        <a className="ss-primary" href="/">
-                          {c.ctas[0].label}
-                        </a>
-                      ) : (
-                        <TierAction tier={tierIds[i]} label={`${u.bfChoosePlan} ${item.title.split(" · ")[0]} ${price}`} paused={u.bfPaused} />
-                      )}
+                      <a className="ss-primary" href="/">{c.ctas[0].label}</a>
                     </article>
                   );
                 })}
