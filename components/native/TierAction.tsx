@@ -50,9 +50,16 @@ export function TierAction({tier,label,paused,title,price,features}:{tier:string
     <h3>{name}</h3><p>{audience}</p>
     <strong>{price}</strong>
     <ul>{features.map(f => <li key={f}>{f}</li>)}</ul>
-    {ready ? <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}
+    <div role="status" aria-label={ready ? undefined : paused}>
+      <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}
         data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={tier}
-        className="ss-primary">{label}</a> : <p role="status">{paused}</p>}
+        inert={!ready} aria-disabled={!ready} tabIndex={ready ? undefined : -1}
+        onClick={event => { if (!ready) event.preventDefault(); }}
+        className={ready ? 'ss-primary' : undefined}
+        style={ready ? undefined : {color: 'inherit', textDecoration: 'none'}}>
+        {ready ? label : paused}
+      </a>
+    </div>
   </article>;
 }
 
