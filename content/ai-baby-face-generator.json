@@ -1,137 +1,82 @@
 {
-  "title": "AI Baby Face Generator Privacy Guide | Blur Face",
-  "description": "Before using an AI baby face generator, check consent, review the service’s photo policy and hide bystanders in a family photo with Blur Face.",
-  "h1": "AI Baby Face Generator Privacy Guide",
-  "heroText": "Before sending a family photo to an AI baby face generator, choose a portrait that shows only the person whose features you want to use. Blur Face helps you prepare a copy if all you have is a group shot. It doesn’t generate a baby picture.",
-  "ctas": [
-    {
-      "label": "Blur bystanders for free",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "AI Baby Face Generator: Family Photo Privacy Guide",
+  "description": "Check how baby face generators handle family photos, what to ask before uploading, and how to hide source portraits before sharing a collage.",
+  "h1": "AI Baby Face Generator: A Guide to Protecting Family Photos",
+  "heroText": "Masking changes only the copy you share. It can’t undo an upload or delete photos a generator has stored. Blur Face edits photos on your device. It doesn’t generate baby faces.",
+  "ctas": [],
   "sections": [
     {
-      "id": "permission",
-      "title": "Ask before choosing portraits",
-      "body": "Show each adult the exact picture and name the service you plan to use. Permission to post a wedding photo in a family chat doesn’t tell you whether your partner wants a generator to process their face.",
+      "id": "before-you-upload",
+      "title": "What to check before you upload",
+      "body": "Ask everyone pictured for permission to send their photo to that specific service. Check its privacy policy and sharing settings first. If the answers below aren’t clear, skip the upload.",
       "items": [
         {
-          "title": "If someone declines",
-          "body": "Leave their portrait out. If the service requires two portraits, skip the experiment rather than substituting a photo from their public profile."
+          "title": "Photo storage",
+          "body": "How long does the service keep your original photos? How long does it keep the generated images?"
         },
         {
-          "title": "If children appear",
-          "body": "Choose an adults-only shot instead of sending a child’s picture along with the adults’ faces."
+          "title": "Model training",
+          "body": "Does the service use uploads or results to train AI models? Can you opt out before uploading?"
+        },
+        {
+          "title": "Deletion",
+          "body": "How do you delete both the originals and the results? When does deletion take effect?"
+        },
+        {
+          "title": "Public access",
+          "body": "Are results public by default? Can anyone with a sharing link open the collage?"
         }
       ]
     },
     {
-      "id": "terms",
-      "title": "Check the service’s terms",
-      "body": "Read the AI baby face generator’s own privacy notice before selecting a file. The [Blur Face privacy policy](/privacy/) covers this site, not the service that receives your copy.",
+      "id": "what-masking-protects",
+      "title": "What a baby image tells you",
+      "body": "An AI baby face generator makes an illustration, not a genetic prediction of what a future child will look like."
+    },
+    {
+      "id": "collage-example",
+      "title": "One collage, before and after",
+      "body": "Compare the original with the PNG saved from Blur Face. We used stock photos and fictitious names. The baby photo stands in for the result you want to keep clear.",
       "items": [
         {
-          "title": "Storage",
-          "body": "Look for separate deletion periods for original photos and generated images. If the notice mentions only results, ask what happens to the portraits."
+          "title": "Original collage",
+          "body": "Look past Mira Vale and Theo Knox to the strip of a third portrait at the right edge."
         },
         {
-          "title": "Reuse",
-          "body": "Search for training and promotional use. If you don’t want either, check whether you can decline before uploading anything."
+          "title": "Saved PNG",
+          "body": "Five solid rectangles cover both portraits, both names and the strip at the edge. The baby photo stays visible."
         }
       ]
     },
     {
-      "id": "wedding",
-      "title": "Prepare a wedding photo",
-      "body": "Suppose you need a portrait of the groom, but a guest leans over his shoulder. The [free photo editor](/) processes the picture on your device.",
-      "steps": [
+      "id": "mask-your-copy",
+      "title": "Make your sharing copy",
+      "body": "[Choose a photo in Blur Face](/#editor) and open the finished collage from your device.",
+      "items": [
         {
-          "title": "Isolate the subject",
-          "body": "After face detection, reveal only the groom. Compare the faces you want to keep clear with the portrait requirements of the service you chose."
+          "title": "Set the mask",
+          "body": "Open More options. Choose Solid mask and Rectangle. If face detection marked the baby, tap that mask to leave the result clear."
         },
         {
-          "title": "Cover missed faces",
-          "body": "Check the guest’s side profile and the mirror behind the couple. Draw a box over any visible reflection of the guest, even if the real face is already covered."
+          "title": "Cover the source photos",
+          "body": "Drag across each portrait from corner to corner. Include the background if it shows a recognizable place. Draw a separate rectangle over the bystander, all the way to the right edge."
         },
         {
-          "title": "Inspect the finished copy",
-          "body": "Reopen the full-size PNG and zoom in on the guest. Judge blur strength by whether you can still make out their features. Try pixelation if needed, then review the new result before you download it."
-        },
+          "title": "Hide the names",
+          "body": "Draw a box around each line of text. Leave space beyond the first and last letters. Check for usernames in the corners, too."
+        }
+      ]
+    },
+    {
+      "id": "review-the-export",
+      "title": "Review the saved image before sharing",
+      "body": "Select Create PNG for review, then Download PNG. Reopen the downloaded file in your photo viewer and zoom in. In this example, look for the final “e” in Vale and “x” in Knox. Scan all four edges for slivers of a face, then check that the baby image is still clear.",
+      "items": [
         {
-          "title": "Check the background",
-          "body": "Read the seating cards and welcome sign. If they reveal names or a location you want private, mask the text and check the revised copy."
+          "title": "If you spot a gap",
+          "body": "Extend the mask in the editor, create a new PNG and repeat the check. Share only the file you reviewed, not the original or a link to the generator’s gallery."
         }
       ]
     }
-  ],
-  "faq": [
-    {
-      "question": "Which photos can I edit?",
-      "answer": "Start with a JPEG, PNG or WebP photo. Check the destination’s accepted file types separately before sending your edited image."
-    },
-    {
-      "question": "How can I avoid selecting the original?",
-      "answer": "Save the reviewed file in a separate folder with a distinctive name like portrait-for-upload.png. Match that name in the file picker."
-    },
-    {
-      "question": "Should I share the result publicly?",
-      "answer": "Ask both contributors first. Agree on who can see it and whether to include their names or tag their accounts."
-    },
-    {
-      "question": "What if I sent the wrong file?",
-      "answer": "Contact the receiving service promptly with the upload time and any job reference. Request deletion without attaching another copy of the photo."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "AI Baby Face Generator Privacy Guide",
-        "url": "https://blurface.org/ai-baby-face-generator/",
-        "author": {
-          "@type": "Organization",
-          "name": "Blur Face"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Which photos can I edit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Start with a JPEG, PNG or WebP photo. Check the destination’s accepted file types separately before sending your edited image."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I avoid selecting the original?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Save the reviewed file in a separate folder with a distinctive name like portrait-for-upload.png. Match that name in the file picker."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should I share the result publicly?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ask both contributors first. Agree on who can see it and whether to include their names or tag their accounts."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if I sent the wrong file?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Contact the receiving service promptly with the upload time and any job reference. Request deletion without attaching another copy of the photo."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }
