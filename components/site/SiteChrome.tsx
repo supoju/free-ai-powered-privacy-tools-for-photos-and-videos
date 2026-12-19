@@ -1,4 +1,5 @@
 "use client";
+import { AccountArea } from "@/components/AccountArea";
 import { Header, Footer } from "../Layout";
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -37,6 +38,7 @@ export function SiteHeader({
             {l.label}
           </a>
         ))}
+        actions={<AccountArea />}
         menuLabel={u.bfMenu}
       />
     </>

@@ -17,8 +17,8 @@ export default function AboutPage({
           <div className="ss-head">
             <p>{inline(c.heroText)}</p>
             <div className="ss-action">
-              <a className="ss-primary" href={c.ctas[0].href}>
-                {c.ctas[0].label}
+              <a className="ss-primary" href="/">
+                {config.nav?.find(link => link.href === "/")?.label || "Blur Face"}
               </a>
             </div>
           </div>

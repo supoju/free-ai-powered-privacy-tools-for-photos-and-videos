@@ -49,3 +49,10 @@
 
 /* Scale display headings with the lead in large page introductions. */
 .display-intro h1 { --step-4: calc(var(--step-5) * 1.2); }
+/* Keep the account action separate from the photo action. */
+.ss-header-actions [data-shipsite-google-login],.bf-login [data-shipsite-google-login]{background:#fff!important;color:#005744!important;border:2px solid #005744!important;border-radius:10px!important;font-weight:650;line-height:1.18;white-space:normal;text-align:center}
+[data-shipsite-account] [data-shipsite-google-login]:hover{background:#cef5e6!important}
+[data-shipsite-account] [data-shipsite-google-login]:active{background:#a7e7d2!important}
+[data-shipsite-account] [data-shipsite-google-login]:focus-visible{outline:3px solid #005744;outline-offset:3px}
+.ss-tool .ss-drop{background:#c8f4e4;border:2px dashed #216653;color:#073e33}
+.ss-tool .ss-drop:hover,.ss-tool .ss-drop:focus-within{background:#b6eedb;border-color:#005744}

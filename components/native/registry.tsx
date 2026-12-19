@@ -4,11 +4,12 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import FamilyPhotoGuide from "./FamilyPhotoGuide";
 import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
+import FamilyPhotoGuide from "./FamilyPhotoGuide";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import LoginPage from "./LoginPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -27,10 +28,11 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/ai-baby-face-generator/": FamilyPhotoGuide,
   "/about/": AboutPage,
+  "/ai-baby-face-generator/": FamilyPhotoGuide,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/login/": LoginPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

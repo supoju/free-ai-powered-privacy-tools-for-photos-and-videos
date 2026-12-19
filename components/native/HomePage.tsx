@@ -59,7 +59,7 @@ export default function HomePage({
                 {" · "}Edited with Blur Face in photo review mode.
               </small>
             </Section>
-          ) : s.id === "delivery" && s.steps ? (
+          ) : s.id === "review" && s.steps ? (
             <Section key={s.id} id={s.id}>
               <Faq
                 items={[
@@ -84,7 +84,7 @@ export default function HomePage({
           ) : (
             <Section
               key={s.id}
-              id={s.id === "editor" ? "start" : s.id}
+              id={s.id === "editor" ? "instructions" : s.id}
               title={s.title}
               lead={s.body}
             >
