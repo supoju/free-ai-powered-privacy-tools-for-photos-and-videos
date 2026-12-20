@@ -19,6 +19,7 @@ export default function PricingPage({
           <a className="underline" href="/api/pay/portal" data-shipsite-billing-portal="">
             {u.bfManage}
           </a>
+          {" · "}<a className="underline" href="/api/auth/google/start" data-shipsite-restore-purchase="">Restore purchase</a>
         </Section>
         {c.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>

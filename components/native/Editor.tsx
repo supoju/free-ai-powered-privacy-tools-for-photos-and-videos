@@ -1,4 +1,5 @@
 "use client";
+import { track } from "../../lib/shipsite-events";
 import { useState, useRef, useEffect, type PointerEvent } from "react";
 import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -338,6 +339,8 @@ export default function Editor({ u }: { u: UiStrings }) {
                     <a
                       className="ss-primary"
                       href={proof}
+                      data-shipsite-export="png"
+                      onClick={() => track("export", { format: "png" })}
                       download="blur-face.png"
                     >
                       {u.bfDownload}

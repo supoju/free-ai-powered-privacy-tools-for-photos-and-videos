@@ -53,6 +53,9 @@ export async function billing({req,env,url,p,owner,sql,hash,json,fail}){
    ops.push(sql('UPDATE billing_orders SET state=? WHERE id=?',refunded?'refunded':'inactive',o.id),sql("DELETE FROM subscriptions WHERE user_sub=? AND EXISTS(SELECT 1 FROM billing_orders WHERE id=? AND subscription=?) AND NOT EXISTS(SELECT 1 FROM billing_orders WHERE owner=? AND state='active')",o.owner,o.id,sub.id,o.owner));
   }else{
    if(sub.current_period_end*1000<=Date.now())return;
+   if(o.owner.startsWith('guest:') && s.customer_details?.email){
+    ops.push(sql('INSERT OR IGNORE INTO billing_guest_identity VALUES(?,?)',o.id,await hash(s.customer_details.email.trim().toLowerCase())));
+   }
    ops.push(sql('INSERT OR IGNORE INTO billing_receipts VALUES(?,?,?)',receipt,o.id,Date.now()),sql("UPDATE billing_orders SET state='active',customer=?,subscription=? WHERE id=? AND state!='refunded'",s.customer,sub.id,o.id),sql(`INSERT INTO subscriptions(user_sub,plan,started,expires) SELECT owner,tier,?,? FROM billing_orders WHERE id=? AND state='active' ON CONFLICT(user_sub) DO UPDATE SET plan=excluded.plan,started=excluded.started,expires=excluded.expires`,iso(sub.start_date),iso(sub.current_period_end),o.id),await event(o,'checkout_completed',o.amount),await event(o,'purchase',o.amount));
   }
   if(notification)ops.push(sql('INSERT OR IGNORE INTO billing_receipts VALUES(?,?,?)',notification.id,o.id,Date.now()));
@@ -86,8 +89,14 @@ export async function billing({req,env,url,p,owner,sql,hash,json,fail}){
   return refresh?null:go('/');
  }
  const tier=url.searchParams.get('plan');
- if(p==='pay/checkout'&&!Object.hasOwn(items,tier))return fail('invalid_plan');
- if(!owner)return go('/api/auth/google/start'+(tier?'?plan='+encodeURIComponent(tier):''));
+ if(p==='pay/checkout'){
+  if(!Object.hasOwn(items,tier))return fail('invalid_plan');
+  const selected=items[tier];
+  if(!selected.price||!selected.product)return fail('missing_price',503);
+  for(const param of ['interval','period'])if(url.searchParams.getAll(param).some(value=>value!==selected.interval))return fail('wrong_interval');
+ }
+ const guestToken=owner?null:crypto.randomUUID();
+ if(guestToken)owner='guest:'+await hash(guestToken);
  const prior=await sql("SELECT * FROM billing_orders WHERE owner=? AND project=? AND mode=? AND state='active' ORDER BY created DESC LIMIT 1",owner,project,mode).first();
  if(prior?.customer){const portal=await stripe('billing_portal/sessions',{customer:prior.customer,return_url:origin+'/pricing/'});return go(portal.url);}
  if(p!=='pay/checkout')return go('/pricing/');
@@ -99,6 +108,7 @@ export async function billing({req,env,url,p,owner,sql,hash,json,fail}){
  const s=await stripe('checkout/sessions',data);
  if(!s.url||s.livemode!==live||s.amount_total!==item.amount||s.currency!=='usd')throw Error('Invalid session');
  await env.DB.batch([sql('UPDATE billing_orders SET session=? WHERE id=?',s.id,id),await event({id,tier,session:s.id,attribution:'{}'},'checkout_started',item.amount)]);
- return go(s.url);
+ if(!guestToken)return go(s.url);
+ return new Response(null,{status:303,headers:{Location:s.url,'Cache-Control':'no-store','Set-Cookie':`__Host-bf_guest=${guestToken}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`}});
  }catch{return refresh?null:fail('payment_unavailable',503);}
 }

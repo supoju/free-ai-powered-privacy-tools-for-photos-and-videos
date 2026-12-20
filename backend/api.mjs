@@ -239,7 +239,18 @@ export async function api(request, env) {
         digest,
         now,
       ).first()),
-    owner = user?.user_sub;
+    guestToken = cookie('__Host-bf_guest'),
+    guest = guestToken ? 'guest:' + await hash(guestToken) : null;
+  let owner = user?.user_sub || guest;
+  if (user?.user_email && p !== 'pay/checkout') {
+    const restored = await sql(`SELECT o.owner FROM billing_guest_identity g
+      JOIN billing_orders o ON o.id=g.order_id JOIN subscriptions s ON s.user_sub=o.owner
+      WHERE g.email_hash=? AND o.state='active' AND o.project=? AND o.mode=? AND s.expires>?
+      AND NOT EXISTS (SELECT 1 FROM subscriptions WHERE user_sub=? AND expires>?)
+      ORDER BY o.created DESC LIMIT 1`, await hash(user.user_email.trim().toLowerCase()),
+      env.SHIPSITE_PROJECT_ID || '', env.SHIPSITE_ENVIRONMENT==='production'?'live':'test', now, owner, now).first();
+    if (restored) owner = restored.owner;
+  }
   if (p.startsWith("pay/") || p === "auth/me") {
     const result = await billing({req: request, env, url, p, owner, sql, hash, json, fail});
     if (result) return result;
@@ -254,7 +265,7 @@ export async function api(request, env) {
     tier = sub?.plan || "free",
     limits = plans[tier];
   if (p === "pay/plan") return json({ plans, plan: tier, tier, active: !!sub });
-  if (!owner) return fail("sign_in_required", 401);
+  if (!owner || (!user && (!sub || p === "auth/me"))) return fail("sign_in_required", 401);
   if (p === "auth/me")
     return json({
       email: user.user_email,
