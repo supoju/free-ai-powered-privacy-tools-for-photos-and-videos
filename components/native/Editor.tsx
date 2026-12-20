@@ -53,7 +53,7 @@ export default function Editor({ u }: { u: UiStrings }) {
     setZoom(1);
     setDraft(undefined);
   }
-  async function load(files: FileList | null) {
+  async function load(files: FileList | null, cached?: Box[]) {
     if (!files?.length) return;
     reset();
     const token = job.current;
@@ -77,6 +77,12 @@ export default function Editor({ u }: { u: UiStrings }) {
       return;
     }
     setImage(source);
+    if (cached) {
+      setBoxes(cached);
+      setProgress(1);
+      setBusy("");
+      return;
+    }
     const fail = () => {
       if (token === job.current) {
         worker.current?.terminate();
@@ -245,7 +251,15 @@ export default function Editor({ u }: { u: UiStrings }) {
                 if (!res.ok) throw Error();
                 const dt = new DataTransfer();
                 dt.items.add(new File([await res.blob()], 'graduation.jpg', {type:'image/jpeg'}));
-                if (ticket === job.current) await load(dt.files);
+                // Final YuNet scan from vision/scan.mjs. A changed photo must be scanned anew.
+                const digest = await crypto.subtle?.digest('SHA-256', await dt.files[0].arrayBuffer());
+                const hash = digest && Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+                const cached = hash === '0b48a4c2cbacc53976ed86a53dfa55343b9bc90afb32756f940f3997922da179' ? [
+                  {x:0.20143992807963323, y:0.05079112888949619, w:0.13774510402256734, h:0.17822585071717062, score:0.9371924019479243, on:true},
+                  {x:0.6583271391361203, y:0.10017883025010543, w:0.15845436613174835, h:0.16545370673097093, score:0.9345136421699074, on:true},
+                  {x:0.4436653003381149, y:0.19093840446451063, w:0.17739763178747403, h:0.18461671207177352, score:0.9344833240155265, on:true},
+                ] : undefined;
+                if (ticket === job.current) await load(dt.files, cached);
               } catch { if(ticket === job.current) setMessage(u.bfInvalid); }
             }}>{u.bfExample}</button>
           </div>
