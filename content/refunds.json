@@ -8,7 +8,7 @@
     {
       "id": "cancel",
       "title": "Stop a renewal",
-      "body": "Check the next billing date on your subscription receipt. If you need help stopping a renewal, [contact support](/contact/) before that date with the receipt reference and the email linked to your plan. Do not send card details."
+      "body": "To cancel, sign in with the account you used to subscribe and select Manage subscription on the [pricing page](/pricing/). Check the next billing date on your subscription receipt. If you need help stopping a renewal, [contact support](/contact/) before that date with the receipt reference and the email linked to your plan. Do not send card details."
     },
     {
       "id": "review",

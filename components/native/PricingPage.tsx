@@ -15,7 +15,11 @@ export default function PricingPage({
     <>
       <SiteHeader config={config} route={route} />
       <main id="main" className="bf-pricing">
-        <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} lead={inline(c.heroText)} />
+        <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} lead={inline(c.heroText)}>
+          <a className="underline" href="/api/pay/portal" data-shipsite-billing-portal="">
+            {u.bfManage}
+          </a>
+        </Section>
         {c.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
             {s.items?.length ? (

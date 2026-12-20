@@ -115,7 +115,7 @@
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "[Sign in](/login/) with the account you used to subscribe and follow the [cancellation instructions](/refunds/)."
+      "answer": "[Sign in](/login/) with the account you used to subscribe and select Manage subscription on this pricing page to cancel. See the [cancellation instructions](/refunds/) for help."
     },
     {
       "question": "How do I dispute a duplicate payment?",
@@ -158,7 +158,7 @@
             "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sign in with the account you used to subscribe and follow the cancellation instructions."
+              "text": "Sign in with the account you used to subscribe and select Manage subscription on this pricing page to cancel. See the cancellation instructions for help."
             }
           },
           {
