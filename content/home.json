@@ -60,7 +60,7 @@
         },
         {
           "title": "Solid mask",
-          "body": "A solid fill replaces the covered pixels outright. It has no Strength setting. Choose it when none of the original detail should show inside the mask, then check that the outline reaches far enough."
+          "body": "A solid fill replaces the covered pixels outright. It has no Strength setting. Choose it when none of the original detail should show inside the mask, then check that the outline reaches far enough. See [how to cover faces and names in a family collage](/ai-baby-face-generator/)."
         }
       ]
     },
