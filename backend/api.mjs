@@ -246,6 +246,7 @@ export async function api(request, env) {
     const restored = await sql(`SELECT o.owner FROM billing_guest_identity g
       JOIN billing_orders o ON o.id=g.order_id JOIN subscriptions s ON s.user_sub=o.owner
       WHERE g.email_hash=? AND o.state='active' AND o.project=? AND o.mode=? AND s.expires>?
+        AND o.owner LIKE 'guest:%' AND o.subscription IS NOT NULL AND s.plan=o.tier
       AND NOT EXISTS (SELECT 1 FROM subscriptions WHERE user_sub=? AND expires>?)
       ORDER BY o.created DESC LIMIT 1`, await hash(user.user_email.trim().toLowerCase()),
       env.SHIPSITE_PROJECT_ID || '', env.SHIPSITE_ENVIRONMENT==='production'?'live':'test', now, owner, now).first();
