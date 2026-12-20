@@ -49,3 +49,17 @@
 
 /* Scale display headings with the lead in large page introductions. */
 .display-intro h1 { --step-4: calc(var(--step-5) * 1.2); }
+.ss-tool,.ss-drop{background:#a1f3cf;border-radius:16px}
+.ss-drop{border:2px dashed #337361;justify-items:center;align-items:center}
+.ss-drop:hover,.ss-drop.drag-over{background:#83eac1;border-style:solid}
+.ss-primary{background:#005744;color:white;border-radius:12px}
+.ss-primary:hover{background:#003d31}.ss-primary:active{background:#002b23}
+:focus-visible{outline:3px solid #102e29;outline-offset:3px}
+[data-shipsite-google-login]{min-height:44px!important;border:2px solid #005744!important;border-radius:12px!important;color:#005744!important;background:white!important;text-wrap:balance;line-height:1.15;text-align:center;justify-content:center}
+[data-shipsite-google-login]:hover{background:#a1f3cf!important}
+[data-shipsite-google-login]:active{background:#75dfb6!important}
+button:disabled,[aria-disabled=true]{background:#d2eee3!important;color:#345849!important}
+@media(max-width:520px){.brand{font-size:17px;gap:4px}.brand img{width:28px;height:28px}.ss-header-actions [data-shipsite-google-login]{font-size:14px!important;max-width:100px;padding:4px!important;white-space:normal!important}}
+@media(prefers-reduced-motion:no-preference){.paper canvas,.viewport img{animation:proof-in .14s ease-out}}
+@keyframes proof-in{from{opacity:0;transform:translateY(3px)}}
+[data-example]{display:block;margin:8px auto 0;min-height:44px;color:#103a32;cursor:pointer;text-decoration:underline;text-underline-offset:4px}[data-example]:hover,[data-example]:focus-visible{color:#000;text-decoration-thickness:3px}[data-example]:active{transform:translateY(2px)}

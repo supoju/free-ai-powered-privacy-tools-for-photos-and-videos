@@ -1,24 +1,25 @@
 {
-  "title": "Blur Face Cookies and Browser Settings",
-  "description": "Find cookies for blurface.org, clear site data in your browser and understand what that means for your session.",
-  "h1": "Cookies and browser settings",
-  "heroText": "Cookies can help your browser remember that you’re signed in between visits to Blur Face.",
+  "title": "Cookie Policy — Blur Face",
+  "description": "Cookie Policy for Blur Face: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Blur Face. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "find",
-      "title": "Find site data",
-      "body": "Open your browser’s privacy settings and look for cookies or site data. Search for blurface.org to manage this site without clearing data for other sites."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "clear",
-      "title": "Before clearing cookies",
-      "body": "Save any photo you’re editing first. Removing session cookies may sign you out, and blocking them may prevent your next session from lasting across page refreshes."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies and browser settings"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-20"
   }
 }

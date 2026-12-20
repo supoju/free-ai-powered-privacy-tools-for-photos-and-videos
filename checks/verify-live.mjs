@@ -130,6 +130,9 @@ try {
     await fit("a[download]");
     await shot("proof");
     await size();
+    await press("100%");
+    if (!await l('.viewport img').evaluate(img => img.clientWidth === img.naturalWidth && img.clientHeight === img.naturalHeight && img.naturalWidth === 948)) throw Error('PNG is not at native size');
+    await press("Fit photo");
     await press("Zoom in");
     await press("Zoom in");
     await press("Fit photo");

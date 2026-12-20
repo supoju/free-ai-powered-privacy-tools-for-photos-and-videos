@@ -188,7 +188,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       : message
         ? "error"
         : image
-          ? "ready"
+          ? "editing"
           : "idle";
   return (
     <div
@@ -231,12 +231,22 @@ export default function Editor({ u }: { u: UiStrings }) {
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  data-tool-input="file"
+                  data-tool-input="photo"
                   onChange={(e) => load(e.target.files)}
                 />
               </label>
               <p>{u.bfHint}</p>
             </Dropzone>
+            <button data-example="graduates" onClick={async () => {
+              const ticket = ++job.current;
+              try {
+                const res = await fetch('/images/graduation.jpg');
+                if (!res.ok) throw Error();
+                const dt = new DataTransfer();
+                dt.items.add(new File([await res.blob()], 'graduation.jpg', {type:'image/jpeg'}));
+                if (ticket === job.current) await load(dt.files);
+              } catch { if(ticket === job.current) setMessage(u.bfInvalid); }
+            }}>{u.bfExample}</button>
           </div>
         )}
         {image && (
@@ -246,7 +256,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                 alt={u.bfProof}
                 src={proof}
                 style={{
-                  width: zoom === 1 ? "auto" : `${zoom * 100}%`,
+                  width: zoom === 0 ? image.width : zoom === 1 ? "auto" : `${zoom * 100}%`,
                   maxWidth: zoom === 1 ? "100%" : "none",
                   maxHeight: zoom === 1 ? "40vh" : "none",
                 }}
@@ -270,7 +280,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                 {[...boxes, ...(draft ? [draft] : [])].map((b, i) => (
                   <button
                     key={i}
-                    className="mask"
+                    className="mask" data-face={b === draft ? undefined : i}
                     disabled={!!busy || b === draft}
                     style={{
                       left: `${100 * b.x}%`,
@@ -312,11 +322,12 @@ export default function Editor({ u }: { u: UiStrings }) {
                     {u.bfProof} ({image.width} × {image.height}). {u.bfReview}
                   </p>
                   <div className="actions">
+                    {zoom !== 0 && <button className="ss-secondary" onClick={() => setZoom(0)}>{u.bfActual}</button>}
                     <button
                       className="ss-secondary"
-                      onClick={() => setZoom(zoom >= 4 ? 1 : zoom * 2)}
+                      onClick={() => setZoom(zoom === 0 || zoom >= 4 ? 1 : zoom * 2)}
                     >
-                      {zoom >= 4 ? u.bfFit : u.bfZoom}
+                      {zoom === 0 || zoom >= 4 ? u.bfFit : u.bfZoom}
                     </button>
                     <button
                       className="ss-secondary"

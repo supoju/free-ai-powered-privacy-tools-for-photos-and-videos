@@ -1,1 +1,66 @@
-{}
+{
+  "/images/collage-covered.png": {
+    "width": 720,
+    "height": 860,
+    "variants": [
+      {
+        "src": "/images/derived/collage-covered.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/collage-covered.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/collage.jpg": {
+    "width": 720,
+    "height": 860,
+    "variants": [
+      {
+        "src": "/images/derived/collage.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/collage.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/graduation-blurred.png": {
+    "width": 948,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/graduation-blurred.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation-blurred.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/graduation.jpg": {
+    "width": 948,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/graduation.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}
