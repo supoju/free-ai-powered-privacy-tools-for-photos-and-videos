@@ -837,9 +837,9 @@
       "Detect and blur faces locally in a JPEG, PNG or WebP photo, let users reveal selected faces, add masks or pixelate, then reopen the full-size PNG for zoom review and download that same file."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -975,12 +975,6 @@
     }
   ],
   "footerNote": "Blur Face is an independent site run by its owner.",
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-J7VW5YEN1D",

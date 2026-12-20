@@ -1,3 +1,4 @@
+import { billing } from "./billing.mjs";
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const fail = (error, status = 400) => json({ error }, status);
@@ -45,7 +46,7 @@ export async function api(request, env) {
   )
     return fail("method", 405);
   let b = {};
-  if (isPost) {
+  if (isPost && p !== "pay/webhook") {
     if (Number(request.headers.get("content-length")) > 20000)
       return fail("too_large", 413);
     try {
@@ -147,7 +148,8 @@ export async function api(request, env) {
       return html
         ? Response.redirect(url.origin + "/?auth=not_configured", 302)
         : fail("google_not_configured", 409);
-    const state = uid();
+    const plan = url.searchParams.get("plan");
+    const state = uid() + (plan && plan !== "free" && Object.hasOwn(plans, plan) ? "." + plan : "");
     await sql(
       "INSERT INTO oauth_states VALUES(?,?)",
       state,
@@ -222,24 +224,14 @@ export async function api(request, env) {
       profile.email,
       new Date(Date.now() + 604800000).toISOString(),
     ).run();
-    return redirect("/", 302, token);
+    const plan = state.split(".")[1];
+    return redirect(plan ? "/api/pay/checkout?plan=" + encodeURIComponent(plan) : "/", 302, token);
   }
   const digest = await hash(cookie("shipsite_session"));
   if (p === "auth/logout") {
     await sql("DELETE FROM shipsite_sessions WHERE token_hash=?", digest).run();
     return redirect("/", 303);
   }
-  if (p === "pay/status")
-    return json({
-      keysBound: false,
-      mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
-      project: env.SHIPSITE_PROJECT_ID,
-      products: [],
-    });
-  if (p.startsWith("pay/") && p !== "pay/plan")
-    return html
-      ? new Response("Payments are not set up yet.", { status: 503 })
-      : fail("payments_not_configured", 503);
   const user =
       cookie("shipsite_session") &&
       (await sql(
@@ -248,6 +240,10 @@ export async function api(request, env) {
         now,
       ).first()),
     owner = user?.user_sub;
+  if (p.startsWith("pay/") || p === "auth/me") {
+    const result = await billing({req: request, env, url, p, owner, sql, hash, json, fail});
+    if (result) return result;
+  }
   const sub =
       owner &&
       (await sql(

@@ -1,3 +1,4 @@
+import { Checkout } from "./Checkout";
 import type { NativeRouteProps } from "./registry";
 import { Section, Points, Faq } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -41,7 +42,7 @@ export default function PricingPage({
                           {c.ctas[0].label}
                         </a>
                       ) : (
-                        <p>{u.bfPaused}</p>
+                        <Checkout plan={["free", "pro", "pro-year", "studio", "studio-year"][i]} />
                       )}
                     </article>
                   );
