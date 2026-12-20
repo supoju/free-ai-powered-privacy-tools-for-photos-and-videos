@@ -1,40 +1,48 @@
 {
-  "title": "Sign in to Blur Face – Subscription Access",
-  "description": "Use the account you paid with to access your Blur Face subscription. Find help if your plan is missing.",
+  "title": "Sign in to Blur Face with Google",
+  "description": "Use Google to access your Blur Face account or edit a photo without signing in.",
   "h1": "Sign in to Blur Face",
-  "heroText": "Use the Google account you chose at checkout to access your subscription.",
-  "ctas": [],
-  "sections": [
+  "heroText": "Choose the Google account you use for Blur Face. Signing in does not start a subscription.",
+  "ctas": [
     {
-      "id": "missing",
-      "title": "Plan missing?",
-      "body": "Don’t buy again. If your receipt shows the same email address as your Google account, [contact support](/contact/) with your order reference and purchase date, not your card details."
+      "label": "Sign in with Google",
+      "href": "/login/",
+      "primary": true,
+      "action": "google_login"
     },
     {
-      "id": "photo",
-      "title": "Just editing one photo?",
-      "body": "[Edit a photo for free](/) without signing in. For larger jobs, [compare plans](/pricing/) or read [how account data is handled](/privacy/)."
+      "label": "Edit a photo for free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "guest",
+      "title": "Just editing a photo?",
+      "body": "You can review and download a photo without an account."
+    },
+    {
+      "id": "help",
+      "title": "Sign-in help",
+      "body": "If you return here signed out, check your [browser settings](/cookies/). If it happens again, [contact support](/contact/) with your browser name and the error message."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Blur Face",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Sign in",
-            "item": "https://site.example/login/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://blurface.org/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Sign in",
+        "item": "https://blurface.org/login/"
       }
     ]
   }

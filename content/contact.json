@@ -1,24 +1,24 @@
 {
   "title": "Contact Blur Face Support",
-  "description": "Report a missed face, ask about a charge or request deletion. Find out what to include without sharing your original picture.",
-  "h1": "Contact Blur Face support",
-  "heroText": "Use this form to write to the site owner and leave a reply address. Don’t include private photos, passwords or card numbers.",
+  "description": "Report a photo editing problem, ask about a charge or request deletion of account information.",
+  "h1": "Contact Blur Face Support",
+  "heroText": "Use the form to send the owner a message. Include an email address for a reply, but leave out passwords, payment card numbers and private photos.",
   "ctas": [],
   "sections": [
     {
-      "id": "photo",
-      "title": "Photo problems and suggestions",
-      "body": "Tell us your browser and file type. Did a mask miss a face in the [free photo editor](/), or did the downloaded PNG look different from the review? Describe what you expected to see."
+      "id": "editor",
+      "title": "Photo editing issues",
+      "body": "Include your browser, file type and what you expected to see in the PNG. For a missing feature, describe the task you couldn't finish in the [free editor](/)."
     },
     {
-      "id": "billing",
-      "title": "Payments and plans",
-      "body": "For a billing question, include the plan name, payment date and receipt reference if available. See [refunds and cancellation](/refunds/) for disputes."
+      "id": "account",
+      "title": "Account and billing help",
+      "body": "For Google sign-in problems, describe where the process stopped. For a charge, include the plan and payment date or [request a refund](/refund/) directly."
     },
     {
-      "id": "data",
-      "title": "Privacy and deletion",
-      "body": "Identify the support message or account you want us to review or delete. We can’t recover a local photo or remove copies you shared elsewhere."
+      "id": "deletion",
+      "title": "Privacy requests",
+      "body": "Identify the account or message you want deleted. Support cannot remove copies you shared on other sites."
     }
   ],
   "schema": {
@@ -29,13 +29,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Blur Face",
-        "item": "https://site.example/"
+        "item": "https://blurface.org/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Contact",
-        "item": "https://site.example/contact/"
+        "item": "https://blurface.org/contact/"
       }
     ]
   }

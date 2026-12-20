@@ -1,82 +1,132 @@
 {
-  "title": "AI Baby Face Generator: Family Photo Privacy Guide",
-  "description": "Check how baby face generators handle family photos, what to ask before uploading, and how to hide source portraits before sharing a collage.",
-  "h1": "AI Baby Face Generator: A Guide to Protecting Family Photos",
-  "heroText": "Masking changes only the copy you share. It can’t undo an upload or delete photos a generator has stored. Blur Face edits photos on your device. It doesn’t generate baby faces.",
-  "ctas": [],
+  "title": "AI Baby Face Generator: Family Photo Privacy Guide | Blur Face",
+  "description": "Before using an AI baby face generator, check permission, hide bystanders in family photos and inspect the exact image you plan to share.",
+  "h1": "AI Baby Face Generator: Family Photo Privacy Guide",
+  "heroText": "Before using an AI baby face generator, choose portraits that show only the people who agreed to take part. Blur Face helps you hide other faces in an existing photo for free on your device. It doesn’t predict a baby’s appearance.",
+  "ctas": [
+    {
+      "label": "Blur faces in my photo",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "before-you-upload",
-      "title": "What to check before you upload",
-      "body": "Ask everyone pictured for permission to send their photo to that specific service. Check its privacy policy and sharing settings first. If the answers below aren’t clear, skip the upload.",
-      "items": [
+      "id": "permission",
+      "title": "Before you upload",
+      "body": "Permission to post a family portrait in a private chat doesn’t necessarily cover sending it to another service. Show each participant the service you want to use and explain who will see the result.",
+      "steps": [
         {
-          "title": "Photo storage",
-          "body": "How long does the service keep your original photos? How long does it keep the generated images?"
+          "title": "Check the service’s terms",
+          "body": "Look for separate rules about original portraits and generated images. Check whether the provider can reuse either for training, how long it keeps them and how to request deletion. If the answers are unclear, skip the upload."
         },
         {
-          "title": "Model training",
-          "body": "Does the service use uploads or results to train AI models? Can you opt out before uploading?"
-        },
-        {
-          "title": "Deletion",
-          "body": "How do you delete both the originals and the results? When does deletion take effect?"
-        },
-        {
-          "title": "Public access",
-          "body": "Are results public by default? Can anyone with a sharing link open the collage?"
+          "title": "Choose a suitable portrait",
+          "body": "If the service asks for a clear view of one person, pick a solo portrait with even light. If that person doesn’t want their face shared, leave the portrait out rather than trying to disguise it for the generator."
         }
       ]
     },
     {
-      "id": "what-masking-protects",
-      "title": "What a baby image tells you",
-      "body": "An AI baby face generator makes an illustration, not a genetic prediction of what a future child will look like."
-    },
-    {
-      "id": "collage-example",
-      "title": "One collage, before and after",
-      "body": "Compare the original with the PNG saved from Blur Face. We used stock photos and fictitious names. The baby photo stands in for the result you want to keep clear.",
-      "items": [
+      "id": "example",
+      "title": "A birthday photo example",
+      "body": "Suppose you want to share a group photo alongside the generated picture. The two adults in front agreed to appear, but a child beside the cake and a guest in the doorway didn’t.",
+      "steps": [
         {
-          "title": "Original collage",
-          "body": "Look past Mira Vale and Theo Knox to the strip of a third portrait at the right edge."
+          "title": "Start with everyone blurred",
+          "body": "Open the JPEG, PNG or WebP photo. Compare the faces found by [face detection](/about/) with the people in the room, including anyone reflected in the window."
         },
         {
-          "title": "Saved PNG",
-          "body": "Five solid rectangles cover both portraits, both names and the strip at the edge. The baby photo stays visible."
+          "title": "Reveal the two adults",
+          "body": "Select only the faces you want to keep clear. Where the child leans against an adult’s shoulder, check that revealing the adult hasn’t exposed part of the child’s cheek."
+        },
+        {
+          "title": "Cover missed faces",
+          "body": "Look for side profiles in the doorway. If the guest was missed, draw a box around the whole face, leaving a little space beyond the forehead and chin."
         }
       ]
     },
     {
-      "id": "mask-your-copy",
-      "title": "Make your sharing copy",
-      "body": "[Choose a photo in Blur Face](/#editor) and open the finished collage from your device.",
-      "items": [
+      "id": "review",
+      "title": "Inspect the finished PNG",
+      "body": "Reopen the full-size PNG and zoom in on the child and the guest. Judge blur strength by whether you can still distinguish features such as the eyes or mouth.",
+      "steps": [
         {
-          "title": "Set the mask",
-          "body": "Open More options. Choose Solid mask and Rectangle. If face detection marked the baby, tap that mask to leave the result clear."
+          "title": "Correct visible details",
+          "body": "If features still stand out, try pixelation and review the new result. Leave the photo out if a distinctive outfit or a school crest still gives away someone’s identity."
         },
         {
-          "title": "Cover the source photos",
-          "body": "Drag across each portrait from corner to corner. Include the background if it shows a recognizable place. Draw a separate rectangle over the bystander, all the way to the right edge."
-        },
-        {
-          "title": "Hide the names",
-          "body": "Draw a box around each line of text. Leave space beyond the first and last letters. Check for usernames in the corners, too."
-        }
-      ]
-    },
-    {
-      "id": "review-the-export",
-      "title": "Review the saved image before sharing",
-      "body": "Select Create PNG for review, then Download PNG. Reopen the downloaded file in your photo viewer and zoom in. In this example, look for the final “e” in Vale and “x” in Knox. Scan all four edges for slivers of a face, then check that the baby image is still clear.",
-      "items": [
-        {
-          "title": "If you spot a gap",
-          "body": "Extend the mask in the editor, create a new PNG and repeat the check. Share only the file you reviewed, not the original or a link to the generator’s gallery."
+          "title": "Separate the files",
+          "body": "Download the exact file you reviewed. Give it a distinct name such as birthday-for-sharing.png and put it in a separate folder so you don’t attach the original by mistake."
         }
       ]
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Can I share a screenshot of the result?",
+      "answer": "Check the entire screen first. Account names, browser tabs and thumbnail portraits can appear outside the generated image."
+    },
+    {
+      "question": "What should I leave out of the caption?",
+      "answer": "Omit children’s names, school locations and tags linking to relatives’ profiles. A caption can identify someone even when the picture doesn’t."
+    },
+    {
+      "question": "What if I sent the wrong photo?",
+      "answer": "Remove the post or revoke the shared link where possible. Ask recipients to delete saved copies and let the affected people know what was visible."
+    },
+    {
+      "question": "How should I label the generated portrait?",
+      "answer": "Use a direct caption such as “Imaginary portrait made with an AI baby face generator.” That helps relatives distinguish it from a real family announcement."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI Baby Face Generator: Family Photo Privacy Guide",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Blur Face"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I share a screenshot of the result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the entire screen first. Account names, browser tabs and thumbnail portraits can appear outside the generated image."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I leave out of the caption?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Omit children’s names, school locations and tags linking to relatives’ profiles. A caption can identify someone even when the picture doesn’t."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I sent the wrong photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Remove the post or revoke the shared link where possible. Ask recipients to delete saved copies and let the affected people know what was visible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I label the generated portrait?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a direct caption such as “Imaginary portrait made with an AI baby face generator.” That helps relatives distinguish it from a real family announcement."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

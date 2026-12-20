@@ -1,24 +1,19 @@
 {
   "title": "Blur Face Refunds and Cancellation",
-  "description": "Stop renewal of a batch review plan or request a refund for a billing error or an undelivered purchase.",
-  "h1": "Blur Face refunds and cancellation",
-  "heroText": "Cancellation stops future renewals. If you also want a past charge reviewed, ask for a refund in the same message.",
+  "description": "Find out how to stop renewal or ask for a review of a Blur Face payment.",
+  "h1": "Blur Face Refunds and Cancellation",
+  "heroText": "Cancel to stop future renewals. Cancellation alone does not reverse a payment already made.",
   "ctas": [],
   "sections": [
     {
       "id": "cancel",
-      "title": "Stop your subscription",
-      "body": "[Contact support](/contact/) before renewal with the email and plan name on your receipt. Ask when access ends. The [single-photo editor](/) remains free."
+      "title": "Stop a renewal",
+      "body": "[Sign in](/login/) with the Google account linked to your plan and cancel through subscription management before your next billing date. If you can't access the account, [contact support](/contact/) with your receipt reference."
     },
     {
       "id": "review",
-      "title": "Request a refund",
-      "body": "Include the date, amount and receipt reference for the charge. Describe the issue, such as a duplicate payment or missing access to the [plan](/pricing/). Keep your photos private."
-    },
-    {
-      "id": "outcome",
-      "title": "How requests are resolved",
-      "body": "If we can’t deliver a paid service, we’ll refund the undelivered purchase. We review other requests individually. Your rights under applicable law still apply."
+      "title": "Review a past payment",
+      "body": "[Request a refund](/refund/) with the charge date, amount and reason for the request. Include the order reference rather than your full card number."
     }
   ],
   "schema": {
@@ -29,13 +24,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Blur Face",
-        "item": "https://site.example/"
+        "item": "https://blurface.org/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Refunds",
-        "item": "https://site.example/refunds/"
+        "item": "https://blurface.org/refunds/"
       }
     ]
   }
