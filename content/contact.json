@@ -8,17 +8,17 @@
     {
       "id": "editor",
       "title": "Photo editing issues",
-      "body": "Include your browser, file type and what you expected to see in the PNG. For a missing feature, describe the task you couldn't finish in the [free editor](/)."
+      "body": "Tell us your browser, file type and whether the problem appeared during the scan, in the full-size review or in the downloaded PNG. Describe what you saw in the [free editor](/) without attaching the photo."
     },
     {
       "id": "account",
       "title": "Account and billing help",
-      "body": "For Google sign-in problems, describe where the process stopped. For a charge, include the plan and payment date or [request a refund](/refund/) directly."
+      "body": "For sign-in issues, say whether you reached Google and returned to Blur Face. For a charge, include the plan and payment date. See the [refund policy](/refund/) before sending a request."
     },
     {
       "id": "deletion",
       "title": "Privacy requests",
-      "body": "Identify the account or message you want deleted. Support cannot remove copies you shared on other sites."
+      "body": "Identify the account or message you want deleted. Support cannot remove copies saved on your device or shared elsewhere."
     }
   ],
   "schema": {

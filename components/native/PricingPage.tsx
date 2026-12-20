@@ -23,7 +23,7 @@ export default function PricingPage({
                   const [price, ...features] = item.body.split(" · ");
                   return (
                     <article
-                      key={item.title}
+                      key={`${item.title}-${price}`}
                       className="ss-plan bf-tier"
                       data-billing={
                         i === 0 ? undefined : i % 2 ? "month" : "year"

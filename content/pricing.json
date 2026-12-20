@@ -49,30 +49,30 @@
       "body": "Free editing needs no account.",
       "items": [
         {
-          "title": "Free · Occasional photos",
-          "body": "$0. Edit one photo at a time, adjust masks and review the full-size PNG."
+          "title": "Free",
+          "body": "$0 · Edit one photo at a time · Adjust individual masks · Review and download the full-size PNG"
         },
         {
-          "title": "Pro · Event photographers",
-          "body": "$10 a month. Review batches, correct missed faces and check results before download. 500 photos per month, 50 photos per batch."
+          "title": "Pro",
+          "body": "$10 a month · Review an event in batches · Correct masks before export · 50 photos per batch · 500 photos per month"
         },
         {
-          "title": "Pro · Yearly",
-          "body": "$7 a month, billed $84 yearly. Save 30%. Batch review, manual masks and PNG review. 500 photos per month, 50 photos per batch."
+          "title": "Pro",
+          "body": "$7 a month · Billed $84 yearly, saving 30% · Review batches and correct masks · 50 photos per batch · 500 photos per month"
         },
         {
-          "title": "Studio · High-volume photographers",
-          "body": "$30 a month. Review larger albums together, adjust individual masks and inspect exports. 2,000 photos per month, 200 photos per batch."
+          "title": "Studio",
+          "body": "$30 a month · Review larger albums together · Adjust individual masks before export · 200 photos per batch · 2,000 photos per month"
         },
         {
-          "title": "Studio · Yearly",
-          "body": "$23 a month, billed $276 yearly. Save about 23%. Large batch review, mask corrections and PNG review. 2,000 photos per month, 200 photos per batch."
+          "title": "Studio",
+          "body": "$23 a month · Billed $276 yearly, saving about 23% · Review larger albums and correct masks · 200 photos per batch · 2,000 photos per month"
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare workloads",
+      "title": "Compare album sizes",
       "body": "",
       "table": {
         "caption": "How a shoot fits each plan",

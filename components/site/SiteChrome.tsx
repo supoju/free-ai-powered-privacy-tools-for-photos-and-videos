@@ -38,7 +38,7 @@ export function SiteHeader({
             {l.label}
           </a>
         ))}
-        actions={<AccountArea />}
+        actions={<AccountArea labels={{upgrade:u.bfPricing}} />}
         menuLabel={u.bfMenu}
       />
     </>

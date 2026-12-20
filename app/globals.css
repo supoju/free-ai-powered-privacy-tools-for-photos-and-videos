@@ -63,3 +63,9 @@ button:disabled,[aria-disabled=true]{background:#d2eee3!important;color:#345849!
 @media(prefers-reduced-motion:no-preference){.paper canvas,.viewport img{animation:proof-in .14s ease-out}}
 @keyframes proof-in{from{opacity:0;transform:translateY(3px)}}
 [data-example]{display:block;margin:8px auto 0;min-height:44px;color:#103a32;cursor:pointer;text-decoration:underline;text-underline-offset:4px}[data-example]:hover,[data-example]:focus-visible{color:#000;text-decoration-thickness:3px}[data-example]:active{transform:translateY(2px)}
+main [data-shipsite-contact] :is(input,textarea){display:block;width:100%;background:white;color:#102e29;border:2px solid #337361;border-radius:10px;padding:12px;min-height:48px}
+main [data-shipsite-contact] textarea{min-height:132px;resize:vertical}
+main [data-shipsite-contact] :is(input,textarea):hover{border-color:#102e29}
+main :is(h1,h2,h3){font-weight:800;text-wrap:balance}
+main .ss-plan{background:#e7f8ef;border-radius:12px;padding:24px}
+main .ss-plan:first-child{background:#a1f3cf}

@@ -14,49 +14,49 @@
     {
       "id": "permission",
       "title": "Before you upload",
-      "body": "Permission to post a family portrait in a private chat doesn’t necessarily cover sending it to another service. Show each participant the service you want to use and explain who will see the result.",
+      "body": "A relative who shared a photo in a family chat might not want it sent to a generator. Show each person which service you plan to use and ask separately about posting the result.",
       "steps": [
         {
-          "title": "Check the service’s terms",
-          "body": "Look for separate rules about original portraits and generated images. Check whether the provider can reuse either for training, how long it keeps them and how to request deletion. If the answers are unclear, skip the upload."
+          "title": "Read the service’s terms",
+          "body": "Check how long the provider keeps your portraits and the pictures it generates. Can it reuse either for training? Look for a way to delete both before you send any files."
         },
         {
-          "title": "Choose a suitable portrait",
-          "body": "If the service asks for a clear view of one person, pick a solo portrait with even light. If that person doesn’t want their face shared, leave the portrait out rather than trying to disguise it for the generator."
+          "title": "Pick a solo portrait",
+          "body": "If the generator needs an unobstructed face, use a well-lit portrait of a willing participant. Leave anyone who hasn’t agreed out of the input entirely."
         }
       ]
     },
     {
       "id": "example",
-      "title": "A birthday photo example",
-      "body": "Suppose you want to share a group photo alongside the generated picture. The two adults in front agreed to appear, but a child beside the cake and a guest in the doorway didn’t.",
+      "title": "Sharing a birthday photo alongside the result",
+      "body": "Suppose two adults in a birthday picture want to post it next to the generated portrait. A child beside the cake and a guest in the doorway should stay private.",
       "steps": [
         {
-          "title": "Start with everyone blurred",
-          "body": "Open the JPEG, PNG or WebP photo. Compare the faces found by [face detection](/about/) with the people in the room, including anyone reflected in the window."
+          "title": "Count the people first",
+          "body": "Open the JPEG, PNG or WebP in the [photo editor](/). Compare the faces found by [face detection](/about/) with the people in the picture. Look for reflections in the window behind the cake."
         },
         {
-          "title": "Reveal the two adults",
-          "body": "Select only the faces you want to keep clear. Where the child leans against an adult’s shoulder, check that revealing the adult hasn’t exposed part of the child’s cheek."
+          "title": "Keep the two adults clear",
+          "body": "Select each adult’s mask to reveal their face. Where the child leans against a shoulder, check that the mask still covers the child’s cheek."
         },
         {
-          "title": "Cover missed faces",
-          "body": "Look for side profiles in the doorway. If the guest was missed, draw a box around the whole face, leaving a little space beyond the forehead and chin."
+          "title": "Cover the guest",
+          "body": "If the guest is looking sideways and has no mask, draw a box around the whole face. Leave room above the forehead and below the chin."
         }
       ]
     },
     {
       "id": "review",
       "title": "Inspect the finished PNG",
-      "body": "Reopen the full-size PNG and zoom in on the child and the guest. Judge blur strength by whether you can still distinguish features such as the eyes or mouth.",
+      "body": "Choose Review full-size PNG, then 100%. Move across the picture from the cake to the doorway. Can you still make out the child’s eyes or the guest’s profile?",
       "steps": [
         {
-          "title": "Correct visible details",
-          "body": "If features still stand out, try pixelation and review the new result. Leave the photo out if a distinctive outfit or a school crest still gives away someone’s identity."
+          "title": "Check more than the blur",
+          "body": "Return to editing to adjust coverage or try pixelation. Review the new PNG. Even a fully covered face may not be enough if a name badge or school uniform identifies the person."
         },
         {
-          "title": "Separate the files",
-          "body": "Download the exact file you reviewed. Give it a distinct name such as birthday-for-sharing.png and put it in a separate folder so you don’t attach the original by mistake."
+          "title": "Keep the files apart",
+          "body": "Download the PNG you reviewed. Give it a name such as birthday-for-sharing.png and put it in its own folder to avoid attaching the original."
         }
       ]
     }

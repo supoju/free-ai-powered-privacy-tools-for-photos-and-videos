@@ -8,12 +8,12 @@
     {
       "id": "cancel",
       "title": "Stop a renewal",
-      "body": "[Sign in](/login/) with the Google account linked to your plan and cancel through subscription management before your next billing date. If you can't access the account, [contact support](/contact/) with your receipt reference."
+      "body": "Check the next billing date on your subscription receipt. If you need help stopping a renewal, [contact support](/contact/) before that date with the receipt reference and the email linked to your plan. Do not send card details."
     },
     {
       "id": "review",
       "title": "Review a past payment",
-      "body": "[Request a refund](/refund/) with the charge date, amount and reason for the request. Include the order reference rather than your full card number."
+      "body": "Read the [refund policy](/refund/), then send the payment date, amount, order reference and reason for your request through the support form. Canceling a renewal does not itself request a refund."
     }
   ],
   "schema": {

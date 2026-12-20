@@ -1,3 +1,4 @@
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from './registry';
 import { Section } from '../Layout';
 import { AccountArea } from '../AccountArea';
@@ -11,7 +12,7 @@ export default function LoginPage({ content: c, config, route }: NativeRouteProp
       <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} band>
         <div className="ss-head">
           <p>{inline(c.heroText)}</p>
-          <AccountArea />
+          <AccountArea labels={{upgrade:uiStringsFor(config.language).bfPricing}} />
           <a href={c.ctas[1].href}>{c.ctas[1].label}</a>
         </div>
       </Section>

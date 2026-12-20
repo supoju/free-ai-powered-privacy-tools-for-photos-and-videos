@@ -20,12 +20,12 @@
     {
       "id": "guest",
       "title": "Just editing a photo?",
-      "body": "You can review and download a photo without an account."
+      "body": "You can scan a photo, adjust the masks and download a full-size PNG without signing in."
     },
     {
       "id": "help",
       "title": "Sign-in help",
-      "body": "If you return here signed out, check your [browser settings](/cookies/). If it happens again, [contact support](/contact/) with your browser name and the error message."
+      "body": "Still signed out after returning from Google? Check that your browser allows [session cookies](/cookies/). If the problem continues, [contact support](/contact/) with your browser name and the message you saw. Never send a password or verification code."
     }
   ],
   "schema": {

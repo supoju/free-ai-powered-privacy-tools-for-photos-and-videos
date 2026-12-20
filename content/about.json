@@ -14,17 +14,17 @@
     {
       "id": "method",
       "title": "How detection works",
-      "body": "Your browser looks for face shapes in a JPEG, PNG or WebP on your device and applies blur to the regions it finds. It can miss side profiles, so draw a box around any missed face before reviewing the full-size PNG."
+      "body": "Choose a JPEG, PNG or WebP and your browser scans it for faces. The first pass can miss a profile or a face behind someone’s shoulder. Draw a box around anything it missed, then choose Review full-size PNG to inspect the actual file."
     },
     {
       "id": "identity",
       "title": "Who stays visible",
-      "body": "The editor does not identify people by name or decide who has agreed to appear. See the [privacy policy](/privacy/) for how photos are handled."
+      "body": "Blur Face finds shapes, not names. Only you know who agreed to appear. Tap a covered face to leave it clear. The [privacy policy](/privacy/) explains how data is handled."
     },
     {
       "id": "owner",
       "title": "Who runs the site",
-      "body": "Blur Face is an independent site run by its owner. [Contact the owner](/contact/) to report a detection issue without sharing your original photo."
+      "body": "Blur Face is an independent site run by its owner. [Report a detection issue](/contact/) with your browser name and a description of the scene, without sending your photo."
     }
   ],
   "schema": {
