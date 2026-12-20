@@ -59,6 +59,31 @@ export default function HomePage({
                 {" · "}Edited with Blur Face in photo review mode.
               </small>
             </Section>
+          ) : s.id === "effects" ? (
+            <Section key={s.id} id={s.id} title={s.title}>
+              <p>Compare the graduate on the left in three PNG exports. The crop and oval mask are identical in each.</p>
+              <div className="ss-switcher">
+                {s.items?.map((item, index) => (
+                  <figure className="ss-flow" key={item.title}>
+                    <img
+                      src={`/images/graduate-${["blur", "pixelate", "solid"][index]}.png`}
+                      alt={`${item.title} on the left graduate’s face`}
+                      width={320}
+                      height={320}
+                      loading="lazy"
+                    />
+                    <figcaption><strong>{item.title}.</strong> {[
+                      "Light and shadow still suggest the shape of the face.",
+                      "The blocks keep patches of color but break up fine detail.",
+                      "One opaque color hides detail inside the oval. Everything outside stays visible.",
+                    ][index]}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p><strong>Before sharing,</strong> zoom in on the exported PNG and check the edges of each mask for exposed eyes or a visible jawline.</p>
+              <p>{s.body}</p>
+              <Faq items={(s.items || []).map(item => ({ question: `When to use ${item.title.toLowerCase() === "solid mask" ? "a solid mask" : item.title.toLowerCase()}`, answer: item.body }))} />
+            </Section>
           ) : s.id === "delivery" && s.steps ? (
             <Section key={s.id} id={s.id}>
               <Faq
