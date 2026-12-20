@@ -1,3 +1,4 @@
+import { PlanFeatures } from "./PlanFeatures";
 import { Checkout } from "./Checkout";
 import type { NativeRouteProps } from "./registry";
 import { Section, Points, Faq } from "../Layout";
@@ -37,11 +38,7 @@ export default function PricingPage({
                     >
                       <h3>{item.title}</h3>
                       <strong>{price}</strong>
-                      <ul>
-                        {features.map((f) => (
-                          <li key={f}>{f}</li>
-                        ))}
-                      </ul>
+                      <PlanFeatures plan={["free", "pro", "pro-year", "studio", "studio-year"][i]} features={features} />
                       {i === 0 ? (
                         <a className="ss-primary" href="/">
                           {c.ctas[0].label}

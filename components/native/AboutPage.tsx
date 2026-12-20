@@ -12,7 +12,7 @@ export default function AboutPage({
   return (
     <>
       <SiteHeader config={config} route={route} />
-      <main id="main" className="bf-about">
+      <main id="main" className="bf-about [&_p]:max-w-prose">
         <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1}>
           <div className="ss-head">
             <p>{inline(c.heroText)}</p>

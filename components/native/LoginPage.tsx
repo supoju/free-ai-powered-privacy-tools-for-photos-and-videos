@@ -8,7 +8,7 @@ import { inline } from './inline';
 export default function LoginPage({ content: c, config, route }: NativeRouteProps) {
   return <>
     <SiteHeader config={config} route={route} />
-    <main id="main" className="bf-login">
+    <main id="main" className="bf-login [&_p]:max-w-prose">
       <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} band>
         <div className="ss-head">
           <p>{inline(c.heroText)}</p>

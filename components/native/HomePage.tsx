@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { NativeRouteProps } from "./registry";
-import { HeroTool, Section, Points, Closing, Faq } from "../Layout";
+import { HeroTool, Section, Points, Faq } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Editor from "./Editor";
@@ -26,16 +26,11 @@ export default function HomePage({
                   <small>Last updated <time dateTime="2026-12-17">December 17, 2026</time></small>
                 </Section>
               ) : null}
-              <Closing
-                title={s.title}
-                line={s.body}
-                id={s.id}
-                action={
-                  <a className="ss-primary" href="#editor">
-                    {c.ctas[0].label}
-                  </a>
-                }
-              />
+              <Section title={s.title} lead={s.body} id={s.id}>
+                <div className="ss-action">
+                  <a className="ss-primary" href="#editor">{c.ctas[0].label}</a>
+                </div>
+              </Section>
             </Fragment>
           ) : s.id === "example" ? (
             <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
