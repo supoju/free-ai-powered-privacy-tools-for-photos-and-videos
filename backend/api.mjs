@@ -59,7 +59,7 @@ export async function api(request, env) {
   if (p === "_site/events") {
     if (
       !/^[a-z][a-z_0-9]{1,55}$/.test(b.name) ||
-      ["purchase", "checkout_started", "refund"].includes(b.name)
+      ["purchase", "checkout_started", "refund", "first_paid_use"].includes(b.name)
     )
       return fail("invalid_event");
     const props = Object.fromEntries(
@@ -356,7 +356,7 @@ export async function api(request, env) {
     const count = p === "batch/complete" ? b.successful : 0;
     if (!Number.isInteger(count) || count < (p === "batch/complete" ? 1 : 0))
       return fail("invalid_input");
-    const row = await sql(
+    const consume = sql(
       `UPDATE batches SET charged=?,status=? WHERE id=? AND owner=? AND status='held' AND reserved>=? AND expires>? RETURNING *`,
       count,
       count ? "complete" : "released",
@@ -364,7 +364,17 @@ export async function api(request, env) {
       owner,
       count,
       now,
-    ).first();
+    );
+    const statements = [consume];
+    if (count && sub && tier !== 'free') {
+      statements.push(sql(
+        `INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid)
+         SELECT ?, 'first_paid_use', '/', ?, ?, '' WHERE changes() > 0`,
+        await hash(`first_paid_use:${owner}:${sub.started}`), JSON.stringify({plan:tier}), now,
+      ));
+    }
+    const [result] = await db.batch(statements);
+    const row = result.results[0];
     if (!row) return fail("batch_expired", 409);
     return json({
       charged: count,

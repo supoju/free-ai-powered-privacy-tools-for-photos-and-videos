@@ -13,6 +13,7 @@ export default function Editor({ u }: { u: UiStrings }) {
     [proof, setProof] = useState(""),
     [zoom, setZoom] = useState(1),
     [busy, setBusy] = useState(""),
+    [limit, setLimit] = useState(false),
     [message, setMessage] = useState(""),
     [over, setOver] = useState(false),
     [progress, setProgress] = useState(0),
@@ -40,6 +41,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       render(canvas.current, image, boxes, opt, 1600);
   }, [image, boxes, opt, proof]);
   function reset() {
+    setLimit(false);
     job.current++;
     worker.current?.terminate();
     setImage(undefined);
@@ -57,6 +59,10 @@ export default function Editor({ u }: { u: UiStrings }) {
     if (!files?.length) return;
     reset();
     const token = job.current;
+    if (files.length > 1 && Array.from(files).every(file => /^image\/(png|jpeg|webp)$/.test(file.type))) {
+      setLimit(true);
+      return;
+    }
     if (files.length !== 1 || !/^image\/(png|jpeg|webp)$/.test(files[0].type)) {
       setMessage(u.bfInvalid);
       return;
@@ -76,6 +82,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       source.close();
       return;
     }
+    track("task_start", { tool: "face-proof" });
     setImage(source);
     if (cached) {
       setBoxes(cached);
@@ -181,6 +188,7 @@ export default function Editor({ u }: { u: UiStrings }) {
         return;
       }
       setProof(url);
+      track("task_complete", { tool: "face-proof" });
       setZoom(1);
     } catch {
       if (token === job.current) setMessage(u.bfFailure);
@@ -199,6 +207,7 @@ export default function Editor({ u }: { u: UiStrings }) {
           : "idle";
   return (
     <div
+      data-shipsite-manual-tasks="true"
       data-capability="face-proof"
       data-operation="tool-spec"
       data-state={state}
@@ -319,6 +328,12 @@ export default function Editor({ u }: { u: UiStrings }) {
             )}
           </div>
         )}
+        {limit && (
+          <aside data-shipsite-paywall="" data-shipsite-where="editor" data-shipsite-reason="limit" data-shipsite-moment="limit" role="status">
+            <strong>Free review is one photo at a time.</strong>
+            <p>Pro covers up to 50 photos per batch for $10/month. <a href="/pricing/">Compare batch plans</a> or choose one photo to continue free.</p>
+          </aside>
+        )}
         {message && <p role="alert">{message}</p>}
         {busy ? (
           <div role="status">
@@ -354,11 +369,11 @@ export default function Editor({ u }: { u: UiStrings }) {
                       className="ss-primary"
                       href={proof}
                       data-shipsite-export="png"
-                      onClick={() => track("export", { format: "png" })}
                       download="blur-face.png"
                     >
                       {u.bfDownload}
                     </a>
+                    <a href="/contact/" target="_blank" rel="noopener noreferrer">Give feedback (optional)</a>
                   </div>
                 </div>
               ) : (
