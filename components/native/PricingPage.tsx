@@ -37,7 +37,7 @@ export default function PricingPage({
                       }
                     >
                       <h3>{item.title}</h3>
-                      <strong>{price}</strong>
+                      <strong data-shipsite-price={item.title !== "Free" ? "" : undefined}>{price}</strong>
                       <PlanFeatures plan={["free", "pro", "pro-year", "studio", "studio-year"][i]} features={features} />
                       {i === 0 ? (
                         <a className="ss-primary" href="/">
@@ -79,6 +79,7 @@ export default function PricingPage({
                 </table>
               </div>
             ) : null}
+            {s.table && <p><strong>Example: 120 event photos.</strong> Free takes 120 separate selections. Pro takes three batches (50 + 50 + 20), leaving 380 of 500 photos in a fresh month. Studio fits all 120 in one batch, leaving 1,880 of 2,000. Review each photo before sharing.</p>}
             {s.id === "faq" && c.faq ? <div className="bf-answers"><Faq items={c.faq} /></div> : null}
           </Section>
         ))}

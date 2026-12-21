@@ -1,5 +1,5 @@
 {
-  "title": "Blur Face Pricing – Batch Photo Review",
+  "title": "BlurFace pricing – Batch Photo Review",
   "description": "Compare Blur Face pricing for occasional photos, event albums and studio work. See batch sizes, monthly allowances and annual savings.",
   "h1": "Blur Face Pricing",
   "heroText": "Choose a plan for the photos you review together, from a family snapshot to a full event album.",
@@ -116,6 +116,14 @@
     {
       "question": "How do I stop renewal?",
       "answer": "[Sign in](/login/) with the account you used to subscribe and select Manage subscription on this pricing page to cancel. See the [cancellation instructions](/refunds/) for help."
+    },
+    {
+      "question": "What happens after cancellation?",
+      "answer": "Renewal stops and access continues through the paid period. Canceling does not request a refund."
+    },
+    {
+      "question": "Can I request a refund?",
+      "answer": "If you haven't used the allowance covered by a charge, [contact us](/contact/) within 14 days of that charge to request a full refund. Used allowances are not refundable except where required by law. See the [refund policy](/refund/)."
     },
     {
       "question": "How do I dispute a duplicate payment?",
