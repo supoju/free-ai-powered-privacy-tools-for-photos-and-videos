@@ -26,10 +26,13 @@ function distinct(boxes){
  return keep;
 }
 async function scan(image,gpu){
- const ort=await import(gpu?'./ort.webgpu.min.mjs':'./ort.wasm.min.mjs');
+ let ort, session;
+ try {
+ ort=await import(gpu?'./ort.webgpu.min.mjs':'./ort.wasm.min.mjs');
  ort.env.wasm.numThreads=1;
  ort.env.wasm.wasmPaths=new URL('./',self.location.href).href;
- const session=await ort.InferenceSession.create('/vision/yunet.onnx',{executionProviders:[gpu?'webgpu':'wasm']});
+ session=await ort.InferenceSession.create('/vision/yunet.onnx',{executionProviders:[gpu?'webgpu':'wasm']});
+ } catch { throw Error("load") }
  const w=image.width,h=image.height,boxes=[],tiles=[[0,0,w,h]];
  const edge=Math.max(560,Math.ceil(Math.max(w,h)*.57));
  if(Math.max(w,h)>edge)for(const x of new Set([0,Math.max(0,w-edge)]))for(const y of new Set([0,Math.max(0,h-edge)]))tiles.push([x,y,Math.min(w,edge),Math.min(h,edge)]);
@@ -59,5 +62,5 @@ self.onmessage=async({data})=>{
    try{await scan(data,true);return}catch{}
   }
   await scan(data,false);
- }catch(e){postMessage({error:String(e)})}finally{data.close()}
+ }catch(e){postMessage({error:String(e),load:e.message==="load"})}finally{data.close()}
 };

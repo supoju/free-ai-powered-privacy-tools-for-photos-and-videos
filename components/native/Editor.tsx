@@ -3,13 +3,15 @@ import { track } from "../../lib/shipsite-events";
 import { useState, useRef, useEffect, type PointerEvent } from "react";
 import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "@/lib/ui-strings";
-import { render, reopen, type Box, type Options } from "./photo";
+import { activeMasks, render, reopen, type Box, type Options } from "./photo";
 const defaults = { strength: 75, effect: "blur", shape: "oval" };
 export default function Editor({ u }: { u: UiStrings }) {
   const [image, setImage] = useState<ImageBitmap>(),
     [boxes, setBoxes] = useState<Box[]>([]),
     [history, setHistory] = useState<Box[][]>([]),
     [opt, setOpt] = useState<Options>(defaults),
+    [confirmClear, setConfirmClear] = useState(false),
+    [preset, setPreset] = useState(false),
     [proof, setProof] = useState(""),
     [zoom, setZoom] = useState(1),
     [busy, setBusy] = useState(""),
@@ -40,20 +42,32 @@ export default function Editor({ u }: { u: UiStrings }) {
     if (image && canvas.current)
       render(canvas.current, image, boxes, opt, 1600);
   }, [image, boxes, opt, proof]);
-  function reset() {
-    setLimit(false);
+  const masks = activeMasks(boxes);
+  function invalidate() {
+    start.current = [];
+    setDraft(undefined);
+    setConfirmClear(false);
+    setProof("");
+    setMessage("");
     job.current++;
     worker.current?.terminate();
+    setBusy("");
+    setProgress(0);
+    return job.current;
+  }
+  function configure(next: Options) {
+    invalidate();
+    setOpt(next);
+  }
+  function reset() {
+    invalidate();
+    setLimit(false);
+    setPreset(false);
     setImage(undefined);
     setBoxes([]);
     setHistory([]);
     setOpt(defaults);
-    setProof("");
-    setBusy("");
-    setMessage("");
-    setProgress(0);
     setZoom(1);
-    setDraft(undefined);
   }
   async function load(files: FileList | null, cached?: Box[]) {
     if (!files?.length) return;
@@ -85,16 +99,24 @@ export default function Editor({ u }: { u: UiStrings }) {
     track("task_start", { tool: "face-proof" });
     setImage(source);
     if (cached) {
+      setPreset(true);
       setBoxes(cached);
       setProgress(1);
       setBusy("");
       return;
     }
-    const fail = () => {
+    await detect(source, false);
+  }
+  async function detect(source: ImageBitmap, rescan: boolean) {
+    const token = invalidate();
+    setBusy(u.bfScan);
+    const fail = (loading = false) => {
       if (token === job.current) {
         worker.current?.terminate();
         setBusy("");
-        setMessage(u.bfManual);
+        setMessage((loading
+          ? "The detector script, WASM or model could not load. Check your connection and retry. "
+          : "Detection failed. Try again. ") + "You can also draw masks by hand.");
       }
     };
     try {
@@ -106,11 +128,11 @@ export default function Editor({ u }: { u: UiStrings }) {
       const scan = (worker.current = new Worker("/vision/scan.mjs", {
         type: "module",
       }));
-      scan.onerror = fail;
+      scan.onerror = () => fail(true);
       scan.onmessage = ({ data }) => {
         if (token !== job.current) return;
         if (data.error) {
-          fail();
+          fail(data.load);
           return;
         }
         if(data.tile){
@@ -126,11 +148,16 @@ export default function Editor({ u }: { u: UiStrings }) {
           } catch { fail(); }
           return;
         }
-        setBoxes(data.boxes);
+        if (!rescan) setBoxes(data.boxes);
         setBusy(u.bfScan);
         setProgress(data.step / data.total);
         if (data.step === data.total) {
           scan.terminate();
+          if (rescan) {
+            setHistory([...history.slice(-39), boxes]);
+            setBoxes([...data.boxes, ...boxes.filter(b => b.score === undefined)]);
+          }
+          setPreset(false);
           setBusy("");
         }
       };
@@ -140,9 +167,9 @@ export default function Editor({ u }: { u: UiStrings }) {
     }
   }
   function update(next: Box[]) {
+    invalidate();
     setHistory([...history.slice(-39), boxes]);
     setBoxes(next);
-    setMessage("");
   }
   function point(e: PointerEvent<HTMLDivElement>) {
     const r = e.currentTarget.getBoundingClientRect();
@@ -167,14 +194,19 @@ export default function Editor({ u }: { u: UiStrings }) {
       start.current = [];
     } else setDraft(box);
   }
-  async function create() {
-    if (!image || busy) return;
-    const token = job.current;
+  async function create(confirmed = false) {
+    if (!image || busy || start.current.length) return;
+    if (!activeMasks(boxes).length && !(confirmed && confirmClear)) {
+      setConfirmClear(true);
+      return;
+    }
+    const token = invalidate();
     setBusy(u.bfEncode);
     setProgress(0);
     setMessage("");
     try {
       await new Promise((resolve) => setTimeout(resolve, 45));
+      if (token !== job.current) return;
       const output = document.createElement("canvas");
       render(output, image, boxes, opt);
       setProgress(0.5);
@@ -191,7 +223,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       track("task_complete", { tool: "face-proof" });
       setZoom(1);
     } catch {
-      if (token === job.current) setMessage(u.bfFailure);
+      if (token === job.current) setMessage("Could not create or verify the PNG. Your edits are still here. Try again.");
     } finally {
       if (token === job.current) setBusy("");
     }
@@ -254,7 +286,8 @@ export default function Editor({ u }: { u: UiStrings }) {
               <p>{u.bfHint}</p>
             </Dropzone>
             <button data-example="graduates" onClick={async () => {
-              const ticket = ++job.current;
+              const ticket = invalidate();
+              setBusy(u.bfLoad);
               try {
                 const res = await fetch('/images/graduation.jpg');
                 if (!res.ok) throw Error();
@@ -269,8 +302,8 @@ export default function Editor({ u }: { u: UiStrings }) {
                   {x:0.4436653003381149, y:0.19093840446451063, w:0.17739763178747403, h:0.18461671207177352, score:0.9344833240155265, on:true},
                 ] : undefined;
                 if (ticket === job.current) await load(dt.files, cached);
-              } catch { if(ticket === job.current) setMessage(u.bfInvalid); }
-            }}>{u.bfExample}</button>
+              } catch { if(ticket === job.current) { setBusy(""); setMessage("Could not load the example. Check your connection and try again."); } }
+            }}>{u.bfExample} · Quick example with preset masks</button>
           </div>
         )}
         {image && (
@@ -339,7 +372,7 @@ export default function Editor({ u }: { u: UiStrings }) {
           <div role="status">
             {busy}
             <progress aria-label={busy} max={1} value={progress || undefined} />
-            <button className="quiet" onClick={reset}>
+            <button className="quiet" onClick={invalidate}>
               {u.bfCancel}
             </button>
           </div>
@@ -349,7 +382,7 @@ export default function Editor({ u }: { u: UiStrings }) {
               {proof ? (
                 <div data-tool-output="png" className="proof">
                   <p>
-                    {u.bfProof} ({image.width} × {image.height}). {u.bfReview}
+                    {!masks.length && "Unmasked PNG. "}{u.bfProof} ({image.width} × {image.height}). {u.bfReview}
                   </p>
                   <div className="actions">
                     {zoom !== 0 && <button className="ss-secondary" onClick={() => setZoom(0)}>{u.bfActual}</button>}
@@ -361,7 +394,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                     </button>
                     <button
                       className="ss-secondary"
-                      onClick={() => setProof("")}
+                      onClick={invalidate}
                     >
                       {u.bfEdit}
                     </button>
@@ -380,10 +413,15 @@ export default function Editor({ u }: { u: UiStrings }) {
                 <>
                   <p role="status">
                     {boxes.length
-                      ? `${u.bfMasks}: ${boxes.filter((b) => b.on).length}. ${u.bfHelp}`
+                      ? `${u.bfMasks}: ${masks.length}. ${u.bfHelp}`
                       : !message && u.bfEmpty}
                   </p>
+                  {opt.effect !== "solid" && masks.some(b => Math.min(b.w * image.width, b.h * image.height) < 8) && (
+                    <p role="alert">Very small mask. Enlarge it and use solid cover. One-pixel masks use solid cover automatically.</p>
+                  )}
                   <div className="actions">
+                    {preset && <span>Quick example · preset masks</span>}
+                    <button className="quiet" onClick={() => detect(image, true)}>Run AI detection</button>
                     <button
                       className="ss-secondary"
                       onClick={() =>
@@ -399,6 +437,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                       className="ss-secondary"
                       disabled={!history.length}
                       onClick={() => {
+                        invalidate();
                         setBoxes(history[history.length - 1]);
                         setHistory(history.slice(0, -1));
                       }}
@@ -415,7 +454,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                             id="effect"
                             value={opt.effect}
                             onChange={(e) =>
-                              setOpt({ ...opt, effect: e.target.value })
+                              configure({ ...opt, effect: e.target.value })
                             }
                           >
                             <option value="blur">{u.bfBlur}</option>
@@ -430,7 +469,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                             id="shape"
                             value={opt.shape}
                             onChange={(e) =>
-                              setOpt({ ...opt, shape: e.target.value })
+                              configure({ ...opt, shape: e.target.value })
                             }
                           >
                             <option value="oval">{u.bfOval}</option>
@@ -447,7 +486,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                               max={100}
                               value={opt.strength}
                               onChange={(e) =>
-                                setOpt({
+                                configure({
                                   ...opt,
                                   strength: Number(e.target.value),
                                 })
@@ -458,9 +497,17 @@ export default function Editor({ u }: { u: UiStrings }) {
                       </div>
                     </details>
                   </div>
-                  <PrimaryAction data-tool-run="" onClick={create}>
-                    {u.bfCreate}
-                  </PrimaryAction>
+                  {confirmClear ? (
+                    <div>
+                      <p role="alert">No active masks. Nothing will be hidden. All faces will remain visible in the PNG.</p>
+                      <button className="ss-secondary" onClick={() => setConfirmClear(false)}>Back to editing</button>
+                      <button className="quiet" onClick={() => create(true)}>Create unmasked PNG</button>
+                    </div>
+                  ) : (
+                    <PrimaryAction data-tool-run="" onClick={() => create()}>
+                      {u.bfCreate}
+                    </PrimaryAction>
+                  )}
                 </>
               )}
               <button className="quiet" onClick={reset}>
