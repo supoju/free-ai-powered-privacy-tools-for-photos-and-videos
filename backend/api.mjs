@@ -265,7 +265,10 @@ export async function api(request, env) {
       ).first()),
     tier = sub?.plan || "free",
     limits = plans[tier];
-  if (p === "pay/plan") return json({ plans, limits, plan: tier, tier, active: !!sub });
+  if (p === "pay/plan") {
+    if (!user && !sub) return json({ plan: "free", tier: "free", limits: plans.free });
+    return json({ plans, limits, plan: tier, tier, active: !!sub });
+  }
   if (!owner || (!user && (!sub || p === "auth/me"))) return fail("sign_in_required", 401);
   if (p === "auth/me")
     return json({

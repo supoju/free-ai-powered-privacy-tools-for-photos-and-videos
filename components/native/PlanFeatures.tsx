@@ -14,7 +14,6 @@ export function PlanFeatures({ plan, features }: {plan: string; features: string
     request.then(catalog => setLimits(catalog[plan])).catch(() => { request = undefined; });
   }, [plan]);
   return <ul>{features.map(feature => {
-    if (!limits && (feature.startsWith('Edit one photo') || /photos per (batch|month)$/.test(feature))) return null;
     let text = feature;
     if (limits) {
       const batch = limits.batch_limit;
