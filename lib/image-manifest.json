@@ -110,5 +110,53 @@
         "format": "webp"
       }
     ]
+  },
+  "/images/profile-editor.png": {
+    "width": 540,
+    "height": 722,
+    "variants": [
+      {
+        "src": "/images/derived/profile-editor.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/profile-editor.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/profile-saved.png": {
+    "width": 900,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/derived/profile-saved.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/profile-saved.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/profile.jpg": {
+    "width": 900,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/derived/profile.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/profile.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
   }
 }

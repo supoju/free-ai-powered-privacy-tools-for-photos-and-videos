@@ -2,7 +2,7 @@
   "title": "Blur Face Online for Free – Review Your Photo Before Download",
   "description": "Use Blur Face for free to hide bystanders in a group photo. Keep selected faces clear, cover missed spots and inspect the finished PNG before saving it.",
   "h1": "Blur Face Online for Free",
-  "heroText": "Blur Face processes one photo at a time for free in your browser, on your device. You can edit and save your photo without signing in.",
+  "heroText": "Review faces before you save a PNG.",
   "ctas": [
     {
       "label": "Blur Faces in Photos",
@@ -12,9 +12,56 @@
   ],
   "sections": [
     {
+      "id": "limits",
+      "title": "Where can a face slip through?",
+      "body": "For free face blur online, choose a photo and let Blur Face find faces automatically. A side profile can be easy to miss. Check the original from left to right, looking at the people rather than following the outlines. Pause at the edges of the frame, especially if the photographer cropped someone halfway out of the picture.",
+      "items": [
+        {
+          "title": "The back row",
+          "body": "A spectator behind the group may occupy only a few pixels on the fitted preview. Zoom in and look between shoulders."
+        },
+        {
+          "title": "Side profiles",
+          "body": "When only one eye is visible, the scan may miss the face. Extend a manual mask past the nose and chin."
+        },
+        {
+          "title": "Behind objects",
+          "body": "A microphone, raised hand or bouquet can split a face into small visible areas. Cover the whole area rather than just the exposed forehead."
+        },
+        {
+          "title": "Reflections",
+          "body": "Look in mirrors, windows and phone screens. Covering a person in the foreground leaves their reflection untouched."
+        }
+      ]
+    },
+    {
+      "id": "manual",
+      "title": "Cover a missed profile",
+      "body": "If the preview leaves a face uncovered, open More options and set Shape to Rectangle. Drag on the photo from above the forehead to below the chin. Leave room beyond the nose and behind the ear."
+    },
+    {
+      "id": "review",
+      "title": "Check the saved copy",
+      "body": "Review full-size PNG creates a separate file at the photo’s pixel dimensions. Blur Face opens that exact PNG again so you can inspect it without outlines or editing controls over the picture. Choose Download PNG, then reopen the saved copy at 100%. Check the edges around the nose, ear and chin for exposed detail.",
+      "steps": [
+        {
+          "title": "Check at 100%",
+          "body": "Select 100% and move across the picture. Look for visible eyes, the edge of a profile or a gap between two overlapping masks."
+        },
+        {
+          "title": "Return to the whole picture",
+          "body": "Fit the photo back into view. Check the people you intended to leave clear as well. A neighboring mask can reach across someone’s face in a tightly packed group."
+        },
+        {
+          "title": "Correct and review again",
+          "body": "If you spot a problem, return to editing. Changing a mask retires the old download. Make another PNG and check the corrected area before choosing Download PNG."
+        }
+      ]
+    },
+    {
       "id": "editor",
       "title": "How to blur faces",
-      "body": "Choose a photo or drop one JPEG, PNG or WebP into the editor. On the first scan your browser downloads the face detector. It searches the picture on your device.",
+      "body": "Blur Face processes one photo at a time for free in your browser, on your device. You can edit and save your photo without signing in. Choose a photo or drop one JPEG, PNG or WebP into the editor. On the first scan your browser downloads the face detector. It searches the picture on your device.",
       "steps": [
         {
           "title": "Count the faces",
@@ -52,67 +99,6 @@
       ]
     },
     {
-      "id": "effects",
-      "title": "Which effect should I use?",
-      "body": "Open More options to change the effect for all active masks. An oval follows the shape of a head. A rectangle also covers the corners, which helps with a tilted face or a printed name.",
-      "items": [
-        {
-          "title": "Blur",
-          "body": "Soft edges help a bystander blend into a busy street scene. Inspect large faces closely because the shape of a smile or a pair of glasses can remain visible."
-        },
-        {
-          "title": "Pixelation",
-          "body": "Blocks make the edit obvious. Check the result at the size you plan to post it. A pattern that looks abstract up close can still suggest a familiar face at thumbnail size."
-        },
-        {
-          "title": "Solid mask",
-          "body": "Use an opaque cover when you need to hide the detail beneath it completely. Leave room around the face so that the eyes and jaw stay inside the mask."
-        }
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "Where can a face slip through?",
-      "body": "Scan the original from left to right, looking at the people rather than following the outlines. Pause at the edges of the frame, especially if the photographer cropped someone halfway out of the picture.",
-      "items": [
-        {
-          "title": "The back row",
-          "body": "A spectator behind the group may occupy only a few pixels on the fitted preview. Zoom in and look between shoulders."
-        },
-        {
-          "title": "Side profiles",
-          "body": "When only one eye is visible, the scan may miss the face. Extend a manual mask past the nose and chin."
-        },
-        {
-          "title": "Behind objects",
-          "body": "A microphone, raised hand or bouquet can split a face into small visible areas. Cover the whole area rather than just the exposed forehead."
-        },
-        {
-          "title": "Reflections",
-          "body": "Look in mirrors, windows and phone screens. Covering a person in the foreground leaves their reflection untouched."
-        }
-      ]
-    },
-    {
-      "id": "review",
-      "title": "Inspect the file before downloading",
-      "body": "Review full-size PNG creates a separate file at the photo’s pixel dimensions. Blur Face opens that exact PNG again so you can inspect it without outlines or editing controls over the picture.",
-      "steps": [
-        {
-          "title": "Check at 100%",
-          "body": "Select 100% and move across the picture. Look for visible eyes, the edge of a profile or a gap between two overlapping masks."
-        },
-        {
-          "title": "Return to the whole picture",
-          "body": "Fit the photo back into view. Check the people you intended to leave clear as well. A neighboring mask can reach across someone’s face in a tightly packed group."
-        },
-        {
-          "title": "Correct and review again",
-          "body": "If you spot a problem, return to editing. Changing a mask retires the old download. Make another PNG and check the corrected area before choosing Download PNG."
-        }
-      ]
-    },
-    {
       "id": "share",
       "title": "Share the right copy",
       "body": "Your original stays where it was. When thumbnails look alike, a few seconds spent separating the files can prevent the unedited picture from reaching a public album.",
@@ -128,6 +114,25 @@
         {
           "title": "Check the attachment",
           "body": "Open the file from the message or post preview. If you’re sending a link, check that the shared folder contains only the reviewed copy, not the original alongside it."
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "Which effect should I use?",
+      "body": "Open More options to change the effect for all active masks. An oval follows the shape of a head. A rectangle also covers the corners, which helps with a tilted face or a printed name.",
+      "items": [
+        {
+          "title": "Blur",
+          "body": "Soft edges help a bystander blend into a busy street scene. Inspect large faces closely because the shape of a smile or a pair of glasses can remain visible."
+        },
+        {
+          "title": "Pixelation",
+          "body": "Blocks make the edit obvious. Check the result at the size you plan to post it. A pattern that looks abstract up close can still suggest a familiar face at thumbnail size."
+        },
+        {
+          "title": "Solid mask",
+          "body": "Use an opaque cover when you need to hide the detail beneath it completely. Leave room around the face so that the eyes and jaw stay inside the mask."
         }
       ]
     },

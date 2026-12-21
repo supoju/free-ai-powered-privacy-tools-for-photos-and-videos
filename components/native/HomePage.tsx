@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { NativeRouteProps } from "./registry";
-import { HeroTool, Section, Points, Faq } from "../Layout";
+import { HeroTool, Section, Points, Faq, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Editor from "./Editor";
@@ -17,8 +17,40 @@ export default function HomePage({
         <HeroTool title={c.h1} intro={c.heroText}>
           <Editor u={u} />
         </HeroTool>
-        {c.sections.map((s, i) =>
-          i === c.sections.length - 1 ? (
+        <Section>
+          <div className="ss-switcher">
+            {c.sections.slice(0, 3).map((step, index) => (
+              <section key={step.id} id={step.id} className="ss-flow">
+                <h2>{step.title}</h2>
+                <figure className="ss-flow">
+                  <img
+                    src={['/images/profile.jpg', '/images/profile-editor.png', '/images/profile-saved.png'][index]}
+                    alt={['Unmarked side view of a man in a white shirt', 'A rectangular blur extends beyond the entire profile in the editor', 'Reopened PNG with the profile blurred and no editing outline'][index]}
+                    width={index === 1 ? 540 : 900}
+                    height={index === 1 ? 722 : 1200}
+                    loading="lazy"
+                  />
+                  <figcaption>{index === 0 ? 'Original photo for illustration, not a scan result.' : index === 1 ? 'Manual rectangle in the browser preview.' : <a href="/images/profile-saved.png">Open the saved PNG (900 × 1200)</a>}</figcaption>
+                </figure>
+                <p>{inline(step.body)}</p>
+                {(step.items || step.steps) && (
+                  <Faq items={[{
+                    question: index === 0 ? 'Other places to check' : 'How to inspect the preview',
+                    answer: (
+                      <Points
+                        ordered={!!step.steps}
+                        items={(step.items || step.steps || []).map(p => ({ title: p.title, text: p.body }))}
+                      />
+                    ),
+                  }]} />
+                )}
+              </section>
+            ))}
+          </div>
+          <small><a href="https://www.pexels.com/photo/portrait-of-man-in-white-shirt-outdoors-38236615/">Photo by Vikesh zen</a>{" · "}<a href="https://www.pexels.com/license/">Pexels License</a></small>
+        </Section>
+        {c.sections.slice(3).map((s) =>
+          s.id === "closing" ? (
             <Fragment key={s.id}>
               {c.faq?.length ? (
                 <Section title={u.bfFaq}>
