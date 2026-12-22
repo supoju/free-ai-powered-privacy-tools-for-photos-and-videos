@@ -8,7 +8,7 @@
     {
       "id": "cancel",
       "title": "Stop the next payment",
-      "body": "[Sign in](/login/) with the purchase account and cancel the subscription in billing. Keep the confirmation and check the date your paid access ends."
+      "body": "Sign in with the purchase account and choose Manage / cancel subscription on the [pricing page](/pricing/). Keep the confirmation and check the date your paid access ends."
     },
     {
       "id": "charge",

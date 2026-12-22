@@ -149,7 +149,7 @@ export async function api(request, env) {
         ? Response.redirect(url.origin + "/?auth=not_configured", 302)
         : fail("google_not_configured", 409);
     const plan = url.searchParams.get("plan");
-    const state = uid() + (plan && plan !== "free" && Object.hasOwn(plans, plan) ? "." + plan : "");
+    const state = uid() + (url.searchParams.get("return") === "portal" ? ".portal" : plan && plan !== "free" && Object.hasOwn(plans, plan) ? "." + plan : "");
     await sql(
       "INSERT INTO oauth_states VALUES(?,?)",
       state,
@@ -225,6 +225,7 @@ export async function api(request, env) {
       new Date(Date.now() + 604800000).toISOString(),
     ).run();
     const plan = state.split(".")[1];
+    if (plan === "portal") return redirect("/api/pay/portal", 302, token);
     return redirect(plan ? "/api/pay/checkout?plan=" + encodeURIComponent(plan) : "/", 302, token);
   }
   const digest = await hash(cookie("shipsite_session"));

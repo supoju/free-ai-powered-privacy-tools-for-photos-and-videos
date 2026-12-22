@@ -15,7 +15,7 @@ export async function billing({req,env,url,p,owner,sql,hash,json,fail}){
  const mode=/^[sr]k_live_/.test(key)?'live':/^[sr]k_test_/.test(key)?'test':'setup';
  const project=env.SHIPSITE_PROJECT_ID, items=catalog[live?'live':'test'];
  const ready=!!project&&mode===(live?'live':'test');
- if(p==='pay/status')return json({ready,keysBound:ready,mode,project,products:Object.fromEntries(Object.entries(items).map(([k,v])=>[k,v.product]))});
+ if(p==='pay/status')return json({ready,keysBound:ready,mode,project,products:Object.fromEntries(Object.entries(items).filter(([,item])=>item.price && item.product).map(([k,v])=>[k,v.product]))});
  const refresh=p==='pay/plan'||p==='auth/me';
  if(!ready)return refresh?null:fail('payments_not_configured',503);
  const origin=live?env.NEXT_PUBLIC_SITE_URL:url.origin;
@@ -99,6 +99,10 @@ export async function billing({req,env,url,p,owner,sql,hash,json,fail}){
  if(guestToken)owner='guest:'+await hash(guestToken);
  const prior=await sql("SELECT * FROM billing_orders WHERE owner=? AND project=? AND mode=? AND state='active' ORDER BY created DESC LIMIT 1",owner,project,mode).first();
  if(prior?.customer){const portal=await stripe('billing_portal/sessions',{customer:prior.customer,return_url:origin+'/pricing/'});return go(portal.url);}
+ if(p==='pay/portal'){
+  if(guestToken || owner.startsWith('guest:'))return go('/api/auth/google/start?return=portal');
+  return go('/pricing/#subscription-help');
+ }
  if(p!=='pay/checkout')return go('/pricing/');
  const id=crypto.randomUUID(),item=items[tier];
  const meta={shipsite_project_id:project,shipsite_tier_id:tier,order_id:id};
