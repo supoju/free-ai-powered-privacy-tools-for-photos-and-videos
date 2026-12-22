@@ -10,7 +10,7 @@ export async function batchRequest(action:string,body?:Record<string,unknown>){
 export async function archive(results:Map<number,Blob>){
   const entries:Record<string,Uint8Array>={};
   for(const [i,file] of results){
-    entries[`reviewed-${i+1}.png`]=new Uint8Array(await file.arrayBuffer());
+    entries[`reviewed-${i+1}.${file.type==='image/jpeg'?'jpg':file.type==='image/webp'?'webp':'png'}`]=new Uint8Array(await file.arrayBuffer());
   }
   return new Promise<Blob>((resolve,reject)=>zip(entries,{level:0},(error,data)=>{
     if(error) reject(error);

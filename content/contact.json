@@ -1,24 +1,24 @@
 {
-  "title": "Blur Face Support | Contact the Owner",
-  "description": "Report a mask or download problem, request a feature or ask about a payment or privacy issue.",
+  "title": "Contact Blur Face Support",
+  "description": "Report an editing problem, ask about a subscription or request deletion of account information without sharing your photos.",
   "h1": "Contact Blur Face support",
-  "heroText": "Use this form to message the owner. Include a reply address, but leave out private photos, passwords and card details.",
+  "heroText": "Use this form to write to the site owner. Include a reply address, but leave out private photos, passwords and card details.",
   "ctas": [],
   "sections": [
     {
-      "id": "editor",
-      "title": "Editing and downloads",
-      "body": "Describe the file type, browser, expected result and what appeared in the saved image or ZIP. For a feature request, explain the step you couldn't complete."
+      "id": "editing",
+      "title": "Editing and feature requests",
+      "body": "For a wrong result, describe the file type, browser, expected edit and what appeared in the download. For a missing feature, explain which part of the job you couldn't finish."
     },
     {
       "id": "account",
-      "title": "Payments and personal data",
-      "body": "For [billing questions](/refunds/), include the receipt reference and charge date. For a [privacy request](/privacy/), identify the record you want to access or delete."
+      "title": "Billing and privacy",
+      "body": "For [refunds and cancellation](/refunds/), include your account email and receipt reference. For a [privacy request](/privacy/), identify the record you want to access or delete."
     },
     {
-      "id": "recovery",
+      "id": "files",
       "title": "Lost files",
-      "body": "Support cannot recover an original photo or a local download from your browser."
+      "body": "Support cannot recover an original photo from a flattened export."
     }
   ],
   "schema": {
@@ -28,6 +28,12 @@
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "Blur Face",
+        "item": "https://blurface.org/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "name": "Contact",
         "item": "https://blurface.org/contact/"
       }

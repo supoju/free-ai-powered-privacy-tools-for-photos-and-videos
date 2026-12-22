@@ -1,0 +1,146 @@
+{
+  "title": "Blur Part of an Image with a Brush | Blur Face",
+  "description": "Blur part of an image for free. Paint around irregular shapes, erase stray strokes and save a flattened PNG while keeping nearby details sharp.",
+  "h1": "Blur Part of an Image",
+  "heroText": "Blur part of an image for free when a rectangle would cover too much. Follow a curved strap, a handwritten note or the outline of a reflection while keeping the rest of the photo sharp.",
+  "ctas": [
+    {
+      "label": "Blur part of my image",
+      "href": "/blur-part-of-image/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "brush",
+      "title": "Brush along the outline",
+      "body": "Work from the widest part of the shape toward the narrowest. For a tattoo winding around a wrist, decide first where the ink ends and where the edge of a watch starts.",
+      "steps": [
+        {
+          "title": "Fill the middle",
+          "body": "Paint along the length of the design. Let each stroke overlap the previous one slightly so you don’t leave a thin strip of sharp detail between passes."
+        },
+        {
+          "title": "Follow the curve",
+          "body": "Switch to short strokes where the wrist turns away from the camera. On a phone, lift your finger between strokes to see the area your fingertip just covered."
+        },
+        {
+          "title": "Erase the spill",
+          "body": "If the blur crosses onto the watch, erase from the clear side of the band toward the ink. Stop as soon as the stitching comes back into focus."
+        }
+      ]
+    },
+    {
+      "id": "parcel",
+      "title": "A damaged parcel example",
+      "body": "A seller needs to see a crushed corner, but the shipping label wraps around the dent. Compare your edit with the original using the torn cardboard as a reference.",
+      "steps": [
+        {
+          "title": "Before editing",
+          "body": "Trace the crease with your eye from the top of the box down the side. Note where it crosses the paper and where the label folds out of sight."
+        },
+        {
+          "title": "Across the fold",
+          "body": "Treat the two visible sides as separate shapes. End the first pass at the ridge and approach it from the other side for the second pass, following the angle of the printed lines."
+        },
+        {
+          "title": "After editing",
+          "body": "The print should look soft on both surfaces while the split fibers beside the paper remain distinct. If the damage itself sits under the address, take another picture from inside the box instead."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "When blur isn’t enough",
+      "body": "Use blur to make a detail less distracting. If disclosing it could cause harm, remove it from the picture before sharing rather than relying on softness to keep it secret.",
+      "items": [
+        {
+          "title": "Short codes",
+          "body": "A few digits may be easy to guess from their spacing and outlines. Crop out the entire code, including any matching numbers printed below a barcode."
+        },
+        {
+          "title": "Work screenshots",
+          "body": "A private conversation can appear in a notification as well as in the main window. Close unrelated chats and capture just the error message you need for support."
+        },
+        {
+          "title": "Documents on a desk",
+          "body": "Move the paperwork out of the shot and retake the photo. Look behind glossy objects too, since a reflection can show a second copy of the page."
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "title": "Save a separate copy",
+      "body": "Download a flattened PNG. The brush marks become part of the picture, so you can’t lift them off as a separate layer to revise the edit later.",
+      "steps": [
+        {
+          "title": "Keep a private original",
+          "body": "Store the source outside any shared folder if you might need a different version for another recipient. Start each version from that source to avoid carrying over earlier edits."
+        },
+        {
+          "title": "Review the final crop",
+          "body": "Check the framing in the app where you plan to post. A square thumbnail may cut off the very detail you kept sharp to explain the problem."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "What needs softening?",
+      "body": "Pick the photo with the detail you want to brush over."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cover a license plate at an angle?",
+      "answer": "Use the [license plate editor](/blur-license-plate/) to match the four corners of the plate. It’s a better fit for straight edges that converge toward one end of a parked car."
+    },
+    {
+      "question": "Do I need to trace every face in a crowd?",
+      "answer": "No. The [Blur Face photo editor](/) detects faces and lets you reveal selected people. Start there when the people in the background are your main concern."
+    },
+    {
+      "question": "How can I check whether a photo contains location data?",
+      "answer": "Inspect the original JPEG with the [EXIF data remover](/remove-exif-data/). GPS coordinates can be stored in the file even if the scene has no visible street signs or landmarks."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Blur Face",
+        "url": "https://blurface.org/blur-part-of-image/",
+        "applicationCategory": "MultimediaApplication"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cover a license plate at an angle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the license plate editor to match the four corners of the plate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to trace every face in a crowd?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The Blur Face photo editor detects faces and lets you reveal selected people."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check whether a photo contains location data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Inspect the original JPEG with the EXIF data remover."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

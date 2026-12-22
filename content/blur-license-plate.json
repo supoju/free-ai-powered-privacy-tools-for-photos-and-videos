@@ -1,0 +1,148 @@
+{
+  "title": "Blur License Plate Numbers at an Angle | Blur Face",
+  "description": "Blur license plate numbers in a photo for free. Fit four corners to each angled plate, check the edges and download a flattened PNG.",
+  "h1": "Blur License Plate Numbers",
+  "heroText": "Blur license plate numbers for free on your device. You choose which plates to cover by hand, so you can leave a show car’s display plate clear while hiding a visitor’s registration.",
+  "ctas": [
+    {
+      "label": "Blur my plate",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "See how to fit corners",
+      "href": "#corners",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "corners",
+      "title": "Fit the four corners",
+      "body": "In a photo taken from beside the front wheel, the near end of the plate looks taller than the far end. A four-sided blur area can follow that angle without covering a wide strip of the grille.",
+      "steps": [
+        {
+          "title": "Start at the near end",
+          "body": "Place the first pair of corners just outside the top and bottom of the taller edge. Include the rim rather than tracing only the first letter."
+        },
+        {
+          "title": "Match the shorter edge",
+          "body": "Adjust the far pair separately. Follow the slope of the plate along the top and bottom, even if those lines seem to meet somewhere beyond the car."
+        },
+        {
+          "title": "Allow for a curved bumper",
+          "body": "Look halfway along each side. If the plate bows past a straight boundary, move both ends of that boundary outward until the middle fits inside too."
+        }
+      ]
+    },
+    {
+      "id": "parking",
+      "title": "Scan a crowded frame",
+      "body": "To blur license plate details on several vehicles in one photo, give each plate its own area. One long band across a row of cars can hide damage or trim a buyer needs to see.",
+      "items": [
+        {
+          "title": "At the curb",
+          "body": "Work from left to right along the parked cars. Then look up the road for vehicles facing the camera between them, including motorcycles with two rows of characters."
+        },
+        {
+          "title": "Behind a bike rack",
+          "body": "A wheel may hide the center but leave readable groups on either side. Cover both fragments, even when the rack cuts across the letters at different heights."
+        },
+        {
+          "title": "In shop windows",
+          "body": "Trace reflections back to the vehicle. The reversed number in a glass door may be clearer than the one in shadow under the trunk lid."
+        },
+        {
+          "title": "At the frame edges",
+          "body": "Check for a second vehicle entering the shot. A narrow strip of bumper at the bottom of a driveway photo can include the end of a neighbor’s registration."
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "title": "Read the saved result",
+      "body": "Download the flattened PNG. The blur becomes part of the picture rather than a separate layer someone can switch off.",
+      "steps": [
+        {
+          "title": "Compare before and after",
+          "body": "Open the original and the saved picture at the same size. Compare the plate area with the details you wanted to preserve, such as a scratch beside the mounting screws."
+        },
+        {
+          "title": "Try reading from scratch",
+          "body": "View the saved picture alone at full size. Check for recognizable letter shapes as well as sharp strokes along the border. A small phone preview can make both hard to judge."
+        },
+        {
+          "title": "Withhold a readable plate",
+          "body": "If a character sticks out, extend the area on that side. If you can still read the number through the center of the blur, choose another shot or crop the plate out before posting."
+        }
+      ]
+    },
+    {
+      "id": "listing",
+      "title": "Check the listing background",
+      "body": "Look for clues that connect the vehicle to a person or a place beyond the registration itself.",
+      "items": [
+        {
+          "title": "People",
+          "body": "Check the driver’s seat and the person taking the photo in the side mirror. Use the [Blur Face Photo Editor](/) for any faces you want to hide."
+        },
+        {
+          "title": "Paperwork",
+          "body": "A service receipt on the dashboard may show a name and phone number. [Blur part of an image](/blur-part-of-image/) to follow the outline of the paper."
+        },
+        {
+          "title": "Location",
+          "body": "If you took a JPEG at home, [check its EXIF data](/remove-exif-data/) for location information before sending a separate copy of the source photo to a buyer."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Have your photo ready?",
+      "body": "[Blur a license plate now](#tool)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a dashcam clip?",
+      "answer": "Use a still frame from the clip. Editing that picture won’t change the other frames or the recording itself."
+    },
+    {
+      "question": "Which version should I keep after a collision?",
+      "answer": "Keep the untouched original for any private report. Ask the insurer what it needs before sending an edited image as evidence."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Blur License Plate Numbers | Blur Face",
+        "url": "https://blurface.org/blur-license-plate/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use a dashcam clip?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a still frame from the clip. Editing that picture won’t change the other frames or the recording itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which version should I keep after a collision?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the untouched original for any private report. Ask the insurer what it needs before sending an edited image as evidence."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

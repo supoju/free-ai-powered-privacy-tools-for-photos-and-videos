@@ -1,0 +1,162 @@
+{
+  "title": "Batch Face Blur and Photo Review | Blur Face",
+  "description": "Use batch face blur to review photos individually, correct missed faces and retry failures. Download approved full-size PNGs in one ZIP with a verified subscription.",
+  "h1": "Batch Face Blur",
+  "heroText": "Use batch face blur to prepare a whole event album for delivery. Once Blur Face verifies your subscription, you can download just the photos you approve as full-size PNGs in one ZIP file.",
+  "ctas": [
+    {
+      "label": "Blur faces in multiple photos",
+      "href": "/batch-face-blur/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "queue",
+      "title": "Organize your batch review",
+      "body": "Choose photos that share the same audience. For a school concert, separate the shots intended for families from those destined for the school website.",
+      "steps": [
+        {
+          "title": "Set a rule for the set",
+          "body": "For example, keep the performers visible in the family album but cover everyone in the audience. Write down any exceptions before you start so you can check them across different camera angles."
+        },
+        {
+          "title": "Follow each photo’s progress",
+          "body": "Face detection gives you a starting point for each picture. The queue tracks corrections and review status separately for every file, so you can tell which shots still need attention after an interruption."
+        },
+        {
+          "title": "Check near duplicates",
+          "body": "Look at consecutive frames side by side in your original collection. A person hidden behind a microphone in one shot may lean into view in the next."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Keep one graduate visible",
+      "body": "Try this example with a group photo of three graduates. Only the person in the middle has agreed to appear in the announcement.",
+      "steps": [
+        {
+          "title": "Before editing",
+          "body": "Find all three faces in the original. Check how close each outer face is to the middle graduate’s cheek."
+        },
+        {
+          "title": "Correct the coverage",
+          "body": "Use manual selection to keep the middle graduate clear. If a turned face escaped detection, draw a mask over the exposed features, including the visible side of the jaw."
+        },
+        {
+          "title": "After editing",
+          "body": "Compare the preview with the original. Both outer faces should look blurred while the middle graduate’s eyes and smile stay sharp. Check the boundaries around each face before approving this picture."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Look beyond faces",
+      "body": "A person can still be recognizable from details elsewhere in the frame. Review sensitive photos on a private screen.",
+      "items": [
+        {
+          "title": "Race photos",
+          "body": "A bib number may link a runner to a public results list. Look for the same number on a helmet or bicycle."
+        },
+        {
+          "title": "Conference photos",
+          "body": "Read the badges and the slides behind the speakers. A projected attendee list can identify people who never faced the camera."
+        },
+        {
+          "title": "Team portraits",
+          "body": "Check names printed on uniforms. Leave the photo out if you cannot hide a detail that would identify a player."
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "Retry a failed photo",
+      "body": "A file that fails to open needs a different fix from a photo that opens with no faces marked.",
+      "steps": [
+        {
+          "title": "Check the source",
+          "body": "Open the original in your usual photo viewer. If it looks incomplete there too, get a fresh copy from the camera or photographer."
+        },
+        {
+          "title": "Retry the affected file",
+          "body": "If the original looks intact, retry that file in the queue. If it fails again, note the error message and browser for [Blur Face support](/contact/). Leave private images out of your message."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Check the delivery folder",
+      "body": "Extract the archive into an empty folder so older edits cannot slip into the handoff.",
+      "steps": [
+        {
+          "title": "Reconcile the count",
+          "body": "Suppose you started with 24 photos and held back two for permission. Expect 22 files if everything else passed review. Investigate a mismatch before sending the folder."
+        },
+        {
+          "title": "Match the delivery list",
+          "body": "Compare the pictures against your shot list as well as the total. Two copies of the awards presentation could hide a missing team portrait even when the count looks right."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Ready for the next set?",
+      "body": "Choose the photos you want to review next."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if I only need one picture?",
+      "answer": "Use the [free single-photo editor](/) for a one-off edit. You can reopen the finished image there before saving it."
+    },
+    {
+      "question": "Which plan fits an 80-photo shoot?",
+      "answer": "Studio fits the shoot in one batch. With Pro, split it into two groups of 40. Compare [pricing and monthly allowances](/pricing/) if you cover several events a month."
+    },
+    {
+      "question": "How should I review a wide shot on a phone?",
+      "answer": "Turn the phone sideways and inspect the back row in small sections. If the faces are still too small to judge, wait until you can check the image on a larger screen."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Batch Face Blur",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://blurface.org/batch-face-blur/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if I only need one picture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the free single-photo editor for a one-off edit. You can reopen the finished image there before saving it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which plan fits an 80-photo shoot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Studio fits the shoot in one batch. With Pro, split it into two groups of 40. Compare pricing and monthly allowances if you cover several events a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I review a wide shot on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turn the phone sideways and inspect the back row in small sections. If the faces are still too small to judge, wait until you can check the image on a larger screen."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,136 +1,48 @@
 {
-  "title": "AI Baby Face Generator: Family Photo Privacy Guide | Blur Face",
-  "description": "Before using an AI baby face generator, decide which portraits to submit and learn how to hide bystanders in a family photo before sharing it.",
-  "h1": "AI Baby Face Generator: Family Photo Privacy Guide",
-  "heroText": "An AI baby face generator may ask for portraits of both parents. Blur Face helps you hide other people in a photo you plan to share. It doesn’t predict what a baby will look like.",
-  "ctas": [
-    {
-      "label": "Mask faces in my photo",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Family Photo Privacy Guide | Blur Face",
+  "description": "Prepare a family photo for public sharing. Decide who can appear, spot identifying details and check the copy you send.",
+  "h1": "Family Photo Privacy Guide",
+  "heroText": "Start with the audience. A birthday photo meant for grandparents may need a different edit for a public party announcement.",
+  "ctas": [],
   "sections": [
     {
-      "id": "portraits",
-      "title": "Choose portraits with permission",
-      "body": "Treat sending a portrait to another service and posting the result as separate decisions. Someone might agree to a private experiment but not a public post.",
+      "id": "permission",
+      "title": "Who can appear?",
+      "body": "Suppose your child wants to share a birthday picture with classmates in the background.",
       "steps": [
         {
-          "title": "Ask first",
-          "body": "Show each adult the exact portrait you want to use and name the service that will receive it. If either person declines, skip the experiment."
+          "title": "Ask about the specific post",
+          "body": "Check with the children and their guardians. Permission for a class chat may not extend to a public page."
         },
         {
-          "title": "Check the service’s terms",
-          "body": "Look for how long the service keeps originals, whether it can reuse them for training and how to request deletion. If you can’t find an answer that matters to you, don’t upload."
-        },
-        {
-          "title": "Prefer solo photos",
-          "body": "If the service needs a clear view of each parent, take separate portraits against a plain wall. Leave children and guests out of the frame."
+          "title": "Keep only agreed faces clear",
+          "body": "Open the [Blur Face photo editor](/). Reveal the birthday child if everyone agrees, and check for guests behind the cake or near the doorway."
         }
       ]
     },
     {
-      "id": "party",
-      "title": "Prepare a party photo",
-      "body": "Suppose the parents want to share a picture of themselves cutting a cake, but the guests prefer to stay out of the post. You can edit one photo free on your device without signing in.",
+      "id": "attachment",
+      "title": "Check what travels along",
+      "body": "A school crest on a jacket can give away the location even when every guest is blurred.",
       "steps": [
         {
-          "title": "Start with the parents",
-          "body": "Open the group photo in the [Blur Face photo editor](/). After face detection, select the two faces you want to keep clear."
+          "title": "Inspect the surroundings",
+          "body": "Choose another shot if the background reveals too much. For a small detail like a name on a gift tag, [blur part of the image](/blur-part-of-image/)."
         },
         {
-          "title": "Look beyond the table",
-          "body": "Scan from the doorway to the far edge of the room. Look for side profiles behind shoulders and reflections in windows. Draw a box over each guest the editor missed."
-        },
-        {
-          "title": "Check for other clues",
-          "body": "Read the writing on the cake and any name tags. If the decorations reveal a child’s full name, cover the lettering or pick another shot."
+          "title": "Verify the attachment",
+          "body": "Open the file from the draft message. Check that you attached the edited copy and that the caption doesn't name anyone you covered."
         }
       ]
-    },
-    {
-      "id": "review",
-      "title": "Inspect the finished picture",
-      "body": "Reopen the full-size PNG and zoom in on the guest nearest the camera. Judge blur strength by whether you can still make out distinctive features, not by how soft the thumbnail looks.",
-      "steps": [
-        {
-          "title": "Check the edges",
-          "body": "If an eye or part of a profile extends past a mask, enlarge the covered area and review the new export. If you can still identify a guest, leave the picture private."
-        },
-        {
-          "title": "Separate the files",
-          "body": "Give the reviewed copy a distinctive filename such as party-for-sharing.png. Check the attachment preview before sending so you don’t accidentally select the original."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "What if I already uploaded a portrait?",
-      "answer": "Use the receiving service’s deletion process. Editing a local copy won’t change the file you sent earlier."
-    },
-    {
-      "question": "Can I share a side-by-side collage?",
-      "answer": "Check every panel separately. A small inset may show the original portraits even when the main picture shows only the generated face."
-    },
-    {
-      "question": "How should I caption the result?",
-      "answer": "Label it as an AI illustration so readers don’t mistake it for a birth announcement. Omit location tags and family surnames."
-    },
-    {
-      "question": "Can I stop relatives from forwarding the picture?",
-      "answer": "You can ask them not to forward it, but you can’t control copies they save. If wider circulation would be harmful, show the picture in person instead."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "AI Baby Face Generator: Family Photo Privacy Guide",
-        "author": {
-          "@type": "Organization",
-          "name": "Blur Face"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What if I already uploaded a portrait?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the receiving service’s deletion process. Editing a local copy won’t change the file you sent earlier."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I share a side-by-side collage?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Check every panel separately. A small inset may show the original portraits even when the main picture shows only the generated face."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How should I caption the result?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Label it as an AI illustration so readers don’t mistake it for a birth announcement. Omit location tags and family surnames."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I stop relatives from forwarding the picture?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can ask them not to forward it, but you can’t control copies they save. If wider circulation would be harmful, show the picture in person instead."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Article",
+    "headline": "Family Photo Privacy Guide",
+    "author": {
+      "@type": "Organization",
+      "name": "Blur Face"
+    }
   }
 }

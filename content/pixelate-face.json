@@ -1,0 +1,142 @@
+{
+  "title": "Pixelate Faces with Adjustable Mosaic Blocks | Blur Face",
+  "description": "Pixelate faces in a group photo for free. Choose who gets a mosaic, compare block sizes and download a full-size PNG.",
+  "h1": "Pixelate Faces in a Photo",
+  "heroText": "Pixelate faces for free without covering everyone in the picture. Choose from the faces detected in your photo and leave the people who want to be seen in focus.",
+  "ctas": [
+    {
+      "label": "Pixelate faces",
+      "href": "/pixelate-face/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "blocks",
+      "title": "Choose a block size",
+      "body": "Judge pixelation by how many squares fit across a face. The same mosaic can hide most of a distant spectator’s features but leave a close portrait easy to recognize.",
+      "steps": [
+        {
+          "title": "Start in the foreground",
+          "body": "Find the largest face you want to cover. Look at the line of the eyebrows and the corners of the mouth. With fine blocks you may still see the expression clearly."
+        },
+        {
+          "title": "Compare a coarser mosaic",
+          "body": "Try larger blocks on the same photo. Keep the picture at the same viewing size so you can tell whether the change comes from the mosaic or from stepping back."
+        },
+        {
+          "title": "Check the smallest view",
+          "body": "Look at the photo from across the room. The squares can blend together at a distance, making a familiar pattern of light and shadow easier to pick out."
+        }
+      ]
+    },
+    {
+      "id": "graduation",
+      "title": "Check a graduation portrait",
+      "body": "Suppose three graduates pose together and only the person in the middle wants a public portrait. Use the original as a reference while you check the result.",
+      "steps": [
+        {
+          "title": "Before",
+          "body": "Identify each person by something outside the face, such as a tassel resting on the left shoulder or a bouquet held against a gown. These landmarks help when the caps look alike."
+        },
+        {
+          "title": "After",
+          "body": "Expect a patch of squares above each outside collar and a clear smile in the center. Where the graduates lean together, check that a block from a neighbor’s cheek hasn’t cut into the middle graduate’s glasses."
+        }
+      ]
+    },
+    {
+      "id": "edges",
+      "title": "Look for missed faces",
+      "body": "Count people in the scene independently of the detection results. Work from the back row forward so the main subjects don’t distract you from the crowd.",
+      "items": [
+        {
+          "title": "Partial profiles",
+          "body": "Scan the gaps between shoulders and the edges of the frame for someone turning away. A sliver of a face may be visible under a hat brim."
+        },
+        {
+          "title": "Second appearances",
+          "body": "Inspect mirrored doors, shop windows and any phone screens pointed toward the camera. A person facing away from you may appear head-on in a reflection."
+        },
+        {
+          "title": "Manual corrections",
+          "body": "If someone has no selectable face, use the [manual blur brush](/blur-part-of-image/) on the edited copy. The extra patch will look soft rather than square."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Check the file you’ll share",
+      "body": "Download the full-size PNG at the original dimensions. Open it in a photo viewer at actual size to see the detail a recipient could inspect beyond a small phone preview.",
+      "steps": [
+        {
+          "title": "Name the edited copy",
+          "body": "Give it a distinct filename such as graduation-public.png. Keep it separate from similar shots taken a moment apart, especially if your camera saved a whole burst."
+        },
+        {
+          "title": "Check the attachment",
+          "body": "Open the attachment from your draft post before publishing. If you’re sending an album link instead, check which other pictures a visitor can reach from that link."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Ready for your photo?",
+      "body": "Start with the portrait you want to share."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can someone still identify a player by their jersey?",
+      "answer": "Yes. A team name and shirt number can point to a single player on a public roster. If their identity needs to stay private, choose a shot without those clues or leave the photo out."
+    },
+    {
+      "question": "Which effect suits a wedding album?",
+      "answer": "A soft blur draws less attention to guests behind the couple. Try the [Blur Face photo editor](/) for that look. A mosaic works better when you want readers to notice that you deliberately obscured a face."
+    },
+    {
+      "question": "Can I review an entire event together?",
+      "answer": "Use [batch face blur](/batch-face-blur/) if you need to track corrections across photos. That workflow applies blur rather than a mosaic and requires a verified subscription for ZIP export."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Blur Face",
+        "url": "https://blurface.org/pixelate-face/",
+        "applicationCategory": "MultimediaApplication"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can someone still identify a player by their jersey?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A team name and shirt number can point to a single player on a public roster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which effect suits a wedding album?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A soft blur draws less attention to guests behind the couple."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I review an entire event together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use batch face blur if you need to track corrections across photos. That workflow applies blur rather than a mosaic and requires a verified subscription for ZIP export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
