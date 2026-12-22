@@ -179,7 +179,7 @@
     },
     {
       "question": "How do I get my batch plan back on another device?",
-      "answer": "[Sign in to restore your purchase](/login/) with the account you used to subscribe. If the plan still looks wrong, use the [contact form](/contact/) and include the plan name, purchase date and any error message. Leave out card details and private photos."
+      "answer": "Check [pricing](/pricing/) for current checkout availability. If checkout is unavailable, you can still use an active plan. [Sign in to restore your purchase](/login/) with the account you used to subscribe. If the plan still looks wrong, use the [contact form](/contact/) and include the plan name, purchase date and any error message. Leave out card details and private photos."
     }
   ],
   "schema": {
@@ -248,7 +248,7 @@
             "name": "How do I get my batch plan back on another device?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sign in to restore your purchase with the account you used to subscribe."
+              "text": "Check pricing for current checkout availability. If checkout is unavailable, you can still use an active plan. Sign in to restore your purchase with the account you used to subscribe."
             }
           }
         ]

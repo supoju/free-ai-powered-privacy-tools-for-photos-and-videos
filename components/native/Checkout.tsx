@@ -14,12 +14,20 @@ function activeOffers() {
 
 export function Checkout({plan}:{plan:string}) {
   const [offers,setOffers]=useState<Record<string,string>>();
+  const [attempt,retry]=useState(0);
   useEffect(()=>{
     let current=true;
     activeOffers().then(products=>{if(current)setOffers(products)});
     return ()=>{current=false};
-  },[]);
-  if(!offers) return <p>Checking availability…</p>;
-  if(!offers[plan]) return <p>Checkout is temporarily unavailable.</p>;
-  return <a className="ss-primary" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={plan} data-shipsite-checkout="true" data-product={plan} href={`/api/pay/checkout?plan=${plan}`}>Subscribe {plan.endsWith('-year')?'yearly':'monthly'}</a>;
+  },[attempt]);
+  const unavailable = offers !== undefined && !offers[plan];
+  return <>
+    <a href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout="" data-product={plan}
+      className="ss-primary" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={plan}
+      hidden={unavailable} aria-disabled={unavailable || undefined}
+      onClick={event=>{if(unavailable)event.preventDefault()}}>
+      Subscribe {plan.endsWith('-year')?'yearly':'monthly'}
+    </a>
+    {unavailable && <p role="status">Checkout is temporarily unavailable. <button type="button" className="underline" onClick={()=>retry(n=>n+1)}>Retry availability</button></p>}
+  </>;
 }
