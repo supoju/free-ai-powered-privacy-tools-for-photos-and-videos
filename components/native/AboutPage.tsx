@@ -16,11 +16,6 @@ export default function AboutPage({
         <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1}>
           <div className="ss-head">
             <p>{inline(c.heroText)}</p>
-            <div className="ss-action">
-              <a className="ss-primary" href={c.ctas[0].href}>
-                {c.ctas[0].label}
-              </a>
-            </div>
           </div>
         </Section>
         {c.sections.map((s, i) => (

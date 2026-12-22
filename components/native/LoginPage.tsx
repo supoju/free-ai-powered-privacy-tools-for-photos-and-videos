@@ -13,7 +13,7 @@ export default function LoginPage({ content: c, config, route }: NativeRouteProp
         <div className="ss-head">
           <p>{inline(c.heroText)}</p>
           <AccountArea labels={{upgrade:uiStringsFor(config.language).bfPricing}} />
-          <a href={c.ctas[1].href}>{c.ctas[1].label}</a>
+          {c.ctas.filter(link => link.href === "/" || link.href === "/pricing/").map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </div>
       </Section>
       {c.sections.map(s => <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)} />)}

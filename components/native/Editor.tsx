@@ -1,4 +1,6 @@
 "use client";
+import {archive,batchRequest} from "./Batch";
+import {LimitCard,OfferCard} from "../Paywall";
 import { track } from "../../lib/shipsite-events";
 import { useState, useRef, useEffect, type PointerEvent } from "react";
 import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
@@ -59,7 +61,31 @@ export default function Editor({ u }: { u: UiStrings }) {
     invalidate();
     setOpt(next);
   }
-  function reset() {
+  const [queue,setQueue]=useState<File[]>([]), [index,setIndex]=useState(0), [bundle,setBundle]=useState(''), [selling,setSelling]=useState(false), [paid,setPaid]=useState(false);
+  const results=useRef(new Map<number,Blob>());
+  useEffect(()=>{
+    fetch('/api/pay/status').then(r=>r.json()).then(s=>setSelling(s.keysBound && s.ready!==false && ['live','test'].includes(s.mode))).catch(()=>{});
+    batchRequest('entitlement').then(s=>setPaid(s.active)).catch(()=>{});
+  },[]);
+  useEffect(()=>()=>{if(bundle) URL.revokeObjectURL(bundle)},[bundle]);
+  const offer={id:'pro',tierId:'pro',href:'/api/pay/checkout?plan=pro',button:u.bfPro,terms:u.bfTerms};
+  async function pack(){
+    setMessage('');setBusy(u.bfPacking);
+    let id='';
+    try{
+      const file=await archive(results.current);
+      const successful=results.current.size;
+      id=(await batchRequest('authorize',{request_id:crypto.randomUUID(),count:successful})).batch_id;
+      await batchRequest('complete',{batch_id:id,successful});
+      setBundle(URL.createObjectURL(file));
+    }catch{
+      if(id) batchRequest('release',{batch_id:id}).catch(()=>{});
+      setMessage(u.bfPackError);
+    }finally{setBusy('')}
+  }
+  function reset(keep=false) {
+    if(!keep){setQueue([]);setIndex(0);results.current.clear();setBundle('')}
+    setApproved('');
     invalidate();
     setLimit(false);
     setPreset(false);
@@ -69,13 +95,20 @@ export default function Editor({ u }: { u: UiStrings }) {
     setOpt(defaults);
     setZoom(1);
   }
-  async function load(files: FileList | null, cached?: Box[]) {
+  async function load(files: FileList | File[] | null, cached?: Box[], keep=false) {
     if (!files?.length) return;
-    reset();
+    reset(keep);
     const token = job.current;
     if (files.length > 1 && Array.from(files).every(file => /^image\/(png|jpeg|webp)$/.test(file.type))) {
-      setLimit(true);
-      return;
+      setBusy(u.bfChecking);
+      try{
+        const plan=await batchRequest('entitlement');
+        if(token!==job.current)return;
+        setBusy('');setPaid(plan.active);
+        if(!plan.active){setLimit(true);return}
+        if(files.length>Math.min(plan.remaining,plan.batch_limit)){setMessage(u.bfAllowance+Math.min(plan.remaining,plan.batch_limit));return}
+        setQueue(Array.from(files));files=[files[0]];
+      }catch{setBusy('');setLimit(true);return}
     }
     if (files.length !== 1 || !/^image\/(png|jpeg|webp)$/.test(files[0].type)) {
       setMessage(u.bfInvalid);
@@ -228,6 +261,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       if (token === job.current) setBusy("");
     }
   }
+  const [approved,setApproved]=useState("");
   const state = busy
     ? "working"
     : proof
@@ -240,14 +274,14 @@ export default function Editor({ u }: { u: UiStrings }) {
   return (
     <div
       data-shipsite-manual-tasks="true"
-      data-capability="face-proof"
+      data-capability="mask"
       data-operation="tool-spec"
       data-state={state}
       data-error={message ? "photo" : undefined}
       data-tool-implementation="client"
     >
       <ToolFrame id="editor" label={u.bfTitle} className="studio">
-        {!image && !busy && (
+        {!image && !busy && !queue.length && (
           <div
             onDrop={(e) => {
               e.preventDefault();
@@ -279,7 +313,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  data-tool-input="photo"
+                  data-tool-input="photos" multiple
                   onChange={(e) => load(e.target.files)}
                 />
               </label>
@@ -361,18 +395,20 @@ export default function Editor({ u }: { u: UiStrings }) {
             )}
           </div>
         )}
-        {limit && (
-          <aside data-shipsite-paywall="" data-shipsite-where="editor" data-shipsite-reason="limit" data-shipsite-moment="limit" role="status">
-            <strong>Free review is one photo at a time.</strong>
-            <p>Pro covers up to 50 photos per batch for $10/month. <a href="/pricing/">Compare batch plans</a> or choose one photo to continue free.</p>
-          </aside>
-        )}
+        {limit && (selling?<LimitCard offer={offer} title={u.bfBatch} limit={{free:1,paid:50,unit:u.bfUnit}} freeLabel={u.bfFree} paidLabel="Pro" workaround={u.bfSingle}/>:<p>{u.bfSingle}</p>)}
+        {queue.length>0 && !busy && <div className="batch-strip">
+          <p>{index+1}/{queue.length}: {queue[index].name} ({results.current.size} {u.bfAccepted})</p>
+          {!bundle && <>{queue.map((f,i)=><button className="quiet" key={i} aria-current={index===i} onClick={()=>{if(i!==index){setIndex(i);load([f],undefined,true)}}}>{i+1}{results.current.has(i)?' ✓':''}</button>)}
+          {results.current.size>0 && <button className="ss-secondary" onClick={pack}>{u.bfZip}</button>}</>}
+          {bundle && <a href={bundle} className="ss-primary" download="reviewed.zip">{u.bfSaveZip}</a>}
+          {!image && <button className="quiet" onClick={()=>reset()}>{u.bfReset}</button>}
+        </div>}
         {message && <p role="alert">{message}</p>}
-        {busy ? (
+        {bundle ? <button className="quiet" onClick={()=>reset()}>{u.bfReset}</button> : busy ? (
           <div role="status">
             {busy}
             <progress aria-label={busy} max={1} value={progress || undefined} />
-            <button className="quiet" onClick={invalidate}>
+            <button className="quiet" onClick={()=>{results.current.delete(index);invalidate()}}>
               {u.bfCancel}
             </button>
           </div>
@@ -394,18 +430,21 @@ export default function Editor({ u }: { u: UiStrings }) {
                     </button>
                     <button
                       className="ss-secondary"
-                      onClick={invalidate}
+                      onClick={()=>{results.current.delete(index);invalidate()}}
                     >
                       {u.bfEdit}
                     </button>
-                    <a
+                    {approved!==proof ? <button className="ss-primary" onClick={async()=>{try{
+                      if(queue.length){const blob=await (await fetch(proof)).blob(); results.current.set(index,blob)}
+                      setApproved(proof)
+                    }catch{setMessage(u.bfPackError)}}}>{u.bfApprove}</button> : <a
                       className="ss-primary"
                       href={proof}
                       data-shipsite-export="png"
                       download="blur-face.png"
                     >
                       {u.bfDownload}
-                    </a>
+                    </a>}
                     <a href="/contact/" target="_blank" rel="noopener noreferrer">Give feedback (optional)</a>
                   </div>
                 </div>
@@ -510,12 +549,13 @@ export default function Editor({ u }: { u: UiStrings }) {
                   )}
                 </>
               )}
-              <button className="quiet" onClick={reset}>
+              <button className="quiet" onClick={()=>reset()}>
                 {u.bfReset}
               </button>
             </>
           )
         )}
+        {proof && selling && !paid && !limit && <OfferCard offer={offer} moment="result" title={u.bfBatch} bullets={[u.bfQuantity,u.bfArchive]}/>}
       </ToolFrame>
     </div>
   );
