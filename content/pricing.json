@@ -1,16 +1,16 @@
 {
-  "title": "BlurFace pricing – Batch Photo Review",
-  "description": "Compare Blur Face pricing for occasional photos, event albums and studio work. See batch sizes, monthly allowances and annual savings.",
-  "h1": "Blur Face Pricing",
-  "heroText": "Choose a plan for the photos you review together, from a family snapshot to a full event album.",
+  "title": "Blur Face Pricing | Single Photos and Batch Review",
+  "description": "Compare free single-photo editing with Pro and Studio batch limits, monthly and yearly billing, and ZIP downloads.",
+  "h1": "Blur Face pricing",
+  "heroText": "Choose a plan for an occasional portrait or a whole event album.",
   "ctas": [
     {
-      "label": "Edit a photo for free",
+      "label": "Edit a photo free",
       "href": "/",
       "primary": false
     },
     {
-      "label": "Choose Pro monthly",
+      "label": "Subscribe to Pro monthly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -18,7 +18,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Choose Pro yearly",
+      "label": "Subscribe to Pro yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -26,7 +26,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Choose Studio monthly",
+      "label": "Subscribe to Studio monthly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -34,7 +34,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Choose Studio yearly",
+      "label": "Subscribe to Studio yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -46,36 +46,36 @@
     {
       "id": "plans",
       "title": "Monthly or yearly",
-      "body": "Free editing needs no account.",
+      "body": "Photos stay on your device. Payments go through Stripe.",
       "items": [
         {
           "title": "Free",
-          "body": "$0 · Edit one photo at a time · Adjust individual masks · Review and download the full-size PNG"
+          "body": "$0 · One photo at a time · No sign-in · Original dimensions · No watermark"
         },
         {
           "title": "Pro",
-          "body": "$10 a month · Review an event in batches · Correct masks before export · 50 photos per batch · 500 photos per month"
+          "body": "$10 a month · Review each photo · Adjust masks individually · Download approved results together · 500 photos per month · 50 photos per batch"
         },
         {
-          "title": "Pro",
-          "body": "$7 a month · Billed $84 yearly, saving 30% · Review batches and correct masks · 50 photos per batch · 500 photos per month"
-        },
-        {
-          "title": "Studio",
-          "body": "$30 a month · Review larger albums together · Adjust individual masks before export · 200 photos per batch · 2,000 photos per month"
+          "title": "Pro (yearly)",
+          "body": "$7/month equivalent · Save 30% · Billed $84 yearly · Individual review, mask edits and grouped downloads · 500 photos per month · 50 photos per batch"
         },
         {
           "title": "Studio",
-          "body": "$23 a month · Billed $276 yearly, saving about 23% · Review larger albums and correct masks · 200 photos per batch · 2,000 photos per month"
+          "body": "$30 a month · Review larger sets · Correct individual masks · Collect approved files together · 2000 photos per month · 200 photos per batch"
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$23/month equivalent · Save about 23% · Billed $276 yearly · Large-set review, individual corrections and grouped downloads · 2000 photos per month · 200 photos per batch"
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare album sizes",
-      "body": "",
+      "title": "Which plan fits?",
+      "body": "Match your usual shoot to the way you deliver it.",
       "table": {
-        "caption": "How a shoot fits each plan",
+        "caption": "Photo delivery by plan",
         "columns": [
           "Task",
           "Free",
@@ -85,18 +85,18 @@
         "rows": [
           {
             "cells": [
-              "Review a 100-photo shoot",
-              "Individually",
-              "2 batches",
-              "1 batch"
+              "Download",
+              "Single PNG",
+              "ZIP of approved PNGs",
+              "ZIP of approved PNGs"
             ]
           },
           {
             "cells": [
-              "Review 600 photos in a month",
+              "Review a 75-photo shoot",
               "Individually",
-              "Over allowance",
-              "Within allowance"
+              "Split into two batches",
+              "One batch"
             ]
           }
         ]
@@ -105,79 +105,42 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "For help matching a charge to a plan, [contact support](/contact/)."
+      "body": "Already paid? [Sign in to restore access](/login/) before starting another subscription."
     }
   ],
   "faq": [
     {
-      "question": "When does my plan renew?",
-      "answer": "Subscriptions renew at the listed rate each month or year until canceled. Annual billing still gives you a separate photo allowance each month."
+      "question": "When will I be charged?",
+      "answer": "You pay at checkout and renew at the selected rate each month or year until you cancel."
+    },
+    {
+      "question": "Can I use a year's allowance at once?",
+      "answer": "No. Usage resets monthly even when you pay annually. For a single image, use the [free photo editor](/)."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "[Sign in](/login/) with the account you used to subscribe and select Manage subscription on this pricing page to cancel. See the [cancellation instructions](/refunds/) for help."
+      "answer": "Cancel through your billing account. Access continues through the paid period. See [refunds and cancellation](/refunds/)."
     },
     {
-      "question": "What happens after cancellation?",
-      "answer": "Renewal stops and access continues through the paid period. Canceling does not request a refund."
-    },
-    {
-      "question": "Can I request a refund?",
-      "answer": "If you haven't used the allowance covered by a charge, [contact us](/contact/) within 14 days of that charge to request a full refund. Used allowances are not refundable except where required by law. See the [refund policy](/refund/)."
-    },
-    {
-      "question": "How do I dispute a duplicate payment?",
-      "answer": "[Request a refund](/refund/) with both transaction references so the charges can be compared."
+      "question": "How do I request a refund?",
+      "answer": "Send the charge date and reason to [billing support](/contact/) for review under the [refund policy](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Blur Face",
-            "item": "https://blurface.org/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://blurface.org/pricing/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://blurface.org/"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "When does my plan renew?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Subscriptions renew at the listed rate each month or year until canceled. Annual billing still gives you a separate photo allowance each month."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I stop renewal?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sign in with the account you used to subscribe and select Manage subscription on this pricing page to cancel. See the cancellation instructions for help."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I dispute a duplicate payment?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Request a refund with both transaction references so the charges can be compared."
-            }
-          }
-        ]
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pricing",
+        "item": "https://blurface.org/pricing/"
       }
     ]
   }

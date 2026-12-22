@@ -1,30 +1,24 @@
 {
-  "title": "About Blur Face – How Face Detection Works in Your Browser",
-  "description": "See how Blur Face finds faces in photos, what it can miss and who runs the site.",
+  "title": "About Blur Face | Selective Photo Privacy",
+  "description": "See how the editor masks bystanders, what face detection can miss and who runs the site.",
   "h1": "About Blur Face",
-  "heroText": "Blur Face helps you share a group photo while keeping only the people you choose in clear view.",
-  "ctas": [
-    {
-      "label": "Edit a photo",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "heroText": "Blur Face helps you share a group photo while keeping a friend in focus and covering people who prefer not to appear.",
+  "ctas": [],
   "sections": [
     {
       "id": "method",
-      "title": "How detection works",
-      "body": "Choose a JPEG, PNG or WebP and your browser scans it for faces. The first pass can miss a profile or a face behind someone’s shoulder. Draw a box around anything it missed, then choose Review full-size PNG to inspect the actual file."
+      "title": "From photo to PNG",
+      "body": "The [photo editor](/) reads JPEG, PNG or WebP files in your browser and suggests face masks. Leave selected faces clear or draw a box over missed side profiles, then inspect the reopened full-size PNG."
     },
     {
-      "id": "identity",
-      "title": "Who stays visible",
-      "body": "Blur Face finds shapes, not names. Only you know who agreed to appear. Tap a covered face to leave it clear. The [privacy policy](/privacy/) explains how data is handled."
+      "id": "limits",
+      "title": "What stays visible",
+      "body": "The editor doesn't decide who consented to appear or automatically hide identifying details like a name on a jersey."
     },
     {
       "id": "owner",
-      "title": "Who runs the site",
-      "body": "Blur Face is an independent site run by its owner. [Report a detection issue](/contact/) with your browser name and a description of the scene, without sending your photo."
+      "title": "Who runs it",
+      "body": "Blur Face is an independent site run by its owner. [Write to the owner](/contact/) or read the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
@@ -34,12 +28,6 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
         "name": "About",
         "item": "https://blurface.org/about/"
       }

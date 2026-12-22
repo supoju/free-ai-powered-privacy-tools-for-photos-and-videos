@@ -1,11 +1,11 @@
 {
   "name": "Blur Face",
   "short_name": "Blur Face",
-  "description": "Blur faces in a group photo, keep selected people visible and cover missed spots. Zoom in on the finished PNG before saving it.",
+  "description": "Hide bystanders, keep the people you choose visible and check the actual photo before downloading it.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#ffd3df",
+  "theme_color": "#ffd3df",
   "icons": [
     {
       "src": "/favicon.svg",

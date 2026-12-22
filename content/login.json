@@ -1,31 +1,26 @@
 {
-  "title": "Sign in to Blur Face with Google",
-  "description": "Use Google to access your Blur Face account or edit a photo without signing in.",
+  "title": "Blur Face Sign In | Restore Batch Access",
+  "description": "Use your purchase account to check your subscription and recover batch access.",
   "h1": "Sign in to Blur Face",
-  "heroText": "Choose the Google account you use for Blur Face. Signing in does not start a subscription.",
+  "heroText": "Use the Google account you used at checkout to restore your batch plan.",
   "ctas": [
     {
       "label": "Sign in with Google",
       "href": "/login/",
       "primary": true,
       "action": "google_login"
-    },
-    {
-      "label": "Edit a photo for free",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "guest",
-      "title": "Just editing a photo?",
-      "body": "You can scan a photo, adjust the masks and download a full-size PNG without signing in."
+      "id": "missing",
+      "title": "Plan missing?",
+      "body": "Compare your signed-in address with your receipt. If they match, [contact support](/contact/) with the payment reference instead of buying again."
     },
     {
-      "id": "help",
-      "title": "Sign-in help",
-      "body": "Still signed out after returning from Google? Check that your browser allows [session cookies](/cookies/). If the problem continues, [contact support](/contact/) with your browser name and the message you saw. Never send a password or verification code."
+      "id": "single",
+      "title": "Editing one photo?",
+      "body": "The [free photo editor](/) works without an account. See [batch pricing](/pricing/) if you need a ZIP."
     }
   ],
   "schema": {
@@ -35,12 +30,6 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
         "name": "Sign in",
         "item": "https://blurface.org/login/"
       }

@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-22 · 不要沿用灰模的五美元打包和模拟付款。 — why: 现行方案按月年订阅验证批量权限，单张始终免费免登录，交易只在沙箱验证。 (from run_b0fe109d-6c0-design)
 - 2026-12-19 · 首页账号入口放在菜单外；不能把配置就绪或跳到 Google 当作登录成功。 — why: 正式站配置两项均真但页头无入口，必须在电脑和手机确认回站会话、刷新保持与退出。 (from run_41255b61-def-design)
 
 ## Product decisions

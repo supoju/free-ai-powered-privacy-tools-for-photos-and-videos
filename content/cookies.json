@@ -1,25 +1,34 @@
 {
-  "title": "Cookie Policy — Blur Face",
-  "description": "Cookie Policy for Blur Face: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Blur Face. Practices change only after this page is updated.",
+  "title": "Blur Face Cookies and Browser Storage",
+  "description": "Find site data for Blur Face in your browser, clear it separately from other sites and troubleshoot sign-in problems.",
+  "h1": "Blur Face Cookies and Site Data",
+  "heroText": "A cookie is a small record your browser can use to remember a sign-in. The photo editor processes pictures on your device without requiring an account for a single photo.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "storage",
+      "title": "Manage stored data",
+      "body": "Save any finished pictures before changing browser settings.",
+      "steps": [
+        {
+          "title": "Find this site",
+          "body": "Open your browser’s privacy settings and search the cookies and site data list for blurface.org."
+        },
+        {
+          "title": "Clear just this entry",
+          "body": "Remove the matching entry to leave other sites alone. You may need to sign in again to access a paid plan."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "help",
+      "title": "Report a sign-in problem",
+      "body": "If your browser keeps returning you to the sign-in page, tell [Blur Face support](/contact/) which browser you use and whether it blocks cookies. Never paste cookie values into a message."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-20"
+    "name": "Blur Face Cookies and Site Data"
   }
 }

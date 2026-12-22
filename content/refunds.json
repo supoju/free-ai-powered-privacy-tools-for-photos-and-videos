@@ -1,19 +1,19 @@
 {
-  "title": "Blur Face Refunds and Cancellation",
-  "description": "Find out how to stop renewal or ask for a review of a Blur Face payment.",
-  "h1": "Blur Face Refunds and Cancellation",
-  "heroText": "Cancel to stop future renewals. Cancellation alone does not reverse a payment already made.",
+  "title": "Blur Face Refunds and Cancellation | Manage a Subscription",
+  "description": "Stop your next renewal or ask the owner to review a past charge for missing access or duplicate billing.",
+  "h1": "Blur Face refunds and cancellation",
+  "heroText": "Cancellation stops future renewals. It does not automatically refund a charge you've already paid.",
   "ctas": [],
   "sections": [
     {
       "id": "cancel",
-      "title": "Stop a renewal",
-      "body": "To cancel, sign in with the account you used to subscribe and select Manage subscription on the [pricing page](/pricing/). Check the next billing date on your subscription receipt. If you need help stopping a renewal, [contact support](/contact/) before that date with the receipt reference and the email linked to your plan. Do not send card details."
+      "title": "Stop the next payment",
+      "body": "[Sign in](/login/) with the purchase account and cancel the subscription in billing. Keep the confirmation and check the date your paid access ends."
     },
     {
-      "id": "review",
-      "title": "Review a past payment",
-      "body": "Read the [refund policy](/refund/), then send the payment date, amount, order reference and reason for your request through the support form. Canceling a renewal does not itself request a refund."
+      "id": "charge",
+      "title": "Question a past charge",
+      "body": "Check the [refund policy](/refund/) and [send a review request](/contact/) with your payment reference, amount and date. For duplicate payments, include both references; for missing access, describe what happened after sign-in."
     }
   ],
   "schema": {
@@ -23,12 +23,6 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
         "name": "Refunds",
         "item": "https://blurface.org/refunds/"
       }

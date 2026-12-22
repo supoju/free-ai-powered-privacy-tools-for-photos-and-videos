@@ -1,176 +1,203 @@
 {
-  "title": "Blur Face Online for Free – Review Your Photo Before Download",
-  "description": "Use Blur Face for free to hide bystanders in a group photo. Keep selected faces clear, cover missed spots and inspect the finished PNG before saving it.",
-  "h1": "Blur Face Online for Free",
-  "heroText": "Review faces before you save a PNG.",
+  "title": "Blur Face Online Free | Keep One Person Clear in a Group Photo",
+  "description": "Use Blur Face to hide bystanders, fix missed faces and inspect the finished PNG. Download a single photo free at full size without a watermark or sign-in.",
+  "h1": "Blur Face Photo Editor",
+  "heroText": "Blur Face lets you hide bystanders while keeping friends in focus. Your photo stays on your device. Edit and download one photo at a time for free, without signing in or adding a watermark.",
   "ctas": [
     {
-      "label": "Blur Faces in Photos",
+      "label": "Blur faces in a photo",
       "href": "/#editor",
       "primary": true
+    },
+    {
+      "label": "See a graduation example",
+      "href": "/#example",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "limits",
-      "title": "Where can a face slip through?",
-      "body": "For free face blur online, choose a photo and let Blur Face find faces automatically. A side profile can be easy to miss. Check the original from left to right, looking at the people rather than following the outlines. Pause at the edges of the frame, especially if the photographer cropped someone halfway out of the picture.",
-      "items": [
-        {
-          "title": "The back row",
-          "body": "A spectator behind the group may occupy only a few pixels on the fitted preview. Zoom in and look between shoulders."
-        },
-        {
-          "title": "Side profiles",
-          "body": "When only one eye is visible, the scan may miss the face. Extend a manual mask past the nose and chin."
-        },
-        {
-          "title": "Behind objects",
-          "body": "A microphone, raised hand or bouquet can split a face into small visible areas. Cover the whole area rather than just the exposed forehead."
-        },
-        {
-          "title": "Reflections",
-          "body": "Look in mirrors, windows and phone screens. Covering a person in the foreground leaves their reflection untouched."
-        }
-      ]
-    },
-    {
-      "id": "manual",
-      "title": "Cover a missed profile",
-      "body": "If the preview leaves a face uncovered, open More options and set Shape to Rectangle. Drag on the photo from above the forehead to below the chin. Leave room beyond the nose and behind the ear."
-    },
-    {
-      "id": "review",
-      "title": "Check the saved copy",
-      "body": "Review full-size PNG creates a separate file at the photo’s pixel dimensions. Blur Face opens that exact PNG again so you can inspect it without outlines or editing controls over the picture. Choose Download PNG, then reopen the saved copy at 100%. Check the edges around the nose, ear and chin for exposed detail.",
-      "steps": [
-        {
-          "title": "Check at 100%",
-          "body": "Select 100% and move across the picture. Look for visible eyes, the edge of a profile or a gap between two overlapping masks."
-        },
-        {
-          "title": "Return to the whole picture",
-          "body": "Fit the photo back into view. Check the people you intended to leave clear as well. A neighboring mask can reach across someone’s face in a tightly packed group."
-        },
-        {
-          "title": "Correct and review again",
-          "body": "If you spot a problem, return to editing. Changing a mask retires the old download. Make another PNG and check the corrected area before choosing Download PNG."
-        }
-      ]
-    },
-    {
       "id": "editor",
-      "title": "How to blur faces",
-      "body": "Blur Face processes one photo at a time for free in your browser, on your device. You can edit and save your photo without signing in. Choose a photo or drop one JPEG, PNG or WebP into the editor. On the first scan your browser downloads the face detector. It searches the picture on your device.",
+      "title": "Choose who stays visible",
+      "body": "Choose or drop a JPEG, PNG or WebP photo. If you drop several pictures together, pick any one from the queue to work on first.",
       "steps": [
         {
-          "title": "Count the faces",
-          "body": "Compare the outlines with the people you see. Two outlines in a picture of three people could mean a face was missed, or a background detail was mistaken for one."
+          "title": "Start with the right shot",
+          "body": "Check the orientation and look for a detail that distinguishes this frame from the next one. In a burst of team photos, the goalkeeper might be waving in only one shot. Use that detail to match the picture to the one your group wants to share."
         },
         {
-          "title": "Choose who stays clear",
-          "body": "Tap a covered face to leave it visible. Tap again to restore its mask. If you picked the wrong person, use Undo before making another change."
+          "title": "Keep the people you choose",
+          "body": "Face detection starts by blurring every face it finds. Select a face you want to keep clear. Select it again to put the blur back. If everyone except one person can appear, clear the selections first and cover just that person."
         },
         {
-          "title": "Cover anything missed",
-          "body": "Drag from just outside one corner of the face to beyond the opposite cheek. You can draw masks by hand even when the automatic scan is unavailable."
+          "title": "Cover missed faces",
+          "body": "Draw a box around each face that still needs cover. Start just outside the forehead and extend past the chin. Move the box if it sits too far to one side. Resize it if the eyes fit inside but the mouth falls below the edge."
+        },
+        {
+          "title": "Correct a stray selection",
+          "body": "A pattern on a shirt or a design on a wall can look like a face. Remove the blur from that area if it hides part of the picture you need. Undo the last change if you accidentally uncover a nearby person instead."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Keep one graduate clear",
-      "body": "Try the graduation example in the editor. All three graduates face the camera, but only the person in the middle should be recognizable in the copy we’re sharing.",
-      "image": {
-        "src": "/images/graduation.jpg",
-        "alt": "Three graduates posing together",
-        "credit": "Skylight Views via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/three-female-graduates-in-traditional-attire-33568693/"
-      },
-      "items": [
-        {
-          "title": "Original",
-          "body": "Find the three faces under the caps. Check the edges of each outline where a cheek meets the hairline."
-        },
-        {
-          "title": "Edited PNG",
-          "body": "Tap the middle face once and choose Review full-size PNG. The two outer faces should be covered and the graduate between them should stay clear."
-        }
-      ]
-    },
-    {
-      "id": "share",
-      "title": "Share the right copy",
-      "body": "Your original stays where it was. When thumbnails look alike, a few seconds spent separating the files can prevent the unedited picture from reaching a public album.",
+      "title": "One graduate, two classmates",
+      "body": "Imagine a graduation photo with three friends standing shoulder to shoulder. The graduate in the middle wants a public copy, but the classmates on either side only agreed to a private album.",
       "steps": [
         {
-          "title": "Name the download",
-          "body": "Move blur-face.png into a folder reserved for approved pictures. Give it a distinct name that describes the event without identifying the people you covered."
+          "title": "Follow the line of the caps",
+          "body": "Start with the middle graduate’s cap and follow the tassel down to the right face. A classmate leaning in from the left may be closer to the center of the picture than the person you mean to show."
         },
         {
-          "title": "Look beyond faces",
-          "body": "Uniforms, badges and a school sign can identify a person or place. Read the caption and check any tags the sharing service suggests before posting."
+          "title": "Separate touching faces",
+          "body": "Suppose the left classmate’s mask cuts across the graduate’s smile. Bring the inner edge back toward the classmate’s cheek, leaving the outer edge in place. If you cannot separate the two faces without exposing part of the classmate, choose a frame with more space between them."
         },
         {
-          "title": "Check the attachment",
-          "body": "Open the file from the message or post preview. If you’re sending a link, check that the shared folder contains only the reviewed copy, not the original alongside it."
+          "title": "Look beyond the front row",
+          "body": "The friend on the right holds a phone showing a selfie of all three graduates. Treat the phone screen as a second picture. Cover the whole screen if the selfie is too small to edit face by face."
+        },
+        {
+          "title": "Keep the occasion in view",
+          "body": "Look at the diploma and the flowers between the graduates. If one wide patch hides both, use separate patches for the classmates. That leaves the details that tell the story of the day visible between them."
         }
       ]
     },
     {
-      "id": "effects",
-      "title": "Which effect should I use?",
-      "body": "Open More options to change the effect for all active masks. An oval follows the shape of a head. A rectangle also covers the corners, which helps with a tilted face or a printed name.",
+      "id": "limits",
+      "title": "Where detection falls short",
+      "body": "No faces found means the detector returned no matches. You can still mark people by hand, even when the entire photograph starts out clear.",
       "items": [
         {
-          "title": "Blur",
-          "body": "Soft edges help a bystander blend into a busy street scene. Inspect large faces closely because the shape of a smile or a pair of glasses can remain visible."
+          "title": "Distant spectators",
+          "body": "A crowd can occupy half a stadium shot while each face fills only a few pixels. The [detector’s documentation](https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/README.md) explains why the size of each face matters."
         },
         {
-          "title": "Pixelation",
-          "body": "Blocks make the edit obvious. Check the result at the size you plan to post it. A pattern that looks abstract up close can still suggest a familiar face at thumbnail size."
+          "title": "Side profiles",
+          "body": "Watch for a nose or an eye along the edge of the frame. A person turning away from the camera can still be familiar to someone who knows them."
         },
         {
-          "title": "Solid mask",
-          "body": "Use an opaque cover when you need to hide the detail beneath it completely. Leave room around the face so that the eyes and jaw stay inside the mask."
+          "title": "Uneven light",
+          "body": "Trace the silhouettes of people standing against bright windows. A cap brim or a deep shadow can hide the upper half of a face while leaving the lower half visible."
+        },
+        {
+          "title": "Reflections",
+          "body": "In a property listing, check bathroom mirrors, oven doors and framed pictures. The photographer may appear in the room even when nobody stood in front of the camera."
+        },
+        {
+          "title": "Identity clues",
+          "body": "Blur Face finds faces without identifying people. A race number, a school crest or a distinctive tattoo can give someone away. Consider withholding the picture if the setting alone reveals who was there."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Ready to blur faces?",
-      "body": "Choose the photo you want to share."
+      "id": "coverage",
+      "title": "How much to hide",
+      "body": "Choose the effect according to what a viewer should still be able to see. For a public post, think about what a classmate or coworker could recognize, even if a stranger could not.",
+      "items": [
+        {
+          "title": "Soft edges",
+          "body": "Blur blends nearby details. Increase blur strength if the shape of the eyes or the curve of a smile still comes through. A gentle portrait effect can leave an expression easy to read."
+        },
+        {
+          "title": "Visible blocks",
+          "body": "Pixelation replaces fine features with blocks of color. It makes the edited area easy to spot, which can help when you need to show a client exactly where you intervened."
+        },
+        {
+          "title": "Solid cover",
+          "body": "Use an opaque fill when no detail should show through the covered area. Leave a margin around the face so the outline of the jaw does not sit outside the patch."
+        },
+        {
+          "title": "A tighter crop",
+          "body": "If a stranger appears only at the far end of a landscape shot, try cropping in your usual photo app first. Keep the wider composition when losing that edge would also cut off the scene."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Inspect the finished PNG",
+      "body": "Blur Face reopens the actual full-size PNG for review. The file you download is the same one you inspect, with the masks already part of the picture rather than separate editing layers.",
+      "steps": [
+        {
+          "title": "Check the dimensions",
+          "body": "Compare the width and height with the source photo in its upright orientation. For example, a portrait that measures 3000 pixels across and 4000 down should still have those dimensions, even if the entire picture fits on a phone screen."
+        },
+        {
+          "title": "Inspect each covered area",
+          "body": "Zoom in to see the original pixels. Move from one mask to the next and look along the boundary between clear and covered areas. Pay attention to narrow gaps where two patches meet, especially when one person stands behind another."
+        },
+        {
+          "title": "Scan the spaces between masks",
+          "body": "Go across the frame in horizontal strips, starting at the top. Let each strip overlap the last by a little so you can follow a person across the join. This pass takes you through parts of the image that jumping between marked areas skips."
+        },
+        {
+          "title": "Approve the right version",
+          "body": "If you spot a problem, go back to the photo and correct it. Changing a mask cancels the earlier approval. Check the new copy before accepting it, including any nearby details the correction may have affected."
+        }
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "Deliver an event album",
+      "body": "Paid [batch plans](/pricing/) let you apply a shared style, review photos individually and download approved copies together in a ZIP. Each picture keeps its own mask positions as people move between shots.",
+      "steps": [
+        {
+          "title": "Handle exceptions first",
+          "body": "Set aside shots that need a closer look and retry files that failed to open. You can skip a damaged image while you work through the rest of the event. Use the queue number to distinguish files with identical camera names."
+        },
+        {
+          "title": "Reconcile the count",
+          "body": "Suppose you promised a client twelve photos. If ten are approved, one failed and one still needs review, the archive would contain ten. Resolve the two outstanding pictures or explicitly choose to deliver the smaller set. Originals never fill the gaps."
+        },
+        {
+          "title": "Separate the delivery folder",
+          "body": "Unpack the archive into an empty folder before sending it on. Keep earlier drafts elsewhere so a client opening a shared folder cannot accidentally pick up a rejected edit alongside the final copy."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Ready to edit?",
+      "body": "[Blur faces in your photo](#editor)"
     }
   ],
   "faq": [
     {
-      "question": "Can I blur faces in videos?",
-      "answer": "No. This editor works on still photos. Saving a frame as a PNG changes nothing in the clip. Use a video editor with tracking and check that each mask follows its subject through cuts and movement."
+      "question": "Why is my edited file larger than the original?",
+      "answer": "File size depends on how the picture is stored. A compressed camera photo can take up more space when saved in a different format. [MDN’s image export guide](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) explains why browsers support PNG as a standard output. If a message has an attachment limit, compress a separate copy after editing."
     },
     {
-      "question": "Can I undo a blur already in my photo?",
-      "answer": "No. Undo works on changes in the current editing session. It can’t recreate detail missing from the file you opened. Ask the photographer for an authorized original."
+      "question": "What if my phone runs out of memory?",
+      "answer": "Save any finished work before leaving the page. Close unused tabs and try a smaller group of files. If a single large photo still fails, try a device with more available memory. Read [how processing works](/about/) for more on device limits."
     },
     {
-      "question": "What if my photo won’t open?",
-      "answer": "Open it in your device’s photo viewer and export a fresh JPEG or PNG. Renaming the extension does not convert a file. If that fails, [contact support](/contact/) with your browser name and the error message. Leave the private picture out."
+      "question": "Does editing a photo give me permission to publish it?",
+      "answer": "No. Check the photographer’s permission and the conditions agreed with the people pictured. A school may allow a photo in a private newsletter but exclude it from public posts. See the [terms of use](/terms/) for your responsibilities."
     },
     {
-      "question": "Where can I check how my data is handled?",
-      "answer": "Read [how face detection works](/about/) for the steps that happen on your device. The [privacy policy](/privacy/) covers information you provide separately, such as a support request or the email you use to [sign in](/login/)."
+      "question": "What happens to camera and location information?",
+      "answer": "Blur Face leaves the original camera and location metadata out of the new picture. Street names and landmarks visible in the scene are still part of the image. The [privacy policy](/privacy/) explains how the site handles account information separately."
     },
     {
-      "question": "Can I process a whole event album at once?",
-      "answer": "The free editor works on one photo at a time. New batch subscriptions are paused. See [pricing and album sizes](/pricing/) for the batch limits."
-    },
-    {
-      "question": "Can I publish a client’s photo after editing it?",
-      "answer": "Editing a picture doesn’t grant publishing rights. Check whether your agreement allows public use as well as private delivery. The [terms of use](/terms/) explain your responsibilities when using Blur Face."
+      "question": "How do I get my batch plan back on another device?",
+      "answer": "[Sign in to restore your purchase](/login/) with the account you used to subscribe. If the plan still looks wrong, use the [contact form](/contact/) and include the plan name, purchase date and any error message. Leave out card details and private photos."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Blur Face",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://blurface.org/",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD",
+          "name": "Single photo"
+        }
+      },
       {
         "@type": "Organization",
         "name": "Blur Face",
@@ -182,25 +209,46 @@
         "url": "https://blurface.org/"
       },
       {
-        "@type": "SoftwareApplication",
-        "name": "Blur Face",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I undo a blur already in my photo?",
+            "name": "Why is my edited file larger than the original?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. If someone sent you an already blurred file, ask for an authorized original. Tapping the picture can’t recover features missing from that file."
+              "text": "File size depends on how the picture is stored. A compressed camera photo can take up more space when saved in a different format."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my phone runs out of memory?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Save any finished work before leaving the page. Close unused tabs and try a smaller group of files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does editing a photo give me permission to publish it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Check the photographer’s permission and the conditions agreed with the people pictured."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to camera and location information?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Blur Face leaves the original camera and location metadata out of the new picture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get my batch plan back on another device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sign in to restore your purchase with the account you used to subscribe."
             }
           }
         ]
