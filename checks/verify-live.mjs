@@ -126,6 +126,7 @@ try {
     await l("select").first().selectOption("solid");
     await press("More options");
     await l("[data-tool-run]").click();
+    await press("Approve PNG");
     await l("a[download]").waitFor();
     await fit("a[download]");
     await shot("proof");

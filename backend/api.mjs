@@ -269,6 +269,7 @@ export async function api(request, env) {
     if (!user && !sub) return json({ plan: "free", tier: "free", limits: plans.free });
     return json({ plans, limits, plan: tier, tier, active: !!sub });
   }
+  if (p === "batch/entitlement" && (!owner || (!user && !sub))) return json({ active:false, remaining:0, batch_limit:0 });
   if (!owner || (!user && (!sub || p === "auth/me"))) return fail("sign_in_required", 401);
   if (p === "auth/me")
     return json({

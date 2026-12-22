@@ -408,7 +408,7 @@ export default function Editor({ u }: { u: UiStrings }) {
           <div role="status">
             {busy}
             <progress aria-label={busy} max={1} value={progress || undefined} />
-            <button className="quiet" onClick={()=>{results.current.delete(index);invalidate()}}>
+            <button className="quiet" onClick={()=>{if(queue.length || boxes.length) invalidate(); else reset()}}>
               {u.bfCancel}
             </button>
           </div>
