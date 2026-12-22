@@ -1,3 +1,4 @@
+let thorough=false;
 // YuNet's three heads predict a box centre and log size in feature-map cells.
 const size=640, plane=size*size;
 function decode(outputs,sx,sy,scale,w,h,boxes){
@@ -36,6 +37,12 @@ async function scan(image,gpu){
  const w=image.width,h=image.height,boxes=[],tiles=[[0,0,w,h]];
  const edge=Math.max(560,Math.ceil(Math.max(w,h)*.57));
  if(Math.max(w,h)>edge)for(const x of new Set([0,Math.max(0,w-edge)]))for(const y of new Set([0,Math.max(0,h-edge)]))tiles.push([x,y,Math.min(w,edge),Math.min(h,edge)]);
+ if(thorough){
+  // Keep the whole-frame and ordinary passes, then magnify smaller regions.
+  const side=Math.max(160, Math.ceil(Math.max(w,h)*.36));
+  const starts=n=>Array.from(new Set([0,1,2,3].map(i=>Math.round(Math.max(0,n-side)*i/3))));
+  for(const x of starts(w))for(const y of starts(h))tiles.push([x,y,Math.min(w,side),Math.min(h,side)]);
+ }
  const ctx=typeof OffscreenCanvas==='undefined'?null:new OffscreenCanvas(size,size).getContext('2d',{willReadFrequently:true});
  for(const [i,[x,y,width,height]] of tiles.entries()){
   const scale=size/Math.max(width,height);
@@ -56,7 +63,8 @@ async function scan(image,gpu){
  }
  await session.release();
 }
-self.onmessage=async({data})=>{
+self.onmessage=async({data:{image:data,deep}})=>{
+  thorough=deep;
  try{
   if(navigator.gpu && await navigator.gpu.requestAdapter().catch(()=>null)){
    try{await scan(data,true);return}catch{}

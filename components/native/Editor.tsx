@@ -8,6 +8,9 @@ import type { UiStrings } from "@/lib/ui-strings";
 import { activeMasks, render, reopen, type Box, type Options } from "./photo";
 const defaults = { strength: 75, effect: "blur", shape: "oval" };
 export default function Editor({ u }: { u: UiStrings }) {
+  const [format,setFormat]=useState('png');
+  const ext=format==='jpeg'?'jpg':format;
+  const label=(s:string)=>s.replace(/PNG/g,ext.toUpperCase());
   const [image, setImage] = useState<ImageBitmap>(),
     [boxes, setBoxes] = useState<Box[]>([]),
     [history, setHistory] = useState<Box[][]>([]),
@@ -61,6 +64,7 @@ export default function Editor({ u }: { u: UiStrings }) {
     invalidate();
     setOpt(next);
   }
+  const edits=useRef(new Map<File,{boxes:Box[],opt:Options,format:string}>());
   const [queue,setQueue]=useState<File[]>([]), [index,setIndex]=useState(0), [bundle,setBundle]=useState(''), [selling,setSelling]=useState(false), [paid,setPaid]=useState(false);
   const results=useRef(new Map<number,Blob>());
   useEffect(()=>{
@@ -84,7 +88,7 @@ export default function Editor({ u }: { u: UiStrings }) {
     }finally{setBusy('')}
   }
   function reset(keep=false) {
-    if(!keep){setQueue([]);setIndex(0);results.current.clear();setBundle('')}
+    if(!keep){edits.current.clear();setQueue([]);setIndex(0);results.current.clear();setBundle('')}
     setApproved('');
     invalidate();
     setLimit(false);
@@ -140,9 +144,9 @@ export default function Editor({ u }: { u: UiStrings }) {
     }
     await detect(source, false);
   }
-  async function detect(source: ImageBitmap, rescan: boolean) {
+  async function detect(source: ImageBitmap, rescan: boolean, deep=false) {
     const token = invalidate();
-    setBusy(u.bfScan);
+    setBusy(deep?"Deep Scan":u.bfScan);
     const fail = (loading = false) => {
       if (token === job.current) {
         worker.current?.terminate();
@@ -182,7 +186,7 @@ export default function Editor({ u }: { u: UiStrings }) {
           return;
         }
         if (!rescan) setBoxes(data.boxes);
-        setBusy(u.bfScan);
+        setBusy(deep?"Deep Scan":u.bfScan);
         setProgress(data.step / data.total);
         if (data.step === data.total) {
           scan.terminate();
@@ -194,7 +198,7 @@ export default function Editor({ u }: { u: UiStrings }) {
           setBusy("");
         }
       };
-      scan.postMessage(copy, [copy]);
+      scan.postMessage({image:copy,deep}, [copy]);
     } catch {
       fail();
     }
@@ -234,7 +238,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       return;
     }
     const token = invalidate();
-    setBusy(u.bfEncode);
+    setBusy(label(u.bfEncode));
     setProgress(0);
     setMessage("");
     try {
@@ -244,7 +248,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       render(output, image, boxes, opt);
       setProgress(0.5);
       const png = await new Promise<Blob>((yes, no) =>
-        output.toBlob((b) => (b ? yes(b) : no()), "image/png"),
+        output.toBlob((b) => (b?.type === `image/${format}` ? yes(b) : no()), `image/${format}`,0.94),
       );
       output.width = 1;
       const url = await reopen(png, image);
@@ -256,7 +260,7 @@ export default function Editor({ u }: { u: UiStrings }) {
       track("task_complete", { tool: "face-proof" });
       setZoom(1);
     } catch {
-      if (token === job.current) setMessage("Could not create or verify the PNG. Your edits are still here. Try again.");
+      if (token === job.current) setMessage("Could not create or verify this format. Your edits are still here. Try again.");
     } finally {
       if (token === job.current) setBusy("");
     }
@@ -344,7 +348,7 @@ export default function Editor({ u }: { u: UiStrings }) {
           <div className="viewport" data-state={state}>
             {proof ? (
               <img
-                alt={u.bfProof}
+                alt={label(u.bfProof)}
                 src={proof}
                 style={{
                   width: zoom === 0 ? image.width : zoom === 1 ? "auto" : `${zoom * 100}%`,
@@ -398,7 +402,7 @@ export default function Editor({ u }: { u: UiStrings }) {
         {limit && (selling?<LimitCard offer={offer} title={u.bfBatch} limit={{free:1,paid:50,unit:u.bfUnit}} freeLabel={u.bfFree} paidLabel="Pro" workaround={u.bfSingle}/>:<p>{u.bfSingle}</p>)}
         {queue.length>0 && !busy && <div className="batch-strip">
           <p>{index+1}/{queue.length}: {queue[index].name} ({results.current.size} {u.bfAccepted})</p>
-          {!bundle && <>{queue.map((f,i)=><button className="quiet" key={i} aria-current={index===i} onClick={()=>{if(i!==index){setIndex(i);load([f],undefined,true)}}}>{i+1}{results.current.has(i)?' ✓':''}</button>)}
+          {!bundle && <>{queue.map((f,i)=><button className="quiet" key={i} aria-current={index===i} onClick={()=>{if(i!==index&&!busy){if(image)edits.current.set(queue[index],{boxes,opt,format});const saved=edits.current.get(f);setIndex(i);load([f],saved?.boxes,true);setOpt(saved?.opt??defaults);setFormat(saved?.format??"png")}}}>{i+1}{results.current.has(i)?' ✓':''}</button>)}
           {results.current.size>0 && <button className="ss-secondary" onClick={pack}>{u.bfZip}</button>}</>}
           {bundle && <a href={bundle} className="ss-primary" download="reviewed.zip">{u.bfSaveZip}</a>}
           {!image && <button className="quiet" onClick={()=>reset()}>{u.bfReset}</button>}
@@ -418,7 +422,7 @@ export default function Editor({ u }: { u: UiStrings }) {
               {proof ? (
                 <div data-tool-output="png" className="proof">
                   <p>
-                    {!masks.length && "Unmasked PNG. "}{u.bfProof} ({image.width} × {image.height}). {u.bfReview}
+                    {!masks.length && "Unmasked file. "}{label(u.bfProof)} ({image.width} × {image.height}). {u.bfReview}
                   </p>
                   <div className="actions">
                     {zoom !== 0 && <button className="ss-secondary" onClick={() => setZoom(0)}>{u.bfActual}</button>}
@@ -440,11 +444,22 @@ export default function Editor({ u }: { u: UiStrings }) {
                     }catch{setMessage(u.bfPackError)}}}>{u.bfApprove}</button> : <a
                       className="ss-primary"
                       href={proof}
-                      data-shipsite-export="png"
-                      download="blur-face.png"
+                      data-shipsite-export={ext}
+                      download={`blur-face.${ext}`}
                     >
-                      {u.bfDownload}
+                      {label(u.bfDownload)}
                     </a>}
+                    <button className="quiet" onClick={async()=>{
+                      try{
+                        const bytes=fetch(proof).then(r=>r.blob()).then(async blob=>{
+                          if(blob.type==='image/png')return blob;
+                          const bitmap=await createImageBitmap(blob), c=document.createElement('canvas');
+                          c.width=bitmap.width;c.height=bitmap.height;c.getContext('2d')!.drawImage(bitmap,0,0);bitmap.close();
+                          return new Promise<Blob>((ok,no)=>c.toBlob(b=>b?ok(b):no()));
+                        });
+                        await navigator.clipboard.write([new ClipboardItem({'image/png':bytes})]);setMessage('Copied as PNG.');
+                      }catch{setMessage('Clipboard unavailable. Download the reviewed file instead.')}
+                    }}>Copy image</button>
                     <a href="/contact/" target="_blank" rel="noopener noreferrer">Give feedback (optional)</a>
                   </div>
                 </div>
@@ -461,6 +476,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                   <div className="actions">
                     {preset && <span>Quick example · preset masks</span>}
                     <button className="quiet" onClick={() => detect(image, true)}>Run AI detection</button>
+                    <button className="quiet" onClick={()=>detect(image,true,true)}>Deep Scan</button>
                     <button
                       className="ss-secondary"
                       onClick={() =>
@@ -536,15 +552,17 @@ export default function Editor({ u }: { u: UiStrings }) {
                       </div>
                     </details>
                   </div>
+                  <label>Export <select value={format} onChange={e=>{configure({...opt});setFormat(e.target.value)}}><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select></label>
+                  {opt.effect!=='solid' && opt.strength<50 && <p role="alert">Weak masking can leave details readable. Use solid cover for sensitive information.</p>}
                   {confirmClear ? (
                     <div>
-                      <p role="alert">No active masks. Nothing will be hidden. All faces will remain visible in the PNG.</p>
+                      <p role="alert">No active masks. Nothing will be hidden. All faces will remain visible in the file.</p>
                       <button className="ss-secondary" onClick={() => setConfirmClear(false)}>Back to editing</button>
-                      <button className="quiet" onClick={() => create(true)}>Create unmasked PNG</button>
+                      <button className="quiet" onClick={() => create(true)}>Create unmasked {ext.toUpperCase()}</button>
                     </div>
                   ) : (
                     <PrimaryAction data-tool-run="" onClick={() => create()}>
-                      {u.bfCreate}
+                      {label(u.bfCreate)}
                     </PrimaryAction>
                   )}
                 </>

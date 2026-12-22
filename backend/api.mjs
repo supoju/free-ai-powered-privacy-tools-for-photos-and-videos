@@ -266,8 +266,9 @@ export async function api(request, env) {
     tier = sub?.plan || "free",
     limits = plans[tier];
   if (p === "pay/plan") {
-    if (!user && !sub) return json({ plan: "free", tier: "free", limits: plans.free });
-    return json({ plans, limits, plan: tier, tier, active: !!sub });
+    const catalog=Object.fromEntries(Object.entries(plans).map(([id,limits])=>[id,{limits}]));
+    if (!user && !sub) return json({ plans:catalog, plan: "free", tier: "free", limits: plans.free });
+    return json({ plans:catalog, limits, plan: tier, tier, active: !!sub });
   }
   if (p === "batch/entitlement" && (!owner || (!user && !sub))) return json({ active:false, remaining:0, batch_limit:0 });
   if (!owner || (!user && (!sub || p === "auth/me"))) return fail("sign_in_required", 401);
@@ -378,7 +379,7 @@ export async function api(request, env) {
       ));
     }
     const [result] = await db.batch(statements);
-    const row = result.results[0];
+    const row = result.results[0] ?? await sql("SELECT * FROM batches WHERE id=? AND owner=? AND status=? AND charged=?",b.batch_id,owner,count?'complete':'released',count).first();
     if (!row) return fail("batch_expired", 409);
     return json({
       charged: count,
