@@ -19,7 +19,14 @@ export default function HomePage({
         <HeroTool title={c.h1} intro={c.heroText}>
           <div id="tool">{mode==="brush"||mode==="plates"||mode==="exif"?<Draw mode={mode} u={u} title={c.h1}/>:<Editor mode={mode} u={u} />}</div>
         </HeroTool>
-        {c.sections.map((s) =>
+        {c.sections.map((s) => <ToolSection key={s.id} s={s} c={c} mode={mode} u={u}/>)}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
+
+export function ToolSection({s,c,mode,u}:{s:NativeRouteProps['content']['sections'][number],c:NativeRouteProps['content'],mode:string,u:ReturnType<typeof uiStringsFor>}){return (
           s.id === "start" || s.id === "return" ? (
             <Fragment key={s.id}>
               {c.faq?.length ? <Section title={u.bfFaq}><Faq items={c.faq} /></Section> : null}
@@ -30,7 +37,7 @@ export default function HomePage({
           ) : (
             <Section key={s.id} id={s.id === 'editor' ? 'instructions' : s.id} title={s.title}>
               <p>{inline(s.body)}</p>
-              {s.id === 'example' && <>
+              {(s.id === 'example' || s.id === 'corrections') && <>
               <div className="ss-repel" data-nowrap>
                 {['graduation.jpg','graduation-blurred.png'].map((name,index)=><figure key={name} className="ss-flow">
                   <img src={'/images/'+name} width={948} height={1300} loading="lazy" alt={index ? u.bfAfter : u.bfBefore}/>
@@ -43,8 +50,3 @@ export default function HomePage({
             </Section>
           )
         )}
-      </main>
-      <SiteFooter config={config} />
-    </>
-  );
-}

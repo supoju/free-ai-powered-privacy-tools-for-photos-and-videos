@@ -1,0 +1,66 @@
+[
+  {
+    "path": "/batch-face-blur/",
+    "state": "review",
+    "candidate": "2027-01-05T10:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
+    "path": "/pixelate-face/",
+    "state": "review",
+    "candidate": "2027-01-06T10:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
+    "path": "/blur-part-of-image/",
+    "state": "review",
+    "candidate": "2027-01-07T10:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
+    "path": "/remove-exif-data/",
+    "state": "review",
+    "candidate": "2027-01-08T10:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
+    "path": "/blur-license-plate/",
+    "state": "review",
+    "candidate": "2027-01-09T10:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
+    "path": "/guides/check-group-photos/",
+    "state": "planned",
+    "candidate": "2027-01-05T16:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
+    "path": "/guides/check-photo-location/",
+    "state": "planned",
+    "candidate": "2027-01-08T16:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
+    "path": "/blur-face-in-video/",
+    "state": "blocked",
+    "candidate": "2027-01-19T10:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  }
+]

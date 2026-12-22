@@ -203,7 +203,19 @@ export type SiteConfig = {
   googleSiteVerification?: string | null;
 };
 
-export const siteConfig = rawSiteConfig as unknown as SiteConfig;
+import queue from './release-queue.json';
+const source = rawSiteConfig as unknown as SiteConfig;
+const production = process.env.NEXT_PUBLIC_BUILD_ENV === 'production';
+export function published(path:string) {
+  const entry = queue.find(row=>row.path===path);
+  return !production || !entry || (entry.state==='released' && !!entry.acceptedCommit && entry.acceptedCommit===entry.approvedCommit && !!entry.releasedAt);
+}
+export const siteConfig:SiteConfig = production ? {
+  ...source,
+  routes:source.routes.filter(route=>published(route.path)),
+  nav:source.nav.filter(link=>published(link.href)),
+  footerGroups:source.footerGroups?.map(group=>({...group,links:group.links.filter(link=>published(link.href))})).filter(group=>group.links.length)
+}: source;
 
 // Route paths are compared after normalization. The catch-all segment array
 // never carries a trailing slash, while route contracts frequently do

@@ -22,7 +22,7 @@ export function paint(c:HTMLCanvasElement,img:ImageBitmap,marks:Mark[],preview=f
  ctx.drawImage(mask,0,0);mask.width=0;
 }
 export async function inspect(blob:Blob){
- const {parse}=await import('exifr');
- const fields=await parse(blob,{gps:true,exif:true,tiff:true})||{};
- return [['latitude','longitude','GPSLatitude','GPSLongitude'],['DateTimeOriginal','CreateDate','ModifyDate'],['Make','Model','LensModel']].map(keys=>keys.filter(k=>fields[k]!=null).map(k=>String(fields[k])).join(', '));
+ const {parse}=await import('exifr').catch(()=>{throw Error('parser-load')});
+ const fields=await parse(blob,{gps:true,exif:true,tiff:true,reviveValues:false})||{};
+ return [['latitude','longitude','GPSLatitude','GPSLongitude'],['DateTimeOriginal','CreateDate','ModifyDate'],['Make','Model','LensModel']].map(keys=>Array.from(new Set(keys.filter(k=>fields[k]!=null).map(k=>String(fields[k])))).join(', '));
 }

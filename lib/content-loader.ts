@@ -1,3 +1,4 @@
+import {published} from './site-config';
 // Build-time content loader — the SERVER-ONLY half of the content data plane.
 //
 // `next build` with output: "export" renders every page in Node, so reading
@@ -22,7 +23,7 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
       const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(JSON.parse(JSON.stringify(parsed).replace(/\[([^\]]+)\]\((\/[^)]+)\)/g,(link,label,path)=>published(path.split('#')[0])?link:label)));
     } catch {
       continue;
     }

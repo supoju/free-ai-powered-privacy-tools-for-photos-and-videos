@@ -7,7 +7,8 @@ import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "@/lib/ui-strings";
 import { activeMasks, render, reopen, type Box, type Options } from "./photo";
 export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
- const defaults = { strength: 75, effect: mode==="mosaic"?"pixelate":"blur", shape: "oval" };
+ const [sizes,showSizes]=useState(false);
+ const defaults = { block:mode==="mosaic"?16:undefined, strength: 75, effect: mode==="mosaic"?"pixelate":"blur", shape: "oval" };
 
   const [format,setFormat]=useState('png');
   const ext=format==='jpeg'?'jpg':format;
@@ -49,7 +50,8 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
       render(canvas.current, image, boxes, opt, 1600);
   }, [image, boxes, opt, proof]);
   const masks = activeMasks(boxes);
-  function invalidate() {
+  function invalidate(edited=true) {
+    if(edited){results.current.delete(index);setApproved("");setBundle("")}
     start.current = [];
     setDraft(undefined);
     setConfirmClear(false);
@@ -91,7 +93,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
   function reset(keep=false) {
     if(!keep){edits.current.clear();setQueue([]);setIndex(0);results.current.clear();setBundle('')}
     setApproved('');
-    invalidate();
+    invalidate(false);
     setLimit(false);
     setPreset(false);
     setImage(undefined);
@@ -146,7 +148,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
     await detect(source, false);
   }
   async function detect(source: ImageBitmap, rescan: boolean, deep=false) {
-    const token = invalidate();
+    const token = invalidate(rescan);
     setBusy(deep?"Deep Scan":u.bfScan);
     const fail = (loading = false) => {
       if (token === job.current) {
@@ -300,19 +302,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
             onDragLeave={() => setOver(false)}
           >
             <Dropzone over={over} className={over ? "drag-over" : ""}>
-              <svg
-                width="72"
-                height="72"
-                viewBox="0 0 64 64"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 22V11Q6 6 11 6H22M42 6H53Q58 6 58 11V22M58 42V53Q58 58 53 58H42M22 58H11Q6 58 6 53V42M32 44V19M21 30L32 19L43 30" />
-              </svg>
+              <svg width="162" height="78" viewBox="0 0 162 78" aria-hidden="true"><defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="#004f4b"/></pattern></defs><g fill="url(#dots)"><circle cx="32" cy="39" r="30"/><circle cx="130" cy="39" r="30"/></g><circle cx="81" cy="39" r="36" fill="#ffda43" stroke="white" strokeWidth="4"/><path d="M72 31v5m18-5v5M71 46q10 13 20 0" fill="none" stroke="#172e31" strokeWidth="4" strokeLinecap="round"/></svg>
               <label className="ss-file ss-primary">
                 {u.bfChoose}
                 <input
@@ -440,7 +430,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                       {u.bfEdit}
                     </button>
                     {approved!==proof ? <button className="ss-primary" onClick={async()=>{try{
-                      if(queue.length){const blob=await (await fetch(proof)).blob(); results.current.set(index,blob)}
+                      if(queue.length){const ticket=job.current;const blob=await (await fetch(proof)).blob();if(ticket!==job.current)return; results.current.set(index,blob)}
                       setApproved(proof)
                     }catch{setMessage(u.bfPackError)}}}>{u.bfApprove}</button> : <a
                       className="ss-primary"
@@ -500,10 +490,15 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                     >
                       {u.bfUndo}
                     </button>
+                    {mode==="mosaic"&&<div className="mosaicSizes">
+                      <label>{u.bfBlock}<input type="number" data-tool-input="block" min={2} max={256} value={opt.block??''} onChange={e=>configure({...opt,block:e.target.value?Math.min(256,+e.target.value):undefined})} onBlur={()=>configure({...opt,block:Math.max(2,opt.block||16)})}/></label>
+                      <button aria-expanded={sizes} onClick={()=>showSizes(!sizes)}>{u.bfCompareSizes}</button>
+                      {sizes&&image&&[opt.block||16,(opt.block||16)>128?Math.floor((opt.block||16)/2):2*(opt.block||16)].map(n=><button key={n} aria-pressed={opt.block===n} onClick={()=>configure({...opt,block:n})}><canvas style={{width:'100%',maxWidth:180}} ref={c=>{if(c)render(c,image,boxes,{...opt,block:n},480)}}/>{n} px</button>)}
+                    </div>}
                     <details>
                       <summary>{u.bfMore}</summary>
                       <div className="settings">
-                        <label>
+                        <label hidden={mode==="mosaic"}>
                           {u.bfEffect}
                           <select
                             data-tool-input="effect"
@@ -532,7 +527,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                             <option value="rectangle">{u.bfRect}</option>
                           </select>
                         </label>
-                        {opt.effect !== "solid" && (
+                        {mode!=="mosaic" && opt.effect !== "solid" && (
                           <label>
                             {u.bfStrength} <output>{opt.strength}</output>
                             <input

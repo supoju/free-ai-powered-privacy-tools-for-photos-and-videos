@@ -13,94 +13,98 @@
   "sections": [
     {
       "id": "brush",
-      "title": "Brush along the outline",
-      "body": "Work from the widest part of the shape toward the narrowest. For a tattoo winding around a wrist, decide first where the ink ends and where the edge of a watch starts.",
+      "title": "Follow a curve with the brush",
+      "body": "Choose a JPEG, PNG or WebP photo. Imagine covering a tattoo that winds around a wrist without losing the stitching on a watch strap. Start in the middle of the ink, where you have room to move.",
       "steps": [
         {
-          "title": "Fill the middle",
-          "body": "Paint along the length of the design. Let each stroke overlap the previous one slightly so you don’t leave a thin strip of sharp detail between passes."
+          "title": "Set the width",
+          "body": "Brush diameter runs from 1% to 40% of the shorter side of your picture. Choose a width just narrower than the design. A wide pass saves time on a large patch of color."
         },
         {
-          "title": "Follow the curve",
-          "body": "Switch to short strokes where the wrist turns away from the camera. On a phone, lift your finger between strokes to see the area your fingertip just covered."
+          "title": "Paint in short strokes",
+          "body": "Drag across the center, then reduce the diameter as you approach the strap. Overlap your strokes so a thin stripe of the original picture doesn’t show through."
         },
         {
-          "title": "Erase the spill",
-          "body": "If the blur crosses onto the watch, erase from the clear side of the band toward the ink. Stop as soon as the stitching comes back into focus."
+          "title": "Recover an edge",
+          "body": "Switch to Erase and trace the strap from the clear side. Undo takes back the last stroke, including an eraser stroke. Return to Paint before filling any gaps."
         }
       ]
     },
     {
       "id": "parcel",
-      "title": "A damaged parcel example",
-      "body": "A seller needs to see a crushed corner, but the shipping label wraps around the dent. Compare your edit with the original using the torn cardboard as a reference.",
+      "title": "What to hide on a parcel photo",
+      "body": "A seller might need to show a dent in the box without publishing a home address. Before you paint, decide what the recipient actually needs to see. A closer photo of the damage may leave the entire label out of frame.",
       "steps": [
         {
-          "title": "Before editing",
-          "body": "Trace the crease with your eye from the top of the box down the side. Note where it crosses the paper and where the label folds out of sight."
+          "title": "Find every copy",
+          "body": "Look for a second address on the return sticker or a packing slip under clear tape. Follow the label around the corner of the box for numbers printed sideways."
         },
         {
-          "title": "Across the fold",
-          "body": "Treat the two visible sides as separate shapes. End the first pass at the ridge and approach it from the other side for the second pass, following the angle of the printed lines."
+          "title": "Leave the evidence clear",
+          "body": "Keep the crease and the torn cardboard visible. Use separate strokes on either side of the tear rather than sweeping a wide brush across both."
         },
         {
-          "title": "After editing",
-          "body": "The print should look soft on both surfaces while the split fibers beside the paper remain distinct. If the damage itself sits under the address, take another picture from inside the box instead."
+          "title": "Treat codes separately",
+          "body": "Barcode lines, QR patterns and short tracking numbers can still be readable after blur. Crop them out or use an opaque cover before sending the picture to anyone else."
         }
       ]
     },
     {
       "id": "privacy",
-      "title": "When blur isn’t enough",
-      "body": "Use blur to make a detail less distracting. If disclosing it could cause harm, remove it from the picture before sharing rather than relying on softness to keep it secret.",
+      "title": "When a soft edge isn’t enough",
+      "body": "Painting blurs the pixels under your stroke in this browser. The brush doesn’t recognize secrets or decide whether a detail is safe to share. Make the decision based on who will see the picture.",
       "items": [
         {
-          "title": "Short codes",
-          "body": "A few digits may be easy to guess from their spacing and outlines. Crop out the entire code, including any matching numbers printed below a barcode."
+          "title": "Screenshots",
+          "body": "Someone familiar with a conversation might recognize a contact by the length of their name or the colors in their avatar. Remove account names, message previews and notification banners from the crop."
         },
         {
-          "title": "Work screenshots",
-          "body": "A private conversation can appear in a notification as well as in the main window. Close unrelated chats and capture just the error message you need for support."
+          "title": "Reflections",
+          "body": "A dark monitor behind a desk can show the same document you just covered. Inspect glossy surfaces as separate parts of the picture."
         },
         {
-          "title": "Documents on a desk",
-          "body": "Move the paperwork out of the shot and retake the photo. Look behind glossy objects too, since a reflection can show a second copy of the page."
+          "title": "Sensitive records",
+          "body": "For a password, patient ID or banking detail, leave the field out entirely. A softened outline can still reveal the number of characters or the shape of a digit."
         }
       ]
     },
     {
       "id": "save",
-      "title": "Save a separate copy",
-      "body": "Download a flattened PNG. The brush marks become part of the picture, so you can’t lift them off as a separate layer to revise the edit later.",
+      "title": "Check the full-size PNG",
+      "body": "A phone screen can make a light blur look stronger than it is. Check the file you intend to send at its original pixel size.",
       "steps": [
         {
-          "title": "Keep a private original",
-          "body": "Store the source outside any shared folder if you might need a different version for another recipient. Start each version from that source to avoid carrying over earlier edits."
+          "title": "Create the copy",
+          "body": "Select Download PNG and wait for the full-size picture to finish rendering. Use the download link to save it separately from your original."
         },
         {
-          "title": "Review the final crop",
-          "body": "Check the framing in the app where you plan to post. A square thumbnail may cut off the very detail you kept sharp to explain the problem."
+          "title": "Inspect the boundary",
+          "body": "Open the copy and zoom in where one stroke meets another. Look for sharp fragments and spots you erased by mistake."
+        },
+        {
+          "title": "Replace an earlier draft",
+          "body": "If you paint again, create a fresh PNG. Remove the old attachment from your message before adding the corrected copy."
         }
       ]
     },
     {
       "id": "return",
-      "title": "What needs softening?",
-      "body": "Pick the photo with the detail you want to brush over."
+      "title": "Blur a detail in your photo",
+      "body": "Start with the widest part of the area you want to soften."
     }
   ],
   "faq": [
     {
-      "question": "How do I cover a license plate at an angle?",
-      "answer": "Use the [license plate editor](/blur-license-plate/) to match the four corners of the plate. It’s a better fit for straight edges that converge toward one end of a parked car."
+      "question": "Can I change the width halfway through?",
+      "answer": "Yes. A new diameter applies to the next stroke. Your earlier strokes keep their widths."
     },
     {
-      "question": "Do I need to trace every face in a crowd?",
-      "answer": "No. The [Blur Face photo editor](/) detects faces and lets you reveal selected people. Start there when the people in the background are your main concern."
+      "question": "Why does Erase bring back the original picture?",
+      "answer": "Erase removes your brush mask, not the underlying pixels. It’s useful for restoring an edge before you save."
     },
     {
-      "question": "How can I check whether a photo contains location data?",
-      "answer": "Inspect the original JPEG with the [EXIF data remover](/remove-exif-data/). GPS coordinates can be stored in the file even if the scene has no visible street signs or landmarks."
+      "question": "Can I undo a blur in a PNG I opened again?",
+      "answer": "No. The saved picture has no editable stroke history. Keep your original somewhere private if you might need another version."
     }
   ],
   "schema": {

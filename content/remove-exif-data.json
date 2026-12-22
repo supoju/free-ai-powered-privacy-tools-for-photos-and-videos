@@ -18,90 +18,86 @@
   "sections": [
     {
       "id": "field-check",
-      "title": "What the fields reveal",
-      "body": "Start with the file you intend to send. A picture saved from a message and the camera original can look identical but carry different details.",
+      "title": "What can a photo tell someone?",
+      "body": "A picture of a table for sale might give away the address where you took it. Choose the actual file you intend to send. Your browser reads three groups of fields locally, so you can check the original before making a copy.",
       "items": [
         {
-          "title": "GPS coordinates",
-          "body": "Latitude and longitude together can point to the spot where you stood. In a listing for a used desk, that spot might be your home rather than the agreed pickup point."
+          "title": "Coordinates",
+          "body": "GPS looks for latitude and longitude. A pair of coordinates can point to a home even when you took the picture indoors and no street is visible."
         },
         {
-          "title": "Capture time",
-          "body": "A date and time can place a family outing on a particular afternoon. Treat the hour with care if you traveled across time zones and left the camera clock unchanged."
+          "title": "Capture dates",
+          "body": "Capture time includes available original, creation and modification dates. More than one timestamp can appear when an editor saved a second version. These dates may not include a time zone."
         },
         {
-          "title": "Camera make and model",
-          "body": "A model name can tell a buyer which phone took your product shots. Many people own the same model, so this field alone cannot identify a particular photographer."
-        },
-        {
-          "title": "Missing values",
-          "body": "If a field starts out empty, there’s no value to compare for that field. You can’t tell from the blank alone whether the camera recorded it in the first place."
+          "title": "Equipment",
+          "body": "Camera includes available manufacturer, model and lens information. These labels describe the equipment, not necessarily the owner. Not found means the reader found no matching value for that group."
         }
       ]
     },
     {
       "id": "rescan",
-      "title": "Compare the two reports",
-      "body": "When you remove EXIF data, the tool creates a PNG without copying the source metadata and scans that new file again. Use the second reading to decide whether to share it.",
+      "title": "Compare the original with the saved PNG",
+      "body": "Remove EXIF data creates a new image from the visible pixels. It leaves the source file alone. The second reading comes from the encoded PNG, so you can compare the two files without consulting a different app.",
       "steps": [
         {
-          "title": "Follow one value",
-          "body": "Suppose the first report includes coordinates for your backyard. Look for the corresponding entry in the output report. The useful change is from a specific pair of numbers to no coordinates found."
+          "title": "Check the source",
+          "body": "Look down the Original column first. If you expected coordinates but see none, check whether you selected a messaging app’s copy rather than the camera file."
         },
         {
-          "title": "Check any remaining entries",
-          "body": "Read the field name as well as its value. An image width describes the new picture. A capture date that matches the original would be a reason to hold back the file."
+          "title": "Make a new file",
+          "body": "Press Remove EXIF data and wait for the Saved PNG values. Compare GPS, capture time and camera separately. If the reader reports an error, retry rather than treating an incomplete check as a clean result."
         },
         {
-          "title": "Distinguish failure from absence",
-          "body": "If the scan fails, you don’t have a result. Try a fresh copy from the camera. If that also fails, use the [Blur Face support form](/contact/) to describe the error without including private tag values."
+          "title": "Compare the fields",
+          "body": "Use Download PNG to save the checked file. Keep it in a separate folder from the original if the two thumbnails look alike. To verify a later edit, open that version here and read its Original values."
         }
       ]
     },
     {
       "id": "orientation",
-      "title": "Check the picture upright",
-      "body": "The tool applies the camera’s orientation instruction to the picture itself before saving it. A portrait should still stand upright when you open the download.",
+      "title": "Why the picture can look unchanged",
+      "body": "The goal is to remove hidden records without covering any part of the scene. Compare the top and bottom of a portrait as well as the fields before you send it.",
       "items": [
         {
-          "title": "Width and height",
-          "body": "Compare the original dimensions with the saved image. A quarter turn swaps width and height, so a landscape-shaped grid of stored pixels can become a tall picture without cropping."
+          "title": "Rotation",
+          "body": "Some phones store a sideways image with instructions to rotate it. The browser draws the decoded view into the new file. Check that text still reads upright, especially on images from an older camera."
         },
         {
-          "title": "Details in the scene",
-          "body": "A printed date or street name is part of the picture. [Blur part of an image](/blur-part-of-image/) to cover lettering, or use the [Blur Face Photo Editor](/) for people in the background."
+          "title": "Framing",
+          "body": "A PNG can be larger than the original JPEG even without camera records. The formats compress a photograph differently, so a smaller file is not evidence that the location is gone."
         }
       ]
     },
     {
       "id": "sharing",
-      "title": "Send the right copy",
-      "body": "A near-identical thumbnail makes it easy to attach the wrong version from a phone’s recent files.",
+      "title": "Check what’s still visible",
+      "body": "Removing metadata cannot hide a house number, a reflection or a map pin drawn into a screenshot. Review the picture as someone unfamiliar with the scene might see it.",
       "steps": [
         {
-          "title": "Give it a neutral name",
-          "body": "Replace names that include a client, address or shoot date with a description like desk-front. Save it in a separate folder for outgoing pictures."
+          "title": "Visible details",
+          "body": "If a person is visible, open the [face editor](/) to cover them before the final field check. Consider cropping a distinctive landmark out of the picture."
         },
         {
-          "title": "Check the attachment",
-          "body": "Open the attachment from your draft. If you’re sharing a folder link instead, inspect what recipients can access there, including any neighboring files from the same shoot."
+          "title": "File name",
+          "body": "Give the copy a neutral filename. Attach the PNG itself rather than sharing a gallery link that could also expose the original or other pictures from the same day."
         }
       ]
     },
     {
       "id": "return",
-      "title": "Ready to check yours?",
-      "body": "[Remove EXIF data now](#tool)"
+      "title": "Check another picture",
+      "body": "Choose a photo to inspect its fields."
     }
   ],
   "faq": [
     {
-      "question": "Why does my computer still show today’s date?",
-      "answer": "Your computer can record when you saved a file. That date belongs to the file on your computer and can differ from the day you took the picture."
+      "question": "Does Not found rule out every kind of metadata?",
+      "answer": "No. The comparison covers the listed location, date and equipment fields. It is not a complete inventory of custom tags, comments or records held by a photo service."
     },
     {
-      "question": "Should I replace my archive copy?",
-      "answer": "Keep the original separately if you organize a library by shooting details or need to document authorship. Use a separate copy for publication."
+      "question": "Why does my computer still show a date?",
+      "answer": "Your computer records when a file was created or downloaded on that device. That date belongs to the file system and can appear even when no capture date is embedded in the picture."
     }
   ],
   "schema": {
