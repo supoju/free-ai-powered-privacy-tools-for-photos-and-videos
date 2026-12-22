@@ -6,8 +6,9 @@ import { useState, useRef, useEffect, type PointerEvent } from "react";
 import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "@/lib/ui-strings";
 import { activeMasks, render, reopen, type Box, type Options } from "./photo";
-const defaults = { strength: 75, effect: "blur", shape: "oval" };
-export default function Editor({ u }: { u: UiStrings }) {
+export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
+ const defaults = { strength: 75, effect: mode==="mosaic"?"pixelate":"blur", shape: "oval" };
+
   const [format,setFormat]=useState('png');
   const ext=format==='jpeg'?'jpg':format;
   const label=(s:string)=>s.replace(/PNG/g,ext.toUpperCase());
@@ -278,7 +279,7 @@ export default function Editor({ u }: { u: UiStrings }) {
   return (
     <div
       data-shipsite-manual-tasks="true"
-      data-capability="mask"
+      data-capability={mode}
       data-operation="tool-spec"
       data-state={state}
       data-error={message ? "photo" : undefined}
@@ -317,7 +318,7 @@ export default function Editor({ u }: { u: UiStrings }) {
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  data-tool-input="photos" multiple
+                  data-tool-input={mode==="batch"?"photos":"photo"} multiple={mode!=="mosaic"}
                   onChange={(e) => load(e.target.files)}
                 />
               </label>
@@ -402,7 +403,7 @@ export default function Editor({ u }: { u: UiStrings }) {
         {limit && (selling?<LimitCard offer={offer} title={u.bfBatch} limit={{free:1,paid:50,unit:u.bfUnit}} freeLabel={u.bfFree} paidLabel="Pro" workaround={u.bfSingle}/>:<p>{u.bfSingle}</p>)}
         {queue.length>0 && !busy && <div className="batch-strip">
           <p>{index+1}/{queue.length}: {queue[index].name} ({results.current.size} {u.bfAccepted})</p>
-          {!bundle && <>{queue.map((f,i)=><button className="quiet" key={i} aria-current={index===i} onClick={()=>{if(i!==index&&!busy){if(image)edits.current.set(queue[index],{boxes,opt,format});const saved=edits.current.get(f);setIndex(i);load([f],saved?.boxes,true);setOpt(saved?.opt??defaults);setFormat(saved?.format??"png")}}}>{i+1}{results.current.has(i)?' ✓':''}</button>)}
+          {!bundle && <>{queue.map((f,i)=><button data-photo={i} className="quiet" key={i} aria-current={index===i} onClick={()=>{if(i!==index&&!busy){if(image)edits.current.set(queue[index],{boxes,opt,format});const saved=edits.current.get(f);setIndex(i);load([f],saved?.boxes,true);setOpt(saved?.opt??defaults);setFormat(saved?.format??"png")}}}>{i+1}{results.current.has(i)?' ✓':''}</button>)}
           {results.current.size>0 && <button className="ss-secondary" onClick={pack}>{u.bfZip}</button>}</>}
           {bundle && <a href={bundle} className="ss-primary" download="reviewed.zip">{u.bfSaveZip}</a>}
           {!image && <button className="quiet" onClick={()=>reset()}>{u.bfReset}</button>}

@@ -1,29 +1,25 @@
 {
-  "title": "Cookie Policy | Blur Face",
-  "description": "How cookies support sign-in, where to find site data and what clearing cookies can change for your account.",
-  "h1": "Cookies on Blur Face",
-  "heroText": "Cookies are small records your browser stores for a website. A sign-in cookie lets the site recognize your session as you move between pages.",
+  "title": "Cookie Policy — Blur Face",
+  "description": "Cookie Policy for Blur Face: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Blur Face. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "manage",
-      "title": "Manage site data",
-      "body": "Open your browser’s privacy settings and look for cookies or site data. Search for blurface.org to inspect or remove records for this site without clearing every other site’s data."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "effects",
-      "title": "If you clear cookies",
-      "body": "You may need to sign in again before exporting a batch. Removing browser data does not cancel a subscription."
-    },
-    {
-      "id": "questions",
-      "title": "Questions about a record?",
-      "body": "See the [privacy policy](/privacy/) for information about personal data. To ask about a specific cookie, send its name and your browser through the [contact form](/contact/), but leave out the cookie value."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies on Blur Face"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-22"
   }
 }

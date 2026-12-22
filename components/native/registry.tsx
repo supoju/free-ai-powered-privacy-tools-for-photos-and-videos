@@ -7,13 +7,18 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import FamilyPhotoGuide from "./FamilyPhotoGuide";
+import BatchPage from "./BatchPage";
+import PlatesPage from "./PlatesPage";
+import BrushPage from "./BrushPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import LoginPage from "./LoginPage";
+import MosaicPage from "./MosaicPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import RefundsPage from "./RefundsPage";
+import ExifPage from "./ExifPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -30,13 +35,18 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
   "/ai-baby-face-generator/": FamilyPhotoGuide,
+  "/batch-face-blur/": BatchPage,
+  "/blur-license-plate/": PlatesPage,
+  "/blur-part-of-image/": BrushPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/login/": LoginPage,
+  "/pixelate-face/": MosaicPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/refunds/": RefundsPage,
+  "/remove-exif-data/": ExifPage,
   "/terms/": TermsPage,
 };
 
