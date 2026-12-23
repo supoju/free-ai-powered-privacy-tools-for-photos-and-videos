@@ -1,0 +1,38 @@
+{
+  "title": "How to blur faces in a group photo | Blur Face",
+  "description": "Check each row for missed faces, adjust masks around glasses and reflections, and inspect the finished group picture.",
+  "h1": "How to blur faces in a group photo",
+  "heroText": "Check each row for missed faces, adjust masks around glasses and reflections, and inspect the finished group picture.",
+  "sections": [
+    {
+      "title": "Count by row before scanning",
+      "body": "For a graduation picture with six people in front and four behind, write down six and four. Note which people agreed to appear. Count the faces in the audience separately, including anyone visible only on a phone screen.",
+      "id": "inspect"
+    },
+    {
+      "title": "Correct the automatic pass",
+      "body": "Open the photo in [Blur Face](/). Run Deep Scan for small faces. Compare positions rather than trusting a total: two masks on one graduate can hide a missed profile. Use Add mask for each gap. Extend coverage past glasses and the chin, especially where two faces overlap.",
+      "id": "correct"
+    },
+    {
+      "title": "Test the downloaded picture",
+      "body": "Open the PNG outside the editor. At full size, follow the back row from right to left, then the front from left to right. Check names on gowns and badges. If you can still recognize someone, cover more or crop them out and export again.",
+      "id": "review"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Open Blur Face",
+      "href": "/"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I leave one face clear?",
+      "answer": "Remove only the mask over the person who agreed. Recheck adjacent shoulders and faces before saving."
+    }
+  ],
+  "schema": [
+    "Article"
+  ]
+}

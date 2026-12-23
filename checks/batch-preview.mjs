@@ -9,10 +9,14 @@ import fs from "node:fs";
 for (const width of [1440, 390]) {
   const b = await (width === 390 ? webkit : chromium).launch();
   const p = await b.newPage({ viewport: { width, height: 900 } });
-  p.setDefaultTimeout(17000);
+  p.setDefaultTimeout(45000);
+  const requests=new Set();
+  let charges=0, completions=0;
   try {
     await p.route("**/api/batch/*", (r) => {
       console.log(r.request().url(), r.request().postData());
+      if(r.request().url().endsWith('/authorize')) {requests.add(r.request().postDataJSON().request_id);if(++charges===1)return r.abort();}
+      if(r.request().url().endsWith('/complete') && ++completions===1) return r.abort();
       return r.fulfill({
         json: {
           active: true,
@@ -40,8 +44,8 @@ for (const width of [1440, 390]) {
       .locator("input[type=file]")
       .first()
       .setInputFiles([
-        "public/images/graduation.jpg",
-        "public/images/profile.jpg",
+        {name:"graduation.jpg",mimeType:"image/jpeg",buffer:fs.readFileSync("public/images/graduation.jpg")},
+        {name:"profile.jpg",mimeType:"image/jpeg",buffer:fs.readFileSync("public/images/profile.jpg")},
       ]);
     const click = (name) =>
       p.getByRole("button", { name, exact: true }).click();
@@ -61,8 +65,12 @@ for (const width of [1440, 390]) {
       );
     }
     await click("Package approved photos");
+    await click("Package approved photos");
+    await click("Package approved photos");
     let d = p.waitForEvent("download");
     await p.locator('[download="reviewed.zip"]').click();
+    assert.equal(charges,2);assert.equal(requests.size,1);
+    assert.equal(completions,2);
     const sizes = [];
     for (let [name, buf] of Object.entries(
       unzipSync(fs.readFileSync(await (await d).path())),

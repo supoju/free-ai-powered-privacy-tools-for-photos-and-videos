@@ -9,3 +9,44 @@ Build first. Copy dependencies.json to .cache/lab/package.json, run npm install 
 249792 .cache/lab/node_modules/@mediapipe/selfie_segmentation/selfie_segmentation_landscape.tflite
 2952873 .cache/lab/node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz
 Video prototype: 2 s zoom of graduation.jpg, Chromium 1440/390, 26 proposals in 8 sampled frames each. Watched to unlock and downloaded silent VP8 474×650, 41025/41026 bytes; last packet timestamps 1.765/1.789 s. Not frame accurate, no audio or tracking, not accepted. Do not publish.
+
+## Local export and request audit
+
+Rerun with probe.mjs; only GET to the local origin permitted by Playwright. R>12 counts pixels whose red channel changed by more than 12 after decoding the actual download; this measures editing, not accuracy. Desktop browser at two widths, not physical phone timings.
+
+```text
+1440 Text 2 regions • check coverage before saving • 735 ms
+png 850 300 6313 changed R>12 40088
+1440 Plate 1 regions • check coverage before saving • 484 ms
+png 850 300 17473 changed R>12 18376
+1440 Screenshot 2 regions • check coverage before saving • 476 ms
+png 850 300 6313 changed R>12 40088
+1440 QR 1 regions • check coverage before saving • 83 ms
+png 512 512 7215 changed R>12 148225
+1440 Emoji 3 regions • check coverage before saving • 872 ms
+png 948 1300 1240392 changed R>12 74464
+1440 Person 1 regions • check coverage before saving • 1976 ms
+png 948 1300 857725 changed R>12 552321
+1440 Background 1 regions • check coverage before saving • 1840 ms
+png 948 1300 1291637 changed R>12 157037
+1440 Object 1 regions • check coverage before saving • 132 ms
+png 948 1300 1346736 changed R>12 18125
+blocked requests 0
+390 Text 2 regions • check coverage before saving • 627 ms
+png 850 300 6313 changed R>12 40088
+390 Plate 1 regions • check coverage before saving • 452 ms
+png 850 300 17473 changed R>12 18376
+390 Screenshot 2 regions • check coverage before saving • 453 ms
+png 850 300 6313 changed R>12 40088
+390 QR 1 regions • check coverage before saving • 90 ms
+png 512 512 7215 changed R>12 148225
+390 Emoji 3 regions • check coverage before saving • 851 ms
+png 948 1300 1240392 changed R>12 74464
+390 Person 1 regions • check coverage before saving • 1913 ms
+png 948 1300 857725 changed R>12 552321
+390 Background 1 regions • check coverage before saving • 1797 ms
+png 948 1300 1291637 changed R>12 157037
+390 Object 1 regions • check coverage before saving • 115 ms
+png 948 1300 1346736 changed R>12 18125
+blocked requests 0
+```

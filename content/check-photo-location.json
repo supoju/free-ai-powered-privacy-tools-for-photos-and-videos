@@ -1,0 +1,38 @@
+{
+  "title": "How to check a photo for location clues | Blur Face",
+  "description": "Inspect GPS coordinates and visible street clues before sharing. Verify the exact file your recipient will open.",
+  "h1": "How to check a photo for location clues",
+  "heroText": "Inspect GPS coordinates and visible street clues before sharing. Verify the exact file your recipient will open.",
+  "sections": [
+    {
+      "title": "Check the original",
+      "body": "Open the picture in Photos on iPhone and swipe up. Look for a map below the camera details. A pin can lead straight to a front door. No map means the app did not show a location, not that the file is safe.",
+      "id": "inspect"
+    },
+    {
+      "title": "Read the scene like a stranger",
+      "body": "Imagine a rental listing with a street sign at the left edge and a house number reflected in a window. Crop the sign out. Open the cropped copy in [Blur Face](/) and use Add mask over the reflected number. Cover the whole line including any apartment letter.",
+      "id": "correct"
+    },
+    {
+      "title": "Inspect the attachment",
+      "body": "Download the PNG and import that copy into Photos. Check its info panel again and zoom into the glass. If a map remains, remove the location in your device’s sharing options and verify another copy before sending. Avoid a shared album link that also exposes the original.",
+      "id": "review"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Open Blur Face",
+      "href": "/"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a screenshot hide my address?",
+      "answer": "Not if the street name or map is visible. Inspect the pixels as well as the file details."
+    }
+  ],
+  "schema": [
+    "Article"
+  ]
+}

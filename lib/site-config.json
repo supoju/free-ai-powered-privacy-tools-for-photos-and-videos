@@ -469,6 +469,28 @@
       "copyContractRef": "copy:713a5d6fc7ca346feaab23deb93f408ddf286cf1d2b81b06407e4ef5104b21f9",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/guides/check-group-photos/",
+      "canonical": "/guides/check-group-photos/",
+      "title": "How to blur faces in a group photo | Blur Face",
+      "description": "Check each row for missed faces, adjust masks around glasses and reflections, and inspect the finished group picture.",
+      "navLabel": "How to blur faces in a group photo",
+      "contentKey": "check-group-photos",
+      "role": "guide",
+      "index": true,
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/guides/check-photo-location/",
+      "canonical": "/guides/check-photo-location/",
+      "title": "How to check a photo for location clues | Blur Face",
+      "description": "Inspect GPS coordinates and visible street clues before sharing. Verify the exact file your recipient will open.",
+      "navLabel": "How to check a photo for location clues",
+      "contentKey": "check-photo-location",
+      "role": "guide",
+      "index": true,
+      "lastModified": "2026-12-24"
     }
   ],
   "nav": [
