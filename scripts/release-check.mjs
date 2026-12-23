@@ -4,6 +4,39 @@ const read=p=>JSON.parse(fs.readFileSync('lib/'+p+'.json','utf8'));
 const queue=read('release-queue'),site=read('site-config');
 const day=t=>Math.floor((Date.parse(t)+28800000)/86400000);
 const last={};
+// A registered editor is not permission to publish its standalone page.
+const path='/batch-face-blur/';
+const decisions=queue.filter(e=>e.path===path);
+assert.equal(decisions.length,1,'Batch needs a unique release decision');
+const [batch]=decisions;
+const production=process.env.NEXT_PUBLIC_BUILD_ENV==='production';
+const published=batch.state==='released';
+const expected=!production||published;
+assert.equal(fs.existsSync(`dist${path}index.html`),expected,path);
+assert(!fs.existsSync('dist/batch-face-blur.html'),'Duplicate flat Batch export');
+if(expected){
+ const html=fs.readFileSync(`dist${path}index.html`,'utf8');
+ assert(/<input\b(?=[^>]*\bmultiple\b)(?=[^>]*data-tool-input="photos")[^>]*>/.test(html),'Missing multi-photo picker');
+}
+if(production){
+ const origin=new URL(process.env.NEXT_PUBLIC_SITE_URL);
+ const matches=url=>url.pathname.replace(/\/(index\.html)?$/,'')===path.slice(0,-1);
+ const xml=fs.readFileSync('dist/sitemap.xml','utf8');
+ const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1])).filter(matches);
+ assert.deepEqual(urls.map(u=>u.href),published?[new URL(path,origin).href]:[]);
+ let inbound=0;
+ for(const file of fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'))){
+  const html=fs.readFileSync(`dist/${file}`,'utf8');
+  for(const [,href] of html.matchAll(/\shref=["']([^"']+)["']/gi)){
+   const url=new URL(href,new URL(file,origin));
+   if(!matches(url))continue;
+   assert(published&&url.origin===origin.origin&&url.pathname===path,`${file}: unexpected ${href}`);
+   if(file==='index.html')inbound++;
+  }
+ }
+ if(published)assert(inbound,'Missing home link to Batch');
+}
+console.log(JSON.stringify({path,production,expected,state:batch.state,candidate:batch.candidate,checkedAt:new Date()}));
 for(const entry of queue.filter(x=>x.state==='released').sort((a,b)=>Date.parse(a.releasedAt)-Date.parse(b.releasedAt))){
  const {path,candidate,acceptedCommit,approvedCommit,releasedAt}=entry;
  assert(/^[a-f0-9]{40}$/.test(acceptedCommit)&&acceptedCommit===approvedCommit,path);
