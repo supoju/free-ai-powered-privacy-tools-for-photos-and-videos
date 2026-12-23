@@ -395,7 +395,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
           <p>{index+1}/{queue.length}: {queue[index].name} ({results.current.size} {u.bfAccepted})</p>
           {!bundle && <>{queue.map((f,i)=><button data-photo={i} className="quiet" key={i} aria-current={index===i} onClick={()=>{if(i!==index&&!busy){if(image)edits.current.set(queue[index],{boxes,opt,format});const saved=edits.current.get(f);setIndex(i);load([f],saved?.boxes,true);setOpt(saved?.opt??defaults);setFormat(saved?.format??"png")}}}>{i+1}{results.current.has(i)?' ✓':''}</button>)}
           {results.current.size>0 && <button className="ss-secondary" onClick={pack}>{u.bfZip}</button>}</>}
-          {bundle && <a href={bundle} className="ss-primary" download="reviewed.zip">{u.bfSaveZip}</a>}
+          {bundle && <a href={bundle} className="ss-primary" data-shipsite-export="zip" download="reviewed.zip">{u.bfSaveZip}</a>}
           {!image && <button className="quiet" onClick={()=>reset()}>{u.bfReset}</button>}
         </div>}
         {message && <p role="alert">{message}</p>}
@@ -569,7 +569,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
             </>
           )
         )}
-        {proof && selling && !paid && !limit && <OfferCard offer={offer} moment="result" title={u.bfBatch} bullets={[u.bfQuantity,u.bfArchive]}/>}
+        {proof && selling && !paid && !limit && <OfferCard offer={offer} moment="export" title={u.bfBatch} bullets={[u.bfQuantity,u.bfArchive]}/>}
       </ToolFrame>
     </div>
   );

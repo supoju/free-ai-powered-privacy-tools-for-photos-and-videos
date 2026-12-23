@@ -83,7 +83,7 @@ export async function billing({req,env,url,p,owner,sql,hash,json,fail}){
  }
  if(refresh||p==='pay/return'){
   if(owner){
-   const o=refresh?await sql("SELECT * FROM billing_orders WHERE owner=? AND state='pending' AND session IS NOT NULL AND created>? AND checked<? ORDER BY created DESC LIMIT 1",owner,Date.now()-172800000,Date.now()-15000).first():await sql('SELECT * FROM billing_orders WHERE id=? AND owner=?',url.searchParams.get('order')||'',owner).first();
+   const o=refresh?await sql("SELECT * FROM billing_orders WHERE owner=? AND project=? AND mode=? AND session IS NOT NULL AND ((state='pending' AND created>? AND checked<?) OR (state='active' AND checked<?)) ORDER BY checked ASC LIMIT 1",owner,project,mode,Date.now()-172800000,Date.now()-15000,Date.now()-300000).first():await sql('SELECT * FROM billing_orders WHERE id=? AND owner=?',url.searchParams.get('order')||'',owner).first();
    if(o?.session){await sql('UPDATE billing_orders SET checked=? WHERE id=?',Date.now(),o.id).run();await settle(o);}
   }
   return refresh?null:go('/');
@@ -106,7 +106,7 @@ export async function billing({req,env,url,p,owner,sql,hash,json,fail}){
  if(p!=='pay/checkout')return go('/pricing/');
  const id=crypto.randomUUID(),item=items[tier];
  const meta={shipsite_project_id:project,shipsite_tier_id:tier,order_id:id};
- const data={mode:'subscription',client_reference_id:id,'line_items[0][price]':item.price,'line_items[0][quantity]':'1',success_url:`${origin}/api/pay/return?order=${id}`,cancel_url:origin+'/pricing/'};
+ const data={mode:'subscription',client_reference_id:id,'line_items[0][price]':item.price,'line_items[0][quantity]':'1',success_url:`${origin}/api/pay/return?order=${id}`,cancel_url:origin+'/pricing/?retry='+tier};
  for(const [k,v] of Object.entries(meta)){data[`metadata[${k}]`]=v;data[`subscription_data[metadata][${k}]`]=v;}
  await sql('INSERT INTO billing_orders(id,owner,project,mode,tier,amount,currency,interval,price,product,created,attribution) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',id,owner,project,mode,tier,item.amount,'usd',item.interval,item.price,item.product,Date.now(),'{}').run();
  const s=await stripe('checkout/sessions',data);

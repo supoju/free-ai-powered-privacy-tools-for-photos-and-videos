@@ -243,7 +243,7 @@ export async function api(request, env) {
     guestToken = cookie('__Host-bf_guest'),
     guest = guestToken ? 'guest:' + await hash(guestToken) : null;
   let owner = user?.user_sub || guest;
-  if (user?.user_email && p !== 'pay/checkout') {
+  if (user?.user_email) {
     const restored = await sql(`SELECT o.owner FROM billing_guest_identity g
       JOIN billing_orders o ON o.id=g.order_id JOIN subscriptions s ON s.user_sub=o.owner
       WHERE g.email_hash=? AND o.state='active' AND o.project=? AND o.mode=? AND s.expires>?
