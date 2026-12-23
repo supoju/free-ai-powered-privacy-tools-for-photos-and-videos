@@ -17,10 +17,14 @@ export function Checkout({plan}:{plan:string}) {
   const [attempt,retry]=useState(0);
   useEffect(()=>{
     let current=true;
+    if(new URLSearchParams(location.search).get("retry")===plan){
+      const period=plan.endsWith("-year")?"year":"month";
+      document.querySelector<HTMLInputElement>(`input[name="ss-billing"][value="${period}"]`)?.click();
+    }
     activeOffers().then(products=>{if(current)setOffers(products)});
     return ()=>{current=false};
   },[attempt]);
-  const unavailable = offers !== undefined && !offers[plan];
+  const unavailable = !offers?.[plan];
   return <>
     <a href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout="" data-product={plan}
       className="ss-primary" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={plan}
@@ -28,6 +32,6 @@ export function Checkout({plan}:{plan:string}) {
       onClick={event=>{if(unavailable)event.preventDefault()}}>
       Subscribe {plan.endsWith('-year')?'yearly':'monthly'}
     </a>
-    {unavailable && <p role="status">Checkout is temporarily unavailable. <button type="button" className="underline" onClick={()=>retry(n=>n+1)}>Retry availability</button></p>}
+    {offers && unavailable && <p role="status">Checkout is temporarily unavailable. <button type="button" className="underline" onClick={()=>retry(n=>n+1)}>Retry availability</button></p>}
   </>;
 }

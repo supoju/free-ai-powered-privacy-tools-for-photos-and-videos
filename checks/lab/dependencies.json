@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@mediapipe/selfie_segmentation": "^0.1.1675465747",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "tesseract.js": "^6.0.1"
+  }
+}
