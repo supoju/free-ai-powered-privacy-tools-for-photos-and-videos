@@ -1,1 +1,1 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path transform='scale(8)' fill='#a50743' fill-rule='evenodd' d='M12 7H35A14 14 0 0 1 45 31A14 14 0 0 1 38 57H12ZM23 17V26H36V17ZM37 43A6 6 0 1 0 25 43A6 6 0 1 0 37 43Z'/></svg>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#004f4b' fill-rule='evenodd' d='M96 64H300a96 96 0 0 1 0 192 96 96 0 0 1 0 192H96zm96 72v80h72a40 40 0 0 0 0-80zm0 160v80h72a40 40 0 0 0 0-80z'/></svg>

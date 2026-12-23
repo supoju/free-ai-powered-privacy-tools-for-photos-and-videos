@@ -1,8 +1,8 @@
 {
-  "title": "Blur Face Sign In | Restore Batch Access",
-  "description": "Use your purchase account to check your subscription and recover batch access.",
+  "title": "Sign in to Blur Face",
+  "description": "Use your Google account to access your Blur Face subscription and check batch export access.",
   "h1": "Sign in to Blur Face",
-  "heroText": "Use the Google account you used at checkout to restore your batch plan.",
+  "heroText": "Choose the Google account you used for your subscription so Blur Face can check your access to batch exports.",
   "ctas": [
     {
       "label": "Sign in with Google",
@@ -13,26 +13,19 @@
   ],
   "sections": [
     {
-      "id": "missing",
-      "title": "Plan missing?",
-      "body": "Compare your signed-in address with your receipt. If they match, [contact support](/contact/) with the payment reference instead of buying again."
+      "id": "access",
+      "title": "After sign-in",
+      "body": "Signing in does not start a subscription. If you already have a plan, continue to [batch face blur](/batch-face-blur/)."
     },
     {
-      "id": "single",
-      "title": "Editing one photo?",
-      "body": "The [free photo editor](/) works without an account. See [batch pricing](/pricing/) if you need a ZIP."
+      "id": "help",
+      "title": "Plan missing?",
+      "body": "Use the [support form](/contact/) to describe what happened and include the purchase date and any error message. Never send passwords, sign-in codes or card details."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Sign in",
-        "item": "https://blurface.org/login/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Sign in to Blur Face"
   }
 }

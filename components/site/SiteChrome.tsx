@@ -24,7 +24,7 @@ export function SiteHeader({
         brand={
           <a className="brand" href="/">
             {config.brandLogo && (
-              <img src={config.brandLogo} width={36} height={36} alt="" />
+              <img src={config.brandLogo} width={40} height={40} alt="" />
             )}
             {config.brandName}
           </a>

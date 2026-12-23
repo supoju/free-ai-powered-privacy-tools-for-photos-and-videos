@@ -2,6 +2,8 @@ import { chromium, webkit } from "playwright";
 import sharp from "sharp";
 import fs from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import path from "node:path";
+const realInput=[];
 const base = process.env.SHIPSITE_URL,
   engine = process.env.SHIPSITE_BROWSER || "chromium";
 // WebKit on Windows does not inherit the current user's Internet Settings.
@@ -76,6 +78,30 @@ try {
       if (process.env.SHOTS)
         await p.screenshot({ path: `.cache/${name}${width}.jpg` });
     };
+    async function extra(route,file,real=false){
+      await p.waitForLoadState('networkidle');
+      await p.goto(new URL('/'+route+'/',base).href);await p.waitForLoadState('networkidle');await p.waitForTimeout(600);await size();
+      const original=await sharp(file).metadata(),start=Date.now();
+      await l('input[type=file]').first().setInputFiles(file);
+      const run=l('[data-tool-run]');await run.waitFor({timeout:120000});
+      if(route==='blur-part-of-image'){
+        await l('input[type=range]').press('ArrowRight');
+        const c=l('main canvas').first();await c.scrollIntoViewIfNeeded();const {x,y,width:w,height:h}=await c.boundingBox();
+        await p.mouse.move(x+w*.25,y+h*.4);await p.mouse.down();await p.mouse.move(x+w*.7,y+h*.6,{steps:8});await p.mouse.up();
+        await press('Erase');await c.click();await press('Undo');
+      }else if(route==='blur-license-plate'){
+        await press('Add plate');await press('Add plate');await l('[data-corner]').first().press('ArrowRight');check('plates',await l('[data-corner]').count()===8);
+      }else if(route==='pixelate-face'){
+        await l('[data-tool-input=block]').fill('24');await press('Compare sizes');await shot('compare');await press('Compare sizes');
+      }
+      await size();await run.click();if(['pixelate-face','batch-face-blur'].includes(route))await press('Approve PNG');
+      const link=l('a[download]');await link.waitFor({timeout:480000});await size();await shot(route);
+      const [d]=await Promise.all([p.waitForEvent('download'),link.click()]);const b=await fs.readFile(await d.path()),out=await sharp(b).metadata();
+      const ok=b.readUInt32BE(0)===0x89504e47&&out.width===original.width&&out.height===original.height&&!out.exif&&(await sharp(b).stats()).channels[0].stdev>5;
+      downloads.push({name:route,ok,type:out.format,bytes:b.length});check(route,ok);
+      if(real)realInput.push({tool:'brush',fixtures:['photo-water-lilies'],ok,finished:true,seconds:(Date.now()-start)/1000,detail:`${out.width}x${out.height} PNG`});
+    }
+    if(engine==='chromium'&&!realInput.length&&process.env.SHIPSITE_FIXTURES){const src=process.env.SHIPSITE_FIXTURES;const m=JSON.parse(src.trim().startsWith("{")?src:await fs.readFile(src,"utf8"));await extra('blur-part-of-image',path.resolve(m.dir,m.fixtures['photo-water-lilies'].file),true)}
     await p.goto(base);
     await p.waitForTimeout(600);
     await shot("home");
@@ -122,7 +148,7 @@ try {
     await press("More options");
     await l("select").first().selectOption("pixelate");
     await l("input[type=range]").press("ArrowLeft");
-    await l("select").last().selectOption("rectangle");
+    await l("select").nth(1).selectOption("rectangle");
     await l("select").first().selectOption("solid");
     await press("More options");
     await l("[data-tool-run]").click();
@@ -160,6 +186,7 @@ try {
     await press("Start over");
     await l("input[type=file]").first().waitFor({ state: "attached" });
     await p.waitForTimeout(1500);
+    for(const route of ["blur-part-of-image","blur-license-plate","remove-exif-data","pixelate-face","batch-face-blur"])await extra(route,file);
     for (const route of [
       "pricing",
       "about",
@@ -195,7 +222,7 @@ try {
 console.log(
   "VERIFY_LIVE " +
     JSON.stringify({
-      controls,
+      realInput, controls,
       downloads,
       overflow,
       consoleErrors,

@@ -1,0 +1,142 @@
+{
+  "title": "Pixelate Faces with Adjustable Mosaic Blocks | Blur Face",
+  "description": "Pixelate faces in a group photo for free. Choose who gets a mosaic, compare block sizes and download a full-size PNG.",
+  "h1": "Pixelate Faces in a Photo",
+  "heroText": "Pixelate faces for free without covering everyone in the picture. Choose from the faces detected in your photo and leave the people who want to be seen in focus.",
+  "ctas": [
+    {
+      "label": "Pixelate faces",
+      "href": "/pixelate-face/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "blocks",
+      "title": "How large should the blocks be?",
+      "body": "Choose a JPEG, PNG or WebP photo. The editor starts with 16-pixel blocks. That can hide most of a face in the back row while leaving the person closest to the camera easy to recognize. Judge the largest face first.",
+      "steps": [
+        {
+          "title": "Count across the face",
+          "body": "Look at how many squares span the eyes. If you can trace the eyelids or the outline of the glasses, increase Block size. A higher number makes each square larger and leaves fewer squares to describe the face."
+        },
+        {
+          "title": "Compare two settings",
+          "body": "Choose Compare sizes. At the default setting you’ll see 16 and 32 px previews. Select the version that hides the details you’re concerned about. The picture updates without a second upload or a new scan."
+        },
+        {
+          "title": "Fine-tune the result",
+          "body": "Enter a value from 2 to 256 pixels. Try an intermediate size if one preview leaves too much detail and the other turns the face into a single patch of color. Check the result at full size before you settle on a number."
+        }
+      ]
+    },
+    {
+      "id": "graduation",
+      "title": "One graduate in a row of three",
+      "body": "Suppose you have permission to publish the middle graduate’s portrait but not the faces on either side. Keep the caps, gowns and background in the picture while you work on the faces.",
+      "steps": [
+        {
+          "title": "Before",
+          "body": "Find all three people in the original. Check where the middle graduate’s cheek meets a classmate’s hair. A single wide mask across the row would cover the person you want to show."
+        },
+        {
+          "title": "After",
+          "body": "Leave the middle face clear. Check each outer face separately, especially along the edges of the mosaic. If a square crosses onto the central face, adjust the mask rather than making all the blocks smaller."
+        }
+      ]
+    },
+    {
+      "id": "edges",
+      "title": "Where to add a mask by hand",
+      "body": "The scan runs in your browser. Treat the regions it finds as a starting point. Zoom in and sweep the picture from one side to the other, including the parts where nobody was posing.",
+      "items": [
+        {
+          "title": "Partial profiles",
+          "body": "Someone turning away may show just one eye, a nose and part of a jaw. Drag over the visible features and leave a margin beyond the cheek."
+        },
+        {
+          "title": "Reflections",
+          "body": "A glass door can show the face of someone whose back is toward the camera. Look behind the main group for another view of the same person."
+        },
+        {
+          "title": "People near the edge",
+          "body": "Check the far corners for faces cut off by the frame. A half face can still be recognizable to someone who knows the person."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Review the file you’ll post",
+      "body": "A small preview can make a fine mosaic look stronger than it is. Open the PNG for review to see the actual encoded picture without editing controls drawn over the faces.",
+      "steps": [
+        {
+          "title": "Inspect at 100%",
+          "body": "Revisit the person nearest the camera. Look for eyes outside the mask and recognizable features inside it. If you can still tell who it is, return to the editor, adjust coverage and open a fresh review."
+        },
+        {
+          "title": "Save a separate copy",
+          "body": "Download the finished file into a folder for sharing. Keep the original elsewhere so that a social app’s file picker doesn’t put two nearly identical thumbnails next to each other."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Try two block sizes on your photo",
+      "body": "Start with the face that takes up the most space."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a mosaic the same as a blur?",
+      "answer": "A mosaic replaces detail with blocks of color. Blur blends neighboring pixels into softer transitions. For an opaque cover instead, choose Solid mask in the [face editor](/)."
+    },
+    {
+      "question": "Can I guarantee anonymity by using the largest blocks?",
+      "answer": "No. A uniform, name tag, distinctive hairstyle or caption can identify someone without showing any facial detail. Crop or withhold the photo when those clues matter."
+    },
+    {
+      "question": "Do I need a subscription to download one picture?",
+      "answer": "No. You can edit and download a single full-size photo without signing in or adding a watermark."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Blur Face",
+        "url": "https://blurface.org/pixelate-face/",
+        "applicationCategory": "MultimediaApplication"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can someone still identify a player by their jersey?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A team name and shirt number can point to a single player on a public roster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which effect suits a wedding album?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A soft blur draws less attention to guests behind the couple."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I review an entire event together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use batch face blur if you need to track corrections across photos. That workflow applies blur rather than a mosaic and requires a verified subscription for ZIP export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

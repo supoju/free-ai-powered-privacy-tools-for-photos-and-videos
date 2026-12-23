@@ -1,11 +1,33 @@
 'use client';
 import {useEffect,useState} from 'react';
 
+let pending: Promise<Record<string,string>> | undefined;
+function activeOffers() {
+  return pending ??= fetch('/api/pay/status',{cache:'no-store',signal:AbortSignal.timeout(10000)})
+    .then(async response => {
+      if (!response.ok) return {};
+      const status = await response.json();
+      return status.keysBound === true && status.ready === true && ['live','test'].includes(status.mode)
+        ? status.products ?? {} : {};
+    }).catch(()=>({})).finally(()=>{pending=undefined});
+}
+
 export function Checkout({plan}:{plan:string}) {
-  const [ready,setReady]=useState<boolean|null>(null);
+  const [offers,setOffers]=useState<Record<string,string>>();
+  const [attempt,retry]=useState(0);
   useEffect(()=>{
-    fetch('/api/pay/status',{cache:'no-store'}).then(r=>r.json()).then(s=>setReady(s.keysBound===true && s.ready!==false && ['live','test'].includes(s.mode))).catch(()=>setReady(false));
-  },[]);
-  if(ready===false) return <p>Checkout is temporarily unavailable.</p>;
-  return <a className="ss-primary" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={plan} data-shipsite-checkout="true" data-product={plan} href={`/api/pay/checkout?plan=${plan}`} onClick={e=>{if(!ready)e.preventDefault()}}>Subscribe {plan.endsWith('-year')?'yearly':'monthly'}</a>;
+    let current=true;
+    activeOffers().then(products=>{if(current)setOffers(products)});
+    return ()=>{current=false};
+  },[attempt]);
+  const unavailable = offers !== undefined && !offers[plan];
+  return <>
+    <a href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout="" data-product={plan}
+      className="ss-primary" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={plan}
+      hidden={unavailable} aria-disabled={unavailable || undefined}
+      onClick={event=>{if(unavailable)event.preventDefault()}}>
+      Subscribe {plan.endsWith('-year')?'yearly':'monthly'}
+    </a>
+    {unavailable && <p role="status">Checkout is temporarily unavailable. <button type="button" className="underline" onClick={()=>retry(n=>n+1)}>Retry availability</button></p>}
+  </>;
 }

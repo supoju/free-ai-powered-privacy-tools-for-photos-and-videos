@@ -1,0 +1,136 @@
+{
+  "title": "Remove EXIF Data and Verify the Saved Photo | Blur Face",
+  "description": "Remove EXIF data from a JPEG for free. Inspect location, time and camera tags, then check the new PNG for remaining fields before sharing it.",
+  "h1": "Remove EXIF Data",
+  "heroText": "Choose a JPEG to remove EXIF data for free on your device. EXIF is information a camera can save alongside the picture, even when you see nothing but the photo itself.",
+  "ctas": [
+    {
+      "label": "Check my photo",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "Read the field guide",
+      "href": "#field-check",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "field-check",
+      "title": "What can a photo tell someone?",
+      "body": "A picture of a table for sale might give away the address where you took it. Choose the actual file you intend to send. Your browser reads three groups of fields locally, so you can check the original before making a copy.",
+      "items": [
+        {
+          "title": "Coordinates",
+          "body": "GPS looks for latitude and longitude. A pair of coordinates can point to a home even when you took the picture indoors and no street is visible."
+        },
+        {
+          "title": "Capture dates",
+          "body": "Capture time includes available original, creation and modification dates. More than one timestamp can appear when an editor saved a second version. These dates may not include a time zone."
+        },
+        {
+          "title": "Equipment",
+          "body": "Camera includes available manufacturer, model and lens information. These labels describe the equipment, not necessarily the owner. Not found means the reader found no matching value for that group."
+        }
+      ]
+    },
+    {
+      "id": "rescan",
+      "title": "Compare the original with the saved PNG",
+      "body": "Remove EXIF data creates a new image from the visible pixels. It leaves the source file alone. The second reading comes from the encoded PNG, so you can compare the two files without consulting a different app.",
+      "steps": [
+        {
+          "title": "Check the source",
+          "body": "Look down the Original column first. If you expected coordinates but see none, check whether you selected a messaging app’s copy rather than the camera file."
+        },
+        {
+          "title": "Make a new file",
+          "body": "Press Remove EXIF data and wait for the Saved PNG values. Compare GPS, capture time and camera separately. If the reader reports an error, retry rather than treating an incomplete check as a clean result."
+        },
+        {
+          "title": "Compare the fields",
+          "body": "Use Download PNG to save the checked file. Keep it in a separate folder from the original if the two thumbnails look alike. To verify a later edit, open that version here and read its Original values."
+        }
+      ]
+    },
+    {
+      "id": "orientation",
+      "title": "Why the picture can look unchanged",
+      "body": "The goal is to remove hidden records without covering any part of the scene. Compare the top and bottom of a portrait as well as the fields before you send it.",
+      "items": [
+        {
+          "title": "Rotation",
+          "body": "Some phones store a sideways image with instructions to rotate it. The browser draws the decoded view into the new file. Check that text still reads upright, especially on images from an older camera."
+        },
+        {
+          "title": "Framing",
+          "body": "A PNG can be larger than the original JPEG even without camera records. The formats compress a photograph differently, so a smaller file is not evidence that the location is gone."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "Check what’s still visible",
+      "body": "Removing metadata cannot hide a house number, a reflection or a map pin drawn into a screenshot. Review the picture as someone unfamiliar with the scene might see it.",
+      "steps": [
+        {
+          "title": "Visible details",
+          "body": "If a person is visible, open the [face editor](/) to cover them before the final field check. Consider cropping a distinctive landmark out of the picture."
+        },
+        {
+          "title": "File name",
+          "body": "Give the copy a neutral filename. Attach the PNG itself rather than sharing a gallery link that could also expose the original or other pictures from the same day."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Check another picture",
+      "body": "Choose a photo to inspect its fields."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Not found rule out every kind of metadata?",
+      "answer": "No. The comparison covers the listed location, date and equipment fields. It is not a complete inventory of custom tags, comments or records held by a photo service."
+    },
+    {
+      "question": "Why does my computer still show a date?",
+      "answer": "Your computer records when a file was created or downloaded on that device. That date belongs to the file system and can appear even when no capture date is embedded in the picture."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Remove EXIF Data | Blur Face",
+        "url": "https://blurface.org/remove-exif-data/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does my computer still show today’s date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your computer can record when you saved a file. That date belongs to the file on your computer and can differ from the day you took the picture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I replace my archive copy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the original separately if you organize a library by shooting details or need to document authorship. Use a separate copy for publication."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

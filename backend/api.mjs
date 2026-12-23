@@ -149,7 +149,7 @@ export async function api(request, env) {
         ? Response.redirect(url.origin + "/?auth=not_configured", 302)
         : fail("google_not_configured", 409);
     const plan = url.searchParams.get("plan");
-    const state = uid() + (plan && plan !== "free" && Object.hasOwn(plans, plan) ? "." + plan : "");
+    const state = uid() + (url.searchParams.get("return") === "portal" ? ".portal" : plan && plan !== "free" && Object.hasOwn(plans, plan) ? "." + plan : "");
     await sql(
       "INSERT INTO oauth_states VALUES(?,?)",
       state,
@@ -225,6 +225,7 @@ export async function api(request, env) {
       new Date(Date.now() + 604800000).toISOString(),
     ).run();
     const plan = state.split(".")[1];
+    if (plan === "portal") return redirect("/api/pay/portal", 302, token);
     return redirect(plan ? "/api/pay/checkout?plan=" + encodeURIComponent(plan) : "/", 302, token);
   }
   const digest = await hash(cookie("shipsite_session"));
@@ -266,8 +267,9 @@ export async function api(request, env) {
     tier = sub?.plan || "free",
     limits = plans[tier];
   if (p === "pay/plan") {
-    if (!user && !sub) return json({ plan: "free", tier: "free", limits: plans.free });
-    return json({ plans, limits, plan: tier, tier, active: !!sub });
+    const catalog=Object.fromEntries(Object.entries(plans).map(([id,limits])=>[id,{limits}]));
+    if (!user && !sub) return json({ plans:catalog, plan: "free", tier: "free", limits: plans.free });
+    return json({ plans:catalog, limits, plan: tier, tier, active: !!sub });
   }
   if (p === "batch/entitlement" && (!owner || (!user && !sub))) return json({ active:false, remaining:0, batch_limit:0 });
   if (!owner || (!user && (!sub || p === "auth/me"))) return fail("sign_in_required", 401);
@@ -378,7 +380,7 @@ export async function api(request, env) {
       ));
     }
     const [result] = await db.batch(statements);
-    const row = result.results[0];
+    const row = result.results[0] ?? await sql("SELECT * FROM batches WHERE id=? AND owner=? AND status=? AND charged=?",b.batch_id,owner,count?'complete':'released',count).first();
     if (!row) return fail("batch_expired", 409);
     return json({
       charged: count,

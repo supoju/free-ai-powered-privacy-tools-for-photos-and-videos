@@ -1,5 +1,5 @@
 export type Box = {x:number;y:number;w:number;h:number;on:boolean;score?:number};
-export type Options = {effect:string;shape:string;strength:number};
+export type Options = {block?:number;effect:string;shape:string;strength:number};
 export function activeMasks(boxes:Box[]):Box[]{
  return boxes.flatMap(b=>{
   if(!b.on || ![b.x,b.y,b.w,b.h].every(Number.isFinite))return [];
@@ -24,7 +24,7 @@ export function render(canvas:HTMLCanvasElement, image:ImageBitmap, boxes:Box[],
    ctx.fillStyle='#111820';ctx.fillRect(x,y,w,h);
   }else{
    const smooth=options.effect==='blur';
-   const factor=Math.max(2,Math.min(w,h)*options.strength/(smooth?480:820));
+   const factor=options.effect==="pixelate"&&options.block?options.block*canvas.width/image.width:Math.max(2,Math.min(w,h)*options.strength/(smooth?480:820));
    tile.width=Math.max(1,Math.round(w/factor));tile.height=Math.max(1,Math.round(h/factor));
    const part=tile.getContext('2d')!;
    part.imageSmoothingQuality='high';part.drawImage(canvas,x,y,w,h,0,0,tile.width,tile.height);

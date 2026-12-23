@@ -1,11 +1,11 @@
 {
   "name": "Blur Face",
   "short_name": "Blur Face",
-  "description": "Hide bystanders, keep the people you choose visible and check the actual photo before downloading it.",
+  "description": "Choose who stays visible, cover bystanders and check your edited photo before downloading a full-size PNG.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffd3df",
-  "theme_color": "#ffd3df",
+  "background_color": "#ffda43",
+  "theme_color": "#ffda43",
   "icons": [
     {
       "src": "/favicon.svg",
