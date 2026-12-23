@@ -1,5 +1,5 @@
 import { PlanFeatures } from "./PlanFeatures";
-import { Checkout } from "./Checkout";
+import { Checkout, Restore } from "./Checkout";
 import type { NativeRouteProps } from "./registry";
 import { Section, Points, Faq } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -20,6 +20,7 @@ export default function PricingPage({
           <a className="underline" href="/api/pay/portal" data-shipsite-billing-portal="true">
             {u.bfManage}
           </a>
+          {" · "}<Restore />
           {" · "}<a className="underline" href="/api/auth/google/start" data-shipsite-google-login="true" data-shipsite-restore-purchase="true">Sign in to restore purchase</a>
           <p id="subscription-help">If your subscription isn’t listed, sign in with the email you used at checkout or <a className="underline" href="/contact/">contact support</a>.</p>
         </Section>

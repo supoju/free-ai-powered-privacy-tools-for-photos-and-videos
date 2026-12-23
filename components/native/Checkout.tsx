@@ -1,6 +1,23 @@
 'use client';
 import {useEffect,useState} from 'react';
 
+import {track} from '@/lib/shipsite-events';
+import {uiStringsFor} from '@/lib/ui-strings';
+export function Restore(){
+ const u=uiStringsFor('en');
+ const [message,set]=useState('');
+ async function refresh(){
+  track('restore_start');set(u.bfRestoreChecking);
+  try{
+   const res=await fetch('/api/pay/plan',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+   if(!res.ok)throw Error();
+   const data=await res.json();
+   const active=data.active===true;
+   set(active?u.bfRestored:u.bfRestoreHelp);track('restore_result',{active});
+  }catch{set(u.bfRestoreError);track('restore_error')}
+ }
+ return <><button type="button" className="underline" disabled={message===u.bfRestoreChecking} onClick={refresh}>{u.bfRestore}</button> <span role="status">{message}</span></>
+}
 let pending: Promise<Record<string,string>> | undefined;
 function activeOffers() {
   return pending ??= fetch('/api/pay/status',{cache:'no-store',signal:AbortSignal.timeout(10000)})
@@ -29,7 +46,7 @@ export function Checkout({plan}:{plan:string}) {
     <a href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout="" data-product={plan}
       className="ss-primary" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={plan}
       hidden={unavailable} aria-disabled={unavailable || undefined}
-      onClick={event=>{if(unavailable)event.preventDefault()}}>
+      onClick={event=>{if(unavailable)event.preventDefault();else track('plan_selected',{plan})}}>
       Subscribe {plan.endsWith('-year')?'yearly':'monthly'}
     </a>
     {offers && unavailable && <p role="status">Checkout is temporarily unavailable. <button type="button" className="underline" onClick={()=>retry(n=>n+1)}>Retry availability</button></p>}

@@ -3,6 +3,7 @@ import { AccountArea } from "@/components/AccountArea";
 import { Header, Footer } from "../Layout";
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { hreflangAlternates } from "@/lib/site-config";
 import type { SiteConfig, Route } from "@/lib/site-config";
 export function SiteHeader({
   config,
@@ -45,8 +46,11 @@ export function SiteHeader({
   );
 }
 export function SiteFooter({ config }: { config: SiteConfig }) {
+  const path = usePathname();
+  const options = hreflangAlternates(path || "/").filter(item => item.hrefLang !== "x-default");
   return (
     <Footer smallprint={config.footerNote}>
+      {options.length > 1 && <div>{options.map(({href,hrefLang}) => <a key={hrefLang} href={href} hrefLang={hrefLang} lang={hrefLang}>{new Intl.DisplayNames([hrefLang], {type:"language"}).of(hrefLang)}</a>)}</div>}
       {config.footerGroups?.map((g) => (
         <div key={g.title}>
           <strong>{g.title}</strong>

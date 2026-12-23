@@ -1,0 +1,11 @@
+# Isolated model screen — not a release approval
+
+Build first. Copy dependencies.json to .cache/lab/package.json, run npm install --prefix .cache/lab --ignore-scripts, then node checks/lab/probe.mjs from root. Local Chromium, 1440 / 390 viewport, not phone silicon. One run including initialization, no accuracy or latency guarantee. Only YuNet ships; vendor files stay outside public.
+
+* Graduation photo: YuNet WASM 3 face proposals (840 / 839 ms), emoji PNG 948×1300, 1,240,392 bytes. MediaPipe Selfie Segmentation general model WebGL 1788 / 1933 ms, inverse background 1767 / 1773 ms. Explicit modelSelection 0 required; default aborted. Decoded foreground/background PNGs 857725 / 1291637 bytes. One combined mask, not individual people. Check hair, bystanders and low light against labeled masks before approval. Connected-color point selection (119 / 117 ms) is not semantic object detection; can leak across edges.
+* Controlled English card only: Tesseract sparse OCR 2 lines (637 / 617 ms), plate pattern 1 (450 / 452), screenshot pattern 2 (451 / 434). Pattern hits do not establish sensitive-field recall or road plate detection. Single generated QR located (67 / 67 ms), PNG 512×512. Test oblique, multiple and partially hidden codes before shipping.
+* Package manifests: @mediapipe/selfie_segmentation, tesseract.js and jsqr Apache-2.0, @tesseract.js-data/eng wrapper MIT. Commercial redistribution possible subject to license, notices, modification and attribution requirements; wrapper license alone does not clear weights. Hold pending upstream model provenance, device memory and recall review. No visitor media sent to inference services.
+249024 .cache/lab/node_modules/@mediapipe/selfie_segmentation/selfie_segmentation.tflite
+249792 .cache/lab/node_modules/@mediapipe/selfie_segmentation/selfie_segmentation_landscape.tflite
+2952873 .cache/lab/node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz
+Video prototype: 2 s zoom of graduation.jpg, Chromium 1440/390, 26 proposals in 8 sampled frames each. Watched to unlock and downloaded silent VP8 474×650, 41025/41026 bytes; last packet timestamps 1.765/1.789 s. Not frame accurate, no audio or tracking, not accepted. Do not publish.
