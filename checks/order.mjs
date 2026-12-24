@@ -16,6 +16,16 @@ for(const tier of ['pro','pro-year','studio','studio-year']){
  await call(path,cookie);assert.equal(count(),0);s.payment_status='paid';await call(path);assert.equal(count(),0);
  s.total_details.amount_discount=1;await call(path,cookie);assert.equal(count(),0);s.total_details.amount_discount=0;
  await call(path,cookie);await call(path,cookie);assert.equal(count(),1);assert.equal(sql("SELECT COUNT(*) n FROM shipsite_events WHERE name='purchase'").first().n,1);
+ // Exercise the same endpoint as Restore, including after a browser loses its cookie.
+ const plan=async session=>(await call('pay/plan',session)).json();
+ const guest=await plan('');
+ assert.deepEqual(Object.keys(guest).sort(),['limits','plan','plans','tier']);
+ assert.equal(guest.tier,'free');
+ assert.deepEqual(guest.limits,guest.plans.free.limits);
+ const purchased=await plan(cookie);
+ assert.equal(purchased.active,true);
+ assert.equal(purchased.tier,tier);
+ assert.deepEqual(purchased.limits,guest.plans[purchased.tier].limits);
  const batch=async(p,data)=>(await call("batch/"+p,cookie,data)).json();
  const request={request_id:crypto.randomUUID(),count:3};
  const auth=await batch("authorize",request);
@@ -36,6 +46,9 @@ for(const tier of ['pro','pro-year','studio','studio-year']){
   const token=crypto.randomUUID();
   const digest=(await import('node:crypto')).createHash('sha256').update(token).digest('hex');
   sql('INSERT INTO shipsite_sessions VALUES(?,?,?,?,?)',token,digest,token,match?s.customer_details.email:'other@example.org',new Date(Date.now()+3600000).toISOString()).run();
+  const lookup=await plan('shipsite_session='+token);
+  assert.equal(lookup.active,match);
+  assert.equal(lookup.tier,match?purchased.tier:'free');
   const restored=await (await call('batch/entitlement','shipsite_session='+token)).json();
   console.log('restore',match,restored.active,restored.used);
   assert.equal(restored.active,match);

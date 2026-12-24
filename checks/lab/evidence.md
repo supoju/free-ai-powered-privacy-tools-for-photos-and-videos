@@ -50,3 +50,8 @@ png 948 1300 1291637 changed R>12 157037
 png 948 1300 1346736 changed R>12 18125
 blocked requests 0
 ```
+
+### Point selection (private experiment, not cleared for redistribution)
+Before running probe.mjs with the lab dependencies, fetch https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite into `.cache/lab/node_modules/touch.tflite` (6,227,884 bytes, SHA256 e24338a717c1b7ad8d159666677ef400babb7f33b8ad60c4d96db4ecf694cd25). Do not package the file. Tasks Vision loads only on a Magic click. Keep flood fill as the cheaper deterministic option. On the graduation image, 1440/390 Chromium took 865/824 ms for the first Magic selection and saved 948×1300 PNGs with 367538 pixels changed by more than 12 red levels. This checks that the mask affects the export, not segmentation accuracy. Do not replace the production detector or add a second runtime to the public bundle. Confirm weight-specific licensing, mobile memory and edge accuracy before reconsidering.
+
+Video smoke: a 2 s zoom of the graduation photo exercised decode, per-frame detection, proof playback and VP8 download (472×648; last timestamps 2.042/2.026 s). Not a motion benchmark; frame gaps, audio loss and untested occlusion remain release blockers.

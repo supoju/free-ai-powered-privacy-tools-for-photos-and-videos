@@ -34,6 +34,21 @@ export type UiStrings = Record<UiStringKey, string>;
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {
+  es: {
+    bfBefore:'Antes: tres estudiantes miran a la cámara.', bfAfter:'Después: solo se ve con claridad la cara del centro.',
+    bfChoose:'Elegir foto', bfHint:'Suelta aquí un archivo JPEG, PNG o WebP. La foto se queda en tu dispositivo.',
+    bfInvalid:'Elige una foto válida en formato JPEG, PNG o WebP.', bfManual:'No se pudieron detectar las caras. Arrastra el cursor para cubrirlas.',
+    bfAdd:'Añadir máscara', bfUndo:'Deshacer', bfMore:'Más opciones', bfEffect:'Efecto', bfShape:'Forma', bfStrength:'Intensidad',
+    bfBlur:'Desenfocar', bfPixel:'Pixelar', bfSolid:'Color sólido', bfOval:'Óvalo', bfRect:'Rectángulo', bfExample:'Probar con una foto de graduación',
+    bfActual:'100%', bfApprove:'Aprobar PNG', bfCreate:'Revisar PNG', bfDownload:'Descargar PNG', bfZoom:'Ampliar', bfFit:'Ajustar foto',
+    bfEdit:'Editar máscaras', bfReset:'Reiniciar', bfProof:'PNG reabierto', bfScan:'Buscando caras', bfEncode:'Creando y abriendo el PNG…',
+    bfLoad:'Cargando el detector de caras…', bfFailure:'No se pudo crear el PNG. Cierra otras pestañas o prueba con una foto más pequeña.',
+    bfMask:'Alternar máscara', bfEmpty:'No se detectaron caras. Arrastra sobre una cara para cubrirla.',
+    bfHelp:'Toca una máscara para mostrar u ocultar una cara. Arrastra para cubrir las que falten.', bfPreview:'Foto con máscaras editables',
+    bfSkip:'Ir al contenido', bfPricing:'Precios', bfMenu:'Menú', bfCancel:'Cancelar', bfTitle:'Desenfocar caras en fotos', bfMasks:'Máscaras aplicadas',
+    bfReview:'Comprueba los bordes y el fondo antes de compartir.', bfFAQ:'Preguntas frecuentes', bfFaq:'Preguntas frecuentes', bfCredit:'Creado con ShipSite',
+    bfCompareSizes:'Comparar tamaños', bfBlock:'Tamaño del bloque (px)'
+  }
 };
 
 /** The strings of one language, the primary text filling any key it lacks. */
