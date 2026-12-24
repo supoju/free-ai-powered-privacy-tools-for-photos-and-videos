@@ -16,7 +16,7 @@ assert.equal(fs.existsSync(`dist${path}index.html`),expected,path);
 assert(!fs.existsSync('dist/batch-face-blur.html'),'Duplicate flat Batch export');
 if(expected){
  const html=fs.readFileSync(`dist${path}index.html`,'utf8');
- assert(/<input\b(?=[^>]*\bmultiple\b)(?=[^>]*data-tool-input="photos")[^>]*>/.test(html),'Missing multi-photo picker');
+ assert(/<input\b(?=[^>]*\bmultiple\b)(?=[^>]*data-tool-input="files")[^>]*>/.test(html),'Missing multi-photo picker');
 }
 if(production){
  const origin=new URL(process.env.NEXT_PUBLIC_SITE_URL);

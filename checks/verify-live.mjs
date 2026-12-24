@@ -91,17 +91,17 @@ try {
         await press('Erase');await c.click();await press('Undo');
       }else if(route==='blur-license-plate'){
         await press('Add plate');await press('Add plate');await l('[data-corner]').first().press('ArrowRight');check('plates',await l('[data-corner]').count()===8);
-      }else if(route==='pixelate-face'){
+      }else if(route==='pixel-face-blur'){
         await l('[data-tool-input=block]').fill('24');await press('Compare sizes');await shot('compare');await press('Compare sizes');
       }
-      await size();await run.click();if(['pixelate-face','batch-face-blur'].includes(route))await press('Approve PNG');
+      await size();await run.click();if(['pixel-face-blur','batch-face-blur'].includes(route))await press('Approve PNG');
       const link=l('a[download]');await link.waitFor({timeout:480000});await size();await shot(route);
       const [d]=await Promise.all([p.waitForEvent('download'),link.click()]);const b=await fs.readFile(await d.path()),out=await sharp(b).metadata();
       const ok=b.readUInt32BE(0)===0x89504e47&&out.width===original.width&&out.height===original.height&&!out.exif&&(await sharp(b).stats()).channels[0].stdev>5;
       downloads.push({name:route,ok,type:out.format,bytes:b.length});check(route,ok);
-      if(real)realInput.push({tool:'brush',fixtures:['photo-water-lilies'],ok,finished:true,seconds:(Date.now()-start)/1000,detail:`${out.width}x${out.height} PNG`});
+      if(real)realInput.push({tool:route==='remove-exif-data'?'exif':'brush',fixtures:['photo-water-lilies'],ok,finished:true,seconds:(Date.now()-start)/1000,detail:`${out.width}x${out.height} PNG`});
     }
-    if(engine==='chromium'&&!realInput.length&&process.env.SHIPSITE_FIXTURES){const src=process.env.SHIPSITE_FIXTURES;const m=JSON.parse(src.trim().startsWith("{")?src:await fs.readFile(src,"utf8"));await extra('blur-part-of-image',path.resolve(m.dir,m.fixtures['photo-water-lilies'].file),true)}
+    if(engine==='chromium'&&!realInput.length&&process.env.SHIPSITE_FIXTURES){const src=process.env.SHIPSITE_FIXTURES;const m=JSON.parse(src.trim().startsWith("{")?src:await fs.readFile(src,"utf8"));for(const task of ['blur-part-of-image','remove-exif-data'])await extra(task,path.resolve(m.dir,m.fixtures['photo-water-lilies'].file),true)}
     await p.goto(base);
     await p.waitForTimeout(600);
     await shot("home");
@@ -152,7 +152,7 @@ try {
     await l("select").first().selectOption("solid");
     await press("More options");
     await l("[data-tool-run]").click();
-    await press("Approve PNG");
+    await l(".viewport img").waitFor();
     await l("a[download]").waitFor();
     await fit("a[download]");
     await shot("proof");
@@ -186,7 +186,7 @@ try {
     await press("Start over");
     await l("input[type=file]").first().waitFor({ state: "attached" });
     await p.waitForTimeout(1500);
-    for(const route of ["blur-part-of-image","blur-license-plate","remove-exif-data","pixelate-face","batch-face-blur"])await extra(route,file);
+    for(const route of ["blur-part-of-image","blur-license-plate","remove-exif-data","pixel-face-blur","batch-face-blur"])await extra(route,file);
     for (const route of [
       "pricing",
       "about",

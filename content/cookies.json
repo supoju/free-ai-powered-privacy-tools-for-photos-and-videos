@@ -1,24 +1,25 @@
 {
-  "title": "Cookie Policy | Blur Face",
-  "description": "Learn how browser cookies relate to sign-in and what clearing site data means for your photos and subscription.",
-  "h1": "Cookie policy",
-  "heroText": "Cookies are small pieces of data your browser keeps for a site. They can help Blur Face recognize a signed-in session between visits to different pages.",
+  "title": "Cookie Policy — Blur Face",
+  "description": "Cookie Policy for Blur Face: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Blur Face. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "manage",
-      "title": "Clear site data",
-      "body": "Save any finished edits first. In your browser’s privacy settings, find blurface.org under site data and delete its entries."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "effects",
-      "title": "What changes afterward",
-      "body": "You may need to [sign in again](/login/) to use your plan, and downloaded photos remain on the device. To stop billing, follow the [cancellation instructions](/refunds/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy | Blur Face"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-24"
   }
 }

@@ -7,8 +7,15 @@ import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "@/lib/ui-strings";
 import { activeMasks, render, reopen, type Box, type Options } from "./photo";
 export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
- const [sizes,showSizes]=useState(false);
- const defaults = { block:mode==="mosaic"?16:undefined, strength: 75, effect: mode==="mosaic"?"pixelate":"blur", shape: "oval" };
+ const [sizes,showSizes]=useState<number[] | null>(null);
+ const [subject,setSubject]=useState("");
+ useEffect(()=>{
+   if(mode!=="mosaic") return;
+   function sync(){setSubject(location.hash.slice(1))}
+   sync();window.addEventListener("hashchange",sync);
+   return ()=>window.removeEventListener("hashchange",sync);
+ },[mode]);
+ const defaults = { block:mode==="mosaic"?(subject==="portrait"?32:16):undefined, strength: 75, effect: mode==="mosaic"?"pixelate":"blur", shape: "oval" };
 
   const [format,setFormat]=useState('png');
   const ext=format==='jpeg'?'jpg':format;
@@ -289,7 +296,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
   return (
     <div
       data-shipsite-manual-tasks="true"
-      data-capability={mode}
+      data-capability={mode==="mosaic"?"pixel":mode}
       data-operation="tool-spec"
       data-state={state}
       data-error={message ? "photo" : undefined}
@@ -312,17 +319,17 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
             <Dropzone over={over} className={over ? "drag-over" : ""}>
               <svg width="162" height="78" viewBox="0 0 162 78" aria-hidden="true"><defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="#004f4b"/></pattern></defs><g fill="url(#dots)"><circle cx="32" cy="39" r="30"/><circle cx="130" cy="39" r="30"/></g><circle cx="81" cy="39" r="36" fill="#ffda43" stroke="white" strokeWidth="4"/><path d="M72 31v5m18-5v5M71 46q10 13 20 0" fill="none" stroke="#172e31" strokeWidth="4" strokeLinecap="round"/></svg>
               <label className="ss-file ss-primary">
-                {u.bfChoose}
+                {subject==="portrait"?u.bfPortraitPick:subject==="group"?u.bfGroupPick:u.bfChoose}
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  data-tool-input={mode==="batch"?"photos":"photo"} multiple={mode!=="mosaic"}
+                  data-tool-input="files" multiple={mode!=="mosaic"}
                   onChange={(e) => load(e.target.files)}
                 />
               </label>
               <p>{u.bfHint}</p>
             </Dropzone>
-            <button data-example="graduates" onClick={async () => {
+            <button data-shipsite-sample="" data-sample="" data-example="graduates" onClick={async () => {
               const ticket = invalidate();
               setBusy(u.bfLoad);
               try {
@@ -340,7 +347,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                 ] : undefined;
                 if (ticket === job.current) await load(dt.files, cached);
               } catch { if(ticket === job.current) { setBusy(""); setMessage("Could not load the example. Check your connection and try again."); } }
-            }}>{u.bfExample} · Quick example with preset masks</button>
+            }}>{u.bfExample}</button>
           </div>
         )}
         {image && (
@@ -433,17 +440,17 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                     </button>
                     <button
                       className="ss-secondary"
-                      onClick={()=>{results.current.delete(index);invalidate()}}
+                      data-edit="" onClick={()=>{results.current.delete(index);invalidate()}}
                     >
                       {u.bfEdit}
                     </button>
-                    {approved!==proof ? <button className="ss-primary" onClick={async()=>{try{
+                    {(mode!=="faces" || queue.length>0) && approved!==proof ? <button data-confirm="" data-approve="" className="ss-primary" onClick={async()=>{try{
                       if(queue.length){const ticket=job.current;const blob=await (await fetch(proof)).blob();if(ticket!==job.current)return; results.current.set(index,blob)}
                       setApproved(proof)
                     }catch{setMessage(u.bfPackError)}}}>{u.bfApprove}</button> : <a
                       className="ss-primary"
                       href={proof}
-                      data-shipsite-export={ext}
+                      data-download="" data-shipsite-export={ext}
                       download={`blur-face.${ext}`}
                     >
                       {label(u.bfDownload)}
@@ -499,9 +506,9 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                       {u.bfUndo}
                     </button>
                     {mode==="mosaic"&&<div className="mosaicSizes">
-                      <label>{u.bfBlock}<input type="number" data-tool-input="block" min={2} max={256} value={opt.block??''} onChange={e=>configure({...opt,block:e.target.value?Math.min(256,+e.target.value):undefined})} onBlur={()=>configure({...opt,block:Math.max(2,opt.block||16)})}/></label>
-                      <button aria-expanded={sizes} onClick={()=>showSizes(!sizes)}>{u.bfCompareSizes}</button>
-                      {sizes&&image&&[opt.block||16,(opt.block||16)>128?Math.floor((opt.block||16)/2):2*(opt.block||16)].map(n=><button key={n} aria-pressed={opt.block===n} onClick={()=>configure({...opt,block:n})}><canvas style={{width:'100%',maxWidth:180}} ref={c=>{if(c)render(c,image,boxes,{...opt,block:n},480)}}/>{n} px</button>)}
+                      <label>{u.bfBlock}<input type="number" id="block" data-tool-input="block" min={2} max={256} value={opt.block??''} onChange={e=>{showSizes(null);configure({...opt,block:e.target.value?Math.min(256,Math.round(+e.target.value)):undefined})}} onBlur={()=>configure({...opt,block:Math.max(2,opt.block||16)})}/></label>
+                      <button aria-expanded={!!sizes} onClick={()=>{const n=Math.max(2,opt.block||16);showSizes(sizes?null:[n,n>128?Math.floor(n/2):2*n])}}>{u.bfCompareSizes}</button>
+                      {sizes&&image&&sizes.map(n=><button key={n} aria-pressed={opt.block===n} onClick={()=>configure({...opt,block:n})}><canvas style={{width:'100%',maxWidth:180}} ref={c=>{if(c)render(c,image,boxes,{...opt,block:n},480)}}/>{n} px</button>)}
                     </div>}
                     <details>
                       <summary>{u.bfMore}</summary>
@@ -565,7 +572,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                       <button className="quiet" onClick={() => create(true)}>Create unmasked {ext.toUpperCase()}</button>
                     </div>
                   ) : (
-                    <PrimaryAction data-tool-run="" onClick={() => create()}>
+                    <PrimaryAction data-review="" data-tool-run="" onClick={() => create()}>
                       {label(u.bfCreate)}
                     </PrimaryAction>
                   )}

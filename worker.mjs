@@ -215,6 +215,15 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     if(new URL(request.url).pathname.startsWith("/api/")) return api(request,env);
+    const legacy = new URL(request.url);
+    if (['/pixelate-face/','/pixelated-faces/','/pixelated-man-face/'].includes(legacy.pathname) && ['GET','HEAD'].includes(request.method)) {
+      const subject = legacy.pathname === '/pixelated-faces/' ? '#group' : legacy.pathname === '/pixelated-man-face/' ? '#portrait' : '';
+      legacy.pathname = '/pixel-face-blur/';
+      const target = await env.ASSETS.fetch(new Request(legacy, {method:'HEAD'}));
+      if (target.status === 200) return new Response(null, {status:301,headers:{Location:legacy.href+subject,
+        'Strict-Transport-Security':'max-age=31536000','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY',
+        ...(env.SHIPSITE_ENVIRONMENT === 'production' ? {} : {'X-Robots-Tag':'noindex, nofollow'})}});
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

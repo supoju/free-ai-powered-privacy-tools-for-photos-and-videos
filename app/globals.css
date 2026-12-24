@@ -75,3 +75,17 @@ html body{background:#ffda43;color:#172e31;font-family:'Public Sans Variable',sa
 .mosaicSizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px}.mosaicSizes input{width:100%;border:2px solid currentColor;min-height:44px;padding:6px;border-radius:8px}.mosaicSizes button[aria-pressed=true]{outline:3px solid var(--accent)}
 
 html .ss-header,html .ss-footer,html .ss-tool{font-family:'Public Sans Variable',sans-serif}.ss-header .brand,html main :is(h1,h2,h3){font-family:'Albert Sans Variable',sans-serif;font-weight:850;letter-spacing:-.036em}.ss-header .brand{gap:6px}.ss-header a[aria-current=page]{text-decoration:underline;text-underline-offset:5px}.ss-tool .ss-drop svg{width:162px;height:78px}.ss-tool .ss-drop .ss-file{min-width:min(100%,280px)}@media(max-width:600px){.ss-tool .ss-drop svg{order:2}}
+
+/* Matching proof prints at the same scale */
+.mosaicSizes { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.65rem;width:100%;font-variant-numeric:tabular-nums }
+.mosaicSizes label {display:grid;gap:.35rem;text-align:left}
+.mosaicSizes input {width:100%;min-width:0;min-height:44px;padding:.5rem .75rem;background:white;color:#172e31;border:2px solid #416565;border-radius:8px}
+.mosaicSizes input:hover {border-color:#002925}
+.mosaicSizes button[aria-pressed] {display:grid;justify-items:center;gap:.4rem;padding:.5rem;min-width:0}
+.mosaicSizes button[aria-pressed=true] {background:#004f4b;color:white}
+.mosaicSizes canvas {height:auto;border-radius:4px}
+.samplePrints figure {margin:0;min-width:0;flex:1}
+.samplePrints img {width:100%;aspect-ratio: 5/3;object-fit:cover;object-position:50% 10%;height:auto;border-radius:12px}
+.samplePrints figcaption {font-weight:650;color:#004f4b}
+
+.drawDrop .drawSample{background:none;color:#004f4b;text-decoration:underline;min-height:44px;cursor:pointer}.drawDrop .drawSample:hover{color:#001b18}

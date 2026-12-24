@@ -29,16 +29,17 @@ export default function HomePage({
 export function ToolSection({s,c,mode,u}:{s:NativeRouteProps['content']['sections'][number],c:NativeRouteProps['content'],mode:string,u:ReturnType<typeof uiStringsFor>}){return (
           s.id === "start" || s.id === "return" ? (
             <Fragment key={s.id}>
-              {c.faq?.length ? <Section title={u.bfFaq}><Faq items={c.faq} /></Section> : null}
-              <Section title={s.title} lead={s.body} id={s.id}>
-                <div className="ss-action"><a className="ss-primary" href={mode==="faces"?"#editor":"#tool"}>{c.ctas[0].label}</a></div>
+              {c.faq?.length && !c.sections.some(section=>["faq","questions"].includes(section.id)) ? <Section title={u.bfFaq}><Faq items={c.faq} /></Section> : null}
+              <Section title={s.title} lead={s.body.startsWith("[") ? undefined : s.body} id={s.id}>
+                <div className="ss-action"><a className="ss-primary" href="#editor">{s.body.match(/^\[([^\]]+)\]/)?.[1] ?? c.ctas[0]?.label ?? c.h1}</a></div>
               </Section>
             </Fragment>
           ) : (
             <Section key={s.id} id={s.id === 'editor' ? 'instructions' : s.id} title={s.title}>
               <p>{inline(s.body)}</p>
-              {(s.id === 'example' || s.id === 'corrections') && <>
-              <div className="ss-repel" data-nowrap>
+              {c.faq?.length && ["questions","faq"].includes(s.id) ? <Faq items={c.faq}/> : null}
+              {(s.id === 'graduation' || s.id === 'corrections') && <>
+              <div className="ss-repel samplePrints" data-shipsite-sample="" data-nowrap>
                 {['graduation.jpg','graduation-blurred.png'].map((name,index)=><figure key={name} className="ss-flow">
                   <img src={'/images/'+name} width={948} height={1300} loading="lazy" alt={index ? u.bfAfter : u.bfBefore}/>
                   <figcaption>{index ? u.bfAfter : u.bfBefore}</figcaption>

@@ -8,6 +8,14 @@
     "releasedAt": ""
   },
   {
+    "path": "/pixel-face-blur/",
+    "state": "review",
+    "candidate": "2027-01-06T10:00:00+08:00",
+    "acceptedCommit": "",
+    "approvedCommit": "",
+    "releasedAt": ""
+  },
+  {
     "path": "/pixelate-face/",
     "state": "review",
     "candidate": "2027-01-06T10:00:00+08:00",
