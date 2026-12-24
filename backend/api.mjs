@@ -245,7 +245,8 @@ export async function api(request, env) {
   let owner = user?.user_sub || guest;
   if (user?.user_email) {
     const restored = await sql(`SELECT o.owner FROM billing_guest_identity g
-      JOIN billing_orders o ON o.id=g.order_id JOIN subscriptions s ON s.user_sub=o.owner
+      JOIN billing_orders o ON o.id=g.order_id
+      JOIN subscriptions s ON s.billing_order_id=o.id AND s.user_sub=o.owner
       WHERE g.email_hash=? AND o.state='active' AND o.project=? AND o.mode=? AND s.expires>?
         AND o.owner LIKE 'guest:%' AND o.subscription IS NOT NULL AND s.plan=o.tier
       AND NOT EXISTS (SELECT 1 FROM subscriptions WHERE user_sub=? AND expires>?)

@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 
 import {track} from '@/lib/shipsite-events';
+import {refreshAccount} from '@/components/AccountArea';
 import {uiStringsFor} from '@/lib/ui-strings';
 export function Restore(){
  const u=uiStringsFor('en');
@@ -13,6 +14,7 @@ export function Restore(){
    if(!res.ok)throw Error();
    const data=await res.json();
    const active=data.active===true;
+   if(active) void refreshAccount();
    set(active?u.bfRestored:u.bfRestoreHelp);track('restore_result',{active});
   }catch{set(u.bfRestoreError);track('restore_error')}
  }
