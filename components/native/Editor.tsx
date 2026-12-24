@@ -257,7 +257,10 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
       setConfirmClear(true);
       return;
     }
-    const token = invalidate();
+    // The editor already invalidates the proof when its inputs change. An
+    // encoding attempt is not an edit and must not clear an existing result.
+    const token = mode === "mosaic" ? ++job.current : invalidate();
+    setConfirmClear(false);
     setBusy(label(u.bfEncode));
     setProgress(0);
     setMessage("");
@@ -265,12 +268,17 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
       await new Promise((resolve) => setTimeout(resolve, 45));
       if (token !== job.current) return;
       const output = document.createElement("canvas");
-      render(output, image, boxes, opt);
-      setProgress(0.5);
-      const png = await new Promise<Blob>((yes, no) =>
-        output.toBlob((b) => (b?.type === `image/${format}` ? yes(b) : no()), `image/${format}`,0.94),
-      );
-      output.width = 1;
+      const png = await (async () => {
+        try {
+          render(output, image, boxes, opt);
+          setProgress(0.5);
+          return await new Promise<Blob>((yes, no) =>
+            output.toBlob((b) => (b?.type === `image/${format}` ? yes(b) : no()), `image/${format}`,0.94),
+          );
+        } finally {
+          output.width = output.height = 0;
+        }
+      })();
       const url = await reopen(png, image);
       if (token !== job.current) {
         URL.revokeObjectURL(url);
