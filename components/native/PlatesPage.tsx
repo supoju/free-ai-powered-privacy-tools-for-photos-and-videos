@@ -1,29 +1,25 @@
-import {ToolSection} from "./HomePage";
-import { Fragment } from "react";
 import type { NativeRouteProps } from "./registry";
-import { HeroTool, Section, Points, Faq, inline } from "../Layout";
+import { Section, Faq, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
-import {Draw} from "./Draw";
-import Editor from "./Editor";
-export default function PlatesPage({
-  content: c,
-  config,
-  route,
-}: NativeRouteProps) {
-  const u = uiStringsFor(config.language);
-  const mode:string="plates";
+
+export default function PlatesPage({ content: c, config, route }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} route={route} />
-      <main id="main">
-        <HeroTool title={c.h1} intro={c.heroText}>
-          <div id="tool">{mode==="brush"||mode==="plates"||mode==="exif"?<Draw mode={mode} u={u} title={c.h1}/>:<Editor mode={mode} u={u} />}</div>
-        </HeroTool>
-        {c.sections.map((s) => <ToolSection key={s.id} s={s} c={c} mode={mode} u={u}/>)}
+      <main id="main" className="bf-adjacent-guide">
+        <Section className="bf-reading-intro bf-adjacent-intro bf-plate-intro" level={1} title={c.h1} lead={inline(c.heroText)}>
+          {c.ctas.map(action => <a key={action.href} className="ss-primary" href={action.href}>{action.label}</a>)}
+        </Section>
+        <div className="bf-plate-walkthrough">
+          {c.sections.map(s => (
+            <Section key={s.id} id={s.id} title={s.title} className="bf-reading-section bf-adjacent-section">
+              <p>{inline(s.body)}</p>
+            </Section>
+          ))}
+        </div>
+        {c.faq?.length ? <Faq items={c.faq} /> : null}
       </main>
       <SiteFooter config={config} />
     </>
   );
 }
-

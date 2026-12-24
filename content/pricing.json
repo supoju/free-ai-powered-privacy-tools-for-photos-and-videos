@@ -1,94 +1,78 @@
 {
-  "title": "Blur Face Pricing | Batch Photo Plans",
-  "description": "Compare Blur Face pricing for Pro and Studio by monthly photo allowance, batch size and billing period.",
-  "h1": "Blur Face Pricing",
-  "heroText": "Choose a batch plan to review event photos together and download approved pictures in one ZIP.",
+  "title": "Blur Face Pricing: Free, Pro and Studio",
+  "description": "Compare Blur Face pricing for single-photo editing and batch exports. See monthly photo allowances, batch sizes and annual rates.",
+  "h1": "Blur Face pricing",
+  "heroText": "Choose Free for occasional edits, Pro for regular sets, or Studio for larger photo collections.",
   "ctas": [
     {
-      "label": "Choose Pro monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly",
-      "provider": "stripe"
+      "label": "Edit one photo free",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Monthly or yearly",
-      "body": "Subscription verified before batch export.",
+      "title": "Choose a plan",
+      "body": "Start with the number of photos you need to review in one sitting.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. [Edit one photo at a time](/) and download a full-size PNG."
+          "body": "$0 · Edit one photo without signing in · Review suggestions and add covers by hand · Save a full-size PNG without a watermark"
         },
         {
           "title": "Pro",
-          "body": "$10 a month. Review individual photos, correct masks and retry failures. Full-size PNGs. 500 photos per month, 50 photos per batch."
+          "body": "$10 a month · Review and adjust each photo, then save one ZIP · 500 photos per month · Up to 50 per batch"
         },
         {
-          "title": "Pro (yearly)",
-          "body": "$7 a month, billed $84 yearly. Save 30%. Individual review, mask corrections and retries. Full-size PNGs. 500 photos per month, 50 photos per batch."
+          "title": "Pro",
+          "body": "$7/month equivalent, billed $84 yearly · Save 30% against monthly billing · Review and export batches as ZIP · 500 photos per month · Up to 50 per batch"
         },
         {
           "title": "Studio",
-          "body": "$30 a month. Review individual photos, correct masks and retry failures. Full-size PNGs. 2000 photos per month, 200 photos per batch."
+          "body": "$30 a month · Package larger photo sets in one ZIP · 2,000 photos per month · Up to 200 per batch"
         },
         {
-          "title": "Studio (yearly)",
-          "body": "$23 a month, billed $276 yearly. Save 23%. Individual review, mask corrections and retries. Full-size PNGs. 2000 photos per month, 200 photos per batch."
+          "title": "Studio",
+          "body": "$23/month equivalent, billed $276 yearly · Save 23% against monthly billing · Review and export larger sets as ZIP · 2,000 photos per month · Up to 200 per batch"
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare capacity",
-      "body": "Match your largest shoot to the batch size and your full calendar to the monthly allowance.",
+      "title": "Compare plans",
+      "body": "[Photo processing stays on your device](/privacy/) on every plan. Paid plans change how many photos you can handle together, not how faces are detected.",
       "table": {
-        "caption": "Photo limits",
+        "caption": "Plan differences",
         "columns": [
-          "Limit",
+          "Feature",
+          "Free",
           "Pro",
           "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Photos per batch",
-              "50",
-              "200"
+              "Export delivery",
+              "Individual PNG",
+              "Batch export ZIP",
+              "Batch export ZIP"
             ]
           },
           {
             "cells": [
-              "Photos per month",
-              "500",
-              "2000"
+              "Monthly photo allowance",
+              "Single-photo editing",
+              "500 photos",
+              "2,000 photos"
+            ]
+          },
+          {
+            "cells": [
+              "Photos per batch",
+              "No batch editing",
+              "50",
+              "200"
             ]
           }
         ]
@@ -97,25 +81,21 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Annual savings compare one yearly payment with twelve monthly payments for the same plan."
+      "body": "Check your renewal date in your billing account before changing how often you pay."
     }
   ],
   "faq": [
     {
-      "question": "When will I be charged?",
-      "answer": "You pay today and renew at the listed rate each month or year until you cancel."
+      "question": "Does paying yearly change my monthly photo allowance?",
+      "answer": "No. Your allowance is monthly even when you pay for a full year."
     },
     {
-      "question": "Does annual billing pool my allowance?",
-      "answer": "No. Your allowance resets monthly even when you pay for a year."
+      "question": "How do I stop a renewal?",
+      "answer": "Follow the [cancellation instructions](/refund/) before your next renewal."
     },
     {
-      "question": "How do I stop renewal?",
-      "answer": "Follow the [cancellation instructions](/refunds/) to stop the next charge. Access continues through the paid period."
-    },
-    {
-      "question": "How do I request a refund?",
-      "answer": "Check the [refund policy](/refund/) and [contact support](/contact/) with your purchase date and receipt reference."
+      "question": "Does cancelling also request a refund?",
+      "answer": "No. If you want to ask about a charge already made, follow the [refund policy](/refund/)."
     }
   ],
   "schema": {
@@ -143,10 +123,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When will I be charged?",
+            "name": "Does paying yearly change my monthly photo allowance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You pay today and renew at the listed rate each month or year until you cancel."
+              "text": "No. The billing period changes when you pay, not how many photos your plan includes each month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop a renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Follow the cancellation instructions before your next renewal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cancelling also request a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cancellation and refund requests are separate. See the refund policy for what to include when asking about a charge."
             }
           }
         ]

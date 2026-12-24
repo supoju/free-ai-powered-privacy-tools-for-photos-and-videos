@@ -1,0 +1,23 @@
+{
+  "title": "Pixelate a Face | Blur Face",
+  "description": "Pixelate faces in a photo on your device, adjust the block size, and review the exported PNG before sharing.",
+  "h1": "Pixelate a Face",
+  "heroText": "Add a photo, check which faces the editor found, and adjust the pixel blocks before exporting a PNG.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "single-photo-option",
+      "title": "Cover a face instead",
+      "body": "If you only need to hide the face and do not need a mosaic, use the [free photo editor](/)."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

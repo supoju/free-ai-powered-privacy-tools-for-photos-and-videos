@@ -1,0 +1,36 @@
+{
+  "title": "Blur a License Plate in a Photo | Blur Face",
+  "description": "Learn how to cover a license plate in a photo and check for readable characters before you post it.",
+  "h1": "Blur a License Plate in a Photo",
+  "heroText": "For a listing or street photo, you can cover a plate by hand in the photo editor. There is no dedicated plate detector or four-corner plate adjustment.",
+  "ctas": [
+    {
+      "label": "Cover a plate by hand",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cover",
+      "title": "Cover every corner",
+      "body": "Open the listing or street photo and drag a manual cover over the plate. For a plate shot at an angle, extend the cover past the far corners too. Check the gaps around the plate frame before exporting."
+    },
+    {
+      "id": "review",
+      "title": "Read the saved PNG",
+      "body": "Open the downloaded PNG and zoom in along the edges of the cover. If any character is still readable, return to the editor, enlarge the cover and export again. Check the replacement before posting; a small thumbnail can hide a gap that appears at full size."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I check reflections too?",
+      "answer": "Yes. A mirror, window or glossy panel can show the same plate elsewhere in the frame. Cover that view separately if it’s readable."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://blurface.org/blur-license-plate/"
+  }
+}

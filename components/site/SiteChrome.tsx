@@ -22,6 +22,7 @@ export function SiteHeader({
         {u.bfSkip}
       </a>
       <Header
+        className="bf-header"
         brand={
           <a className="brand" href="/">
             {config.brandLogo && (
@@ -40,6 +41,10 @@ export function SiteHeader({
           </a>
         ))}
         actions={<AccountArea labels={{upgrade:u.bfPricing}} />}
+        group={config.footerGroups?.[1]?.links.length ? {
+          label: config.footerGroups[1].title,
+          links: config.footerGroups[1].links.map(l => <a key={l.href} href={l.href} aria-current={path?.replace(/\/$/, "") === l.href.replace(/\/$/, "") ? "page" : undefined}>{l.label}</a>),
+        } : undefined}
         menuLabel={u.bfMenu}
       />
     </>
@@ -49,7 +54,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   const path = usePathname();
   const options = hreflangAlternates(path || "/").filter(item => item.hrefLang !== "x-default");
   return (
-    <Footer smallprint={config.footerNote}>
+    <Footer className="bf-footer" smallprint={config.footerNote}>
       {options.length > 1 && <div>{options.map(({href,hrefLang}) => <a key={hrefLang} href={href} hrefLang={hrefLang} lang={hrefLang}>{new Intl.DisplayNames([hrefLang], {type:"language"}).of(hrefLang)}</a>)}</div>}
       {config.footerGroups?.map((g) => (
         <div key={g.title}>

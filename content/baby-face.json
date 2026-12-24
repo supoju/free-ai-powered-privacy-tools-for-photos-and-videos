@@ -1,0 +1,28 @@
+{
+  "title": "AI Baby Face Generator | Blur Face",
+  "description": "Blur Face does not generate baby portraits or predict a child's appearance. Edit an existing photo instead.",
+  "h1": "AI Baby Face Generator",
+  "heroText": "This address does not offer a generator or predict what a child will look like.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "existing-photos",
+      "title": "Edit a photo you have",
+      "body": "If you want to share a family photo without showing a child's face, use the [free photo face editor](/). You do not need a second portrait for that task."
+    },
+    {
+      "id": "family-sharing",
+      "title": "Review the whole frame",
+      "body": "Before posting a family photo, check for identifying details on school uniforms, badges and signs. The [group photo privacy checklist](/guides/check-group-photos/) gives you a starting point."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

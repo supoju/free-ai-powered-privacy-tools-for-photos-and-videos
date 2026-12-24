@@ -6,12 +6,13 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
-import FamilyPhotoGuide from "./FamilyPhotoGuide";
+import BabyFacePage from "./BabyFacePage";
 import BatchPage from "./BatchPage";
 import PlatesPage from "./PlatesPage";
 import BrushPage from "./BrushPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import FamilyPhotoGuide from "./FamilyPhotoGuide";
 import LoginPage from "./LoginPage";
 import MosaicPage from "./MosaicPage";
 import PricingPage from "./PricingPage";
@@ -34,7 +35,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
-  "/ai-baby-face-generator/": FamilyPhotoGuide,
+  "/ai-baby-face-generator/": BabyFacePage,
   "/batch-face-blur/": BatchPage,
   "/blur-license-plate/": PlatesPage,
   "/blur-part-of-image/": BrushPage,

@@ -1,24 +1,28 @@
 {
-  "title": "Pixel Face Blur | Blur Face",
-  "description": "Use pixel face blur to cover faces with square blocks and check the exported photo before downloading.",
-  "h1": "Pixel Face Blur",
-  "heroText": "[Pixel face blur](/pixel-face-blur/) starts with square blocks. Adjust their size on your device until facial features are hard to distinguish.",
+  "title": "Pixelate a Face | Blur Face",
+  "description": "Open the face pixelation editor to add a mosaic, or choose the free photo editor for a solid cover.",
+  "h1": "Pixelate a Face",
+  "heroText": "Use the [face pixelation editor](/pixel-face-blur/) to place a mosaic over faces in a photo. A solid cover gives a different result.",
   "ctas": [],
   "sections": [
     {
-      "id": "faces",
-      "title": "Choose who stays visible",
-      "body": "Keep a friend clear by revealing their face. Draw a mask over any profile that face detection missed."
+      "id": "alternative",
+      "title": "When a solid cover works",
+      "body": "If the goal is to hide a face rather than give the photo a mosaic look, use the [free photo editor](/). Open a JPEG, PNG or WebP, adjust the cover until it fully conceals the face, and open the exported PNG to review it before sharing."
     },
     {
-      "id": "file",
-      "title": "Compare before and after",
-      "body": "The editor reopens the full-size PNG or JPEG so you can compare it with the original and confirm the result before download. Editing cancels the old download link, not copies already saved."
+      "id": "context",
+      "title": "Check what the cover leaves visible",
+      "body": "Look at the photo at its intended sharing size. A jacket, name badge or the location in the background may still identify someone even when their face is hidden. If you specifically need visible pixel blocks, a solid cover will not give you that effect."
+    },
+    {
+      "id": "ownership",
+      "title": "Use a photo you can share",
+      "body": "Use a photo you have permission to edit and publish. Keep the original private and share only the copy you have reviewed."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Pixel Face Blur"
+    "@type": "WebPage"
   }
 }

@@ -1,0 +1,46 @@
+{
+  "title": "Remove EXIF Data: Check Your Export | Blur Face",
+  "description": "Find out what to verify when you remove EXIF data before sharing a photo.",
+  "h1": "Remove EXIF Data From a Photo",
+  "heroText": "Need to remove EXIF data? To share a copy without the source location data, use the photo editor’s PNG export. This page does not offer standalone metadata removal or inspection.",
+  "ctas": [
+    {
+      "label": "Create a sharing copy",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "scope",
+      "title": "Choose the right file",
+      "body": "Use the editor’s PNG when a recipient only needs a shareable image. If a submission requires JPEG or the removal of specific camera fields, use a workflow that meets those requirements and inspect its output before sending."
+    },
+    {
+      "id": "verify",
+      "title": "Check both files",
+      "body": "Use a metadata viewer you trust. Inspect the downloaded PNG rather than the editor preview.",
+      "steps": [
+        {
+          "title": "Check the original",
+          "body": "Open a photo that shows GPS coordinates or a location map in your viewer. Save the PNG under a different name so you won’t accidentally send the original."
+        },
+        {
+          "title": "Check the PNG",
+          "body": "Open it in the same viewer. The GPS fields that appeared in the original should not appear in this copy. If the viewer cannot display details for PNG files, follow the [photo location checklist](/guides/check-photo-location/) before sharing."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a new export change a photo I already sent?",
+      "answer": "No. Exporting creates a separate file. It does not change a photo already attached to a message or saved by someone else."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://blurface.org/remove-exif-data/"
+  }
+}

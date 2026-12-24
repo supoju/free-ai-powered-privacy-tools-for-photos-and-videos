@@ -1,0 +1,33 @@
+{
+  "title": "Blur Part of an Image | Blur Face",
+  "description": "Want to blur part of an image? Use a manual cover for a selected area if you do not need a soft blur.",
+  "h1": "Blur Part of an Image",
+  "heroText": "If you want to blur part of an image, first decide whether a cover will do. The editor can cover a selected area, but this page does not offer a separate soft-blur tool.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "manual-area",
+      "title": "Cover a street number",
+      "body": "Say you want to share a porch photo without revealing the house number. In the [free photo editor](/), place a manual cover over the complete number, including any digits near its edge."
+    },
+    {
+      "id": "inspect-copy",
+      "title": "Inspect the saved copy",
+      "body": "Open your saved image and zoom in on the edited area. Check that the cover has not left part of a character visible around its boundary."
+    },
+    {
+      "id": "location-clues",
+      "title": "Check the location separately",
+      "body": "A visible address and embedded location data are different clues. The [photo location guide](/guides/check-photo-location/) shows what to inspect before sharing."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

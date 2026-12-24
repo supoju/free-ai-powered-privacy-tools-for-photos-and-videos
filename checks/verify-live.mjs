@@ -81,8 +81,25 @@ try {
     async function extra(route,file,real=false){
       await p.waitForLoadState('networkidle');
       await p.goto(new URL('/'+route+'/',base).href);await p.waitForLoadState('networkidle');await p.waitForTimeout(600);await size();
-      const original=await sharp(file).metadata(),start=Date.now();
-      await l('input[type=file]').first().setInputFiles(file);
+      const handoff = {'blur-license-plate':'Cover a plate by hand','remove-exif-data':'Create a sharing copy'}[route];
+      if (handoff) {
+        await shot(route);
+        await p.getByRole('main').getByRole('link',{name:handoff,exact:true}).click();
+        await p.waitForURL(url => url.pathname === '/');
+        // Confirm the handoff link, then load the editor directly before driving its file input.
+        await p.goto(p.url(), {waitUntil:'networkidle'});
+        await size();
+      }
+      // Seed a real photo with known metadata when its source has none.
+      // A PNG without EXIF only proves removal when the input actually had EXIF.
+      const input = route === 'remove-exif-data' && !(await sharp(file).metadata()).exif
+        ? await sharp(file).withExif({IFD0:{ImageDescription:'Blur Face EXIF removal test'}}).jpeg({quality:95}).toBuffer()
+        : file;
+      const original=await sharp(input).metadata(),start=Date.now();
+      if (route === 'remove-exif-data') check('EXIF present in source', Boolean(original.exif?.length));
+      await l('input[type=file]').first().setInputFiles(typeof input === 'string' ? input : {
+        name:'photo-with-exif.jpg', mimeType:'image/jpeg', buffer:input,
+      });
       const run=l('[data-tool-run]');
       try { await run.waitFor({timeout:120000}); } catch (cause) {
         const status = await l('main').innerText().catch(() => 'Main content unavailable');
@@ -98,12 +115,23 @@ try {
         await p.mouse.move(x+w*.25,y+h*.4);await p.mouse.down();await p.mouse.move(x+w*.7,y+h*.6,{steps:8});await p.mouse.up();
         await press('Erase');await c.click();await press('Undo');
       }else if(route==='blur-license-plate'){
-        await press('Add plate');await press('Add plate');await l('[data-corner]').first().press('ArrowRight');check('plates',await l('[data-corner]').count()===8);
+        const masks=l('.mask'), before=await masks.count();
+        await press('More options');
+        await l('select').first().selectOption('solid');
+        await l('select').nth(1).selectOption('rectangle');
+        await press('More options');
+        await press('Add mask');
+        await press('Add mask');
+        check('manual cover adds two masks',await masks.count()===before+2);
+        await press('Undo');
+        check('manual cover can be revised',await masks.count()===before+1);
+      }else if(route==='remove-exif-data' && await l('.mask[aria-pressed=true]').count()===0){
+        await press('Add mask');
       }else if(route==='pixel-face-blur'){
         await l('[data-tool-input=block]').fill('24');await press('Compare sizes');await shot('compare');await press('Compare sizes');
       }
       await size();await run.click();if(['pixel-face-blur','batch-face-blur'].includes(route))await press('Approve PNG');
-      const link=l('a[download]');await link.waitFor({timeout:480000});await size();await shot(route);
+      const link=l('a[download]');await link.waitFor({timeout:480000});await size();await shot(handoff ? route+'-result' : route);
       const [d]=await Promise.all([p.waitForEvent('download'),link.click()]);const b=await fs.readFile(await d.path()),out=await sharp(b).metadata();
       const ok=b.readUInt32BE(0)===0x89504e47&&out.width===original.width&&out.height===original.height&&!out.exif&&(await sharp(b).stats()).channels[0].stdev>5;
       downloads.push({name:route,ok,type:out.format,bytes:b.length});check(route,ok);

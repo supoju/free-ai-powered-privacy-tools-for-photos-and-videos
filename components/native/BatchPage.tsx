@@ -1,10 +1,8 @@
 import {ToolSection} from "./HomePage";
-import { Fragment } from "react";
 import type { NativeRouteProps } from "./registry";
-import { HeroTool, Section, Points, Faq, inline } from "../Layout";
+import { HeroTool, Section, Faq, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import {Draw} from "./Draw";
 import Editor from "./Editor";
 export default function BatchPage({
   content: c,
@@ -12,15 +10,17 @@ export default function BatchPage({
   route,
 }: NativeRouteProps) {
   const u = uiStringsFor(config.language);
-  const mode:string="batch";
+  const mode = "batch";
   return (
     <>
       <SiteHeader config={config} route={route} />
-      <main id="main">
-        <HeroTool title={c.h1} intro={c.heroText}>
-          <div id="tool">{mode==="brush"||mode==="plates"||mode==="exif"?<Draw mode={mode} u={u} title={c.h1}/>:<Editor mode={mode} u={u} />}</div>
+      <main id="main" className="bf-tool-page bf-mode-batch">
+        <HeroTool title={c.h1}>
+          <div id="tool"><Editor mode={mode} u={u} /></div>
         </HeroTool>
+        <Section className="bf-tool-answer" lead={inline(c.heroText)} />
         {c.sections.map((s) => <ToolSection key={s.id} s={s} c={c} mode={mode} u={u}/>)}
+        {c.faq?.length ? <Section title={u.bfFaq}><Faq items={c.faq} /></Section> : null}
       </main>
       <SiteFooter config={config} />
     </>

@@ -1,5 +1,5 @@
 import type { NativeRouteProps } from "./registry";
-import { Section, Points, Faq } from "../Layout";
+import { Section, Faq } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { inline } from "./inline";

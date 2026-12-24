@@ -1,24 +1,37 @@
 {
-  "title": "Blur Face Refunds and Cancellation | Stop Renewal",
-  "description": "Find out how to request cancellation, check whether renewal has stopped and ask about a payment already made.",
+  "title": "Blur Face: Where to Find the Refund Policy",
+  "description": "Find the official Blur Face policy for refund requests and subscription cancellation.",
   "h1": "Refunds and cancellation",
-  "heroText": "Cancellation stops future renewals. To ask for money back on a payment already made, follow the [refund policy](/refund/).",
+  "heroText": "Read the [refund and cancellation policy](/refund/) for subscription payments.",
   "ctas": [],
   "sections": [
     {
-      "id": "stop",
-      "title": "Request cancellation",
-      "body": "Before your next billing date, use the [contact form](/contact/) to ask the owner to stop renewal. Include the account email and the plan name from your receipt so the owner can identify the subscription."
+      "id": "renewal",
+      "title": "Unexpected renewal",
+      "body": "Look for the subscription receipt first so you can identify the billing period and the account used for the purchase."
     },
     {
-      "id": "confirm",
-      "title": "Check the effective date",
-      "body": "Ask for written confirmation showing when renewal stops and when paid access ends. Keep that confirmation with your receipt in case another payment appears."
+      "id": "billing-help",
+      "title": "Billing help",
+      "body": "If a payment does not match your receipt, [contact support](/contact/) with the amount shown on your statement."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Blur Face Refunds and Cancellation"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://blurface.org/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Refunds",
+        "item": "https://blurface.org/refunds/"
+      }
+    ]
   }
 }

@@ -8,11 +8,11 @@ import { inline } from './inline';
 export default function LoginPage({ content: c, config, route }: NativeRouteProps) {
   return <>
     <SiteHeader config={config} route={route} />
-    <main id="main" className="bf-login [&_p]:max-w-prose">
+    <main id="main" className="bf-login">
       <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} band>
-        <div className="ss-head">
+        <div className="bf-account-panel">
           <p>{inline(c.heroText)}</p>
-          <AccountArea labels={{upgrade:uiStringsFor(config.language).bfPricing}} />
+          <AccountArea labels={{upgrade:uiStringsFor(config.language).bfPricing, signIn: c.ctas[0]?.label}} />
           {c.ctas.filter(link => link.href === "/" || link.href === "/pricing/").map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </div>
       </Section>

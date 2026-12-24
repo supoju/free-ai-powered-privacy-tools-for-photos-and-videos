@@ -29,7 +29,6 @@ export default function RefundsPage({
                 text: inline(p.body),
               }))}
             />
-            {i === 1 ? <a href="/refund/">{u.bfPolicy}</a> : null}
           </Section>
         ))}
         {c.faq?.length ? (

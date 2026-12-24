@@ -16,14 +16,7 @@ export default function PricingPage({
     <>
       <SiteHeader config={config} route={route} />
       <main id="main" className="bf-pricing">
-        <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} lead={inline(c.heroText)}>
-          <a className="underline" href="/api/pay/portal" data-shipsite-billing-portal="true">
-            {u.bfManage}
-          </a>
-          {" · "}<Restore />
-          {" · "}<a className="underline" href="/api/auth/google/start" data-shipsite-google-login="true" data-shipsite-restore-purchase="true">Sign in to restore purchase</a>
-          <p id="subscription-help">If your subscription isn’t listed, sign in with the email you used at checkout or <a className="underline" href="/contact/">contact support</a>.</p>
-        </Section>
+        <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} lead={inline(c.heroText)} />
         {c.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
             {s.items?.length ? (
@@ -82,6 +75,13 @@ export default function PricingPage({
               </div>
             ) : null}
             {s.table && <p><strong>Example: 120 event photos.</strong> Free takes 120 separate selections. Pro takes three batches (50 + 50 + 20), leaving 380 of 500 photos in a fresh month. Studio fits all 120 in one batch, leaving 1,880 of 2,000. Review each photo before sharing.</p>}
+            {s.id === "faq" && (
+              <div className="bf-billing-actions">
+                <a className="underline" href="/api/pay/portal" data-shipsite-billing-portal="true">{u.bfManage}</a>
+                <Restore />
+                <a className="underline" href="/login/">{u.bfSignInToRestore}</a>
+              </div>
+            )}
             {s.id === "faq" && c.faq ? <div className="bf-answers"><Faq items={c.faq} /></div> : null}
           </Section>
         ))}

@@ -12,30 +12,12 @@ export default function AboutPage({
   return (
     <>
       <SiteHeader config={config} route={route} />
-      <main id="main" className="bf-about [&_p]:max-w-prose">
-        <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1}>
-          <div className="ss-head">
-            <p>{inline(c.heroText)}</p>
-          </div>
-        </Section>
+      <main id="main" className="bf-about bf-editorial">
+        <Section className="display-intro bf-editorial-intro" title={c.h1} level={1} lead={inline(c.heroText)} />
         {c.sections.map((s, i) => (
-          <Section
-            key={s.id}
-            id={s.id}
-            title={s.title}
-            band={i === 0}
-            lead={inline(s.body)}
-          >
-            <Points
-              ordered={!!s.steps}
-              items={(s.steps || s.items || []).map((p) => ({
-                title: p.title,
-                text: inline(p.body),
-              }))}
-            />
-            {s.id === "scope" && (
-              <p><a href="/ai-baby-face-generator/">Baby face generator privacy guide</a></p>
-            )}
+          <Section key={s.id} id={s.id} title={s.title} band={i === 0}>
+            <p>{inline(s.body)}</p>
+            <Points className="bf-linear-points" ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(item => ({ title: item.title, text: inline(item.body) }))} />
           </Section>
         ))}
         {c.faq?.length ? (

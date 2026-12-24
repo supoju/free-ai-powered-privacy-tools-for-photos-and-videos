@@ -1,0 +1,51 @@
+{
+  "title": "Check Photo Location Data | Blur Face",
+  "description": "Check photo location data in the file you plan to share, then look for visible clues that can still reveal where it was taken.",
+  "h1": "Check Photo Location Data",
+  "heroText": "Check photo location data on the exact file you plan to send. Start with its details, then inspect what a recipient can see in the picture itself.",
+  "ctas": [
+    {
+      "label": "Check what a new export removes",
+      "href": "/remove-exif-data/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "inspect-file",
+      "title": "Check the GPS fields",
+      "body": "Your photo library and a file viewer may show different details. Save a copy of the attachment so you can inspect the exact file.",
+      "steps": [
+        {
+          "title": "Open the file details",
+          "body": "Look for a map, a place name or latitude and longitude. If the app only shows dimensions and file size, switch to a viewer that can display GPS metadata."
+        },
+        {
+          "title": "Compare with a known file",
+          "body": "Open the original and the attachment in the same viewer. If it shows coordinates for the original but not the attachment, the empty field is more informative. The [EXIF remover](/remove-exif-data/) can export a separate PNG and check it for source metadata."
+        }
+      ]
+    },
+    {
+      "id": "inspect-scene",
+      "title": "Look for clues in the image",
+      "body": "A street sign, transit stop or house number can reveal a location even if there are no GPS fields. When sharing a photo taken at home, look through windows and in reflections too."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the sharing app remove coordinates for me?",
+      "answer": "Do not assume it will. An app may handle a file sent as a document differently from a photo embedded in a post. Check the exact version you intend to share."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Check Photo Location Data",
+    "url": "https://blurface.org/guides/check-photo-location/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Blur Face"
+    }
+  }
+}
