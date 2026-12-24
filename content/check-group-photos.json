@@ -1,38 +1,71 @@
 {
-  "title": "How to blur faces in a group photo | Blur Face",
-  "description": "Check each row for missed faces, adjust masks around glasses and reflections, and inspect the finished group picture.",
-  "h1": "How to blur faces in a group photo",
-  "heroText": "Check each row for missed faces, adjust masks around glasses and reflections, and inspect the finished group picture.",
+  "title": "How to Blur Faces in a Group Photo | Blur Face",
+  "description": "Learn how to blur faces in a group photo, spot people between rows and check that only the intended faces stay visible.",
+  "h1": "How to Blur Faces in a Group Photo",
+  "heroText": "Here’s how to blur faces in a group photo when only a few people agreed to appear. Decide who can be shown to this audience before you open the picture. Permission for a family chat may not extend to a public post.",
+  "ctas": [],
   "sections": [
     {
-      "title": "Count by row before scanning",
-      "body": "For a graduation picture with six people in front and four behind, write down six and four. Note which people agreed to appear. Count the faces in the audience separately, including anyone visible only on a phone screen.",
-      "id": "inspect"
+      "id": "rows",
+      "title": "Count by row",
+      "body": "Make a quick record of positions instead of relying on names. For example, write “front row, second from left” from the viewer’s perspective.",
+      "steps": [
+        {
+          "title": "Mark the clear faces",
+          "body": "Open the [Blur Face photo editor](/) and let it find faces. Reveal only the people on your list, matching clothing and position before moving to the next person."
+        },
+        {
+          "title": "Sweep across the gaps",
+          "body": "Read the back row from left to right, then work back along the next row. Pause between shoulders to look for a single eye or the side of a cheek."
+        },
+        {
+          "title": "Check the perimeter",
+          "body": "Draw masks over missed faces, including anyone cut off by the frame. Look above the main group for spectators on stairs or a balcony."
+        }
+      ]
     },
     {
-      "title": "Correct the automatic pass",
-      "body": "Open the photo in [Blur Face](/). Run Deep Scan for small faces. Compare positions rather than trusting a total: two masks on one graduate can hide a missed profile. Use Add mask for each gap. Extend coverage past glasses and the chin, especially where two faces overlap.",
-      "id": "correct"
+      "id": "example",
+      "title": "Two overlapping teammates",
+      "body": "Imagine a goalkeeper leaning forward behind a seated captain. The captain can appear in the club newsletter, but the goalkeeper wants to stay out.",
+      "steps": [
+        {
+          "title": "Separate the outlines",
+          "body": "Trace the goalkeeper’s visible features with your eyes from the hairline down to the captain’s shoulder. Notice where the chin ends and the captain’s ear begins."
+        },
+        {
+          "title": "Check the overlap",
+          "body": "Reopen the exported picture and inspect that boundary. If protecting the goalkeeper obscures too much of the captain, choose a different team shot rather than leaving part of the goalkeeper exposed."
+        }
+      ]
     },
     {
-      "title": "Test the downloaded picture",
-      "body": "Open the PNG outside the editor. At full size, follow the back row from right to left, then the front from left to right. Check names on gowns and badges. If you can still recognize someone, cover more or crop them out and export again.",
-      "id": "review"
-    }
-  ],
-  "ctas": [
-    {
-      "label": "Open Blur Face",
-      "href": "/"
+      "id": "context",
+      "title": "Read the uniforms",
+      "body": "A surname across a jersey can identify a player even from behind. Look at the caption alongside the image and omit any roster that maps names to shirt numbers."
     }
   ],
   "faq": [
     {
-      "question": "Can I leave one face clear?",
-      "answer": "Remove only the mask over the person who agreed. Recheck adjacent shoulders and faces before saving."
+      "question": "How do I make the edits obvious?",
+      "answer": "Use [pixel face blur](/pixel-face-blur/) for a visible mosaic instead of a soft effect."
+    },
+    {
+      "question": "What about a class photo on the wall?",
+      "answer": "Treat portraits in the background as separate appearances. Check them at the largest size a recipient can open."
+    },
+    {
+      "question": "Can I reuse my notes for the next shot?",
+      "answer": "Only as a starting point. People swap seats between takes, and a child hidden in one frame may stand up in the next."
+    },
+    {
+      "question": "Which copy should I send?",
+      "answer": "Attach the reviewed file directly. A link to the source album could give readers access to unedited frames as well."
     }
   ],
-  "schema": [
-    "Article"
-  ]
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Blur Faces in a Group Photo"
+  }
 }

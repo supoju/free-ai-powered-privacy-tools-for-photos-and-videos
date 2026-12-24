@@ -1,42 +1,34 @@
 {
   "title": "Contact Blur Face Support",
-  "description": "Report an editing problem, ask about a subscription or request deletion of account information without sharing your photos.",
-  "h1": "Contact Blur Face support",
-  "heroText": "Use this form to write to the site owner. Include a reply address, but leave out private photos, passwords and card details.",
+  "description": "Report a photo editing problem, suggest a feature or ask about a charge or data deletion.",
+  "h1": "Contact Blur Face Support",
+  "heroText": "Use this form to send the owner a message. Include an address for the reply, but leave out private photos and payment details.",
   "ctas": [],
   "sections": [
     {
-      "id": "editing",
-      "title": "Editing and feature requests",
-      "body": "For a wrong result, describe the file type, browser, expected edit and what appeared in the download. For a missing feature, explain which part of the job you couldn't finish."
+      "id": "editor",
+      "title": "Photo editing help",
+      "body": "Support cannot recover a local file you lost.",
+      "items": [
+        {
+          "title": "Unexpected result",
+          "body": "Name the tool, device, browser and input format. Describe what you expected and what appeared in the saved picture instead."
+        },
+        {
+          "title": "Missing feature",
+          "body": "Describe the photo task you couldn't finish and what you need the final image to look like."
+        }
+      ]
     },
     {
-      "id": "account",
+      "id": "requests",
       "title": "Billing and privacy",
-      "body": "For [refunds and cancellation](/refunds/), include your account email and receipt reference. For a [privacy request](/privacy/), identify the record you want to access or delete."
-    },
-    {
-      "id": "files",
-      "title": "Lost files",
-      "body": "Support cannot recover an original photo from a flattened export."
+      "body": "For a charge, include the plan, date and receipt reference. For a privacy or deletion request, identify the account or message and specify the data involved."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Contact",
-        "item": "https://blurface.org/contact/"
-      }
-    ]
+    "@type": "ContactPage",
+    "name": "Contact Blur Face Support"
   }
 }

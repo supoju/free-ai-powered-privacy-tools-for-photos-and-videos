@@ -1,42 +1,29 @@
 {
   "title": "About Blur Face | How Photo Editing Works",
-  "description": "How the editor finds faces, where it processes your photo and why you decide who stays visible.",
+  "description": "See how Blur Face handles a photo, what face detection can miss and who runs the site.",
   "h1": "About Blur Face",
-  "heroText": "Blur Face helps you share a group photo when only some of the people in it want to be seen.",
+  "heroText": "Blur Face helps people share group pictures when only some of the people pictured want to appear in public.",
   "ctas": [],
   "sections": [
     {
       "id": "method",
-      "title": "From photo to preview",
-      "body": "The [photo editor](/) reads a JPEG, PNG or WebP in your browser and blurs the areas face detection finds. Check the preview for missed profiles, draw any extra masks and save a flattened PNG at the original dimensions."
+      "title": "From pixels to masks",
+      "body": "The [photo editor](/) reads the picture in your browser, marks likely faces and saves a separate copy with your edits baked into the image. A large picture may need more memory than your device has available."
     },
     {
       "id": "identity",
-      "title": "Who stays visible?",
-      "body": "The editor locates faces without naming people. You decide which faces to reveal."
+      "title": "Who can appear?",
+      "body": "The editor looks for faces without putting names to them. It cannot decide who agreed to be photographed or whether a picture belongs in a public album."
     },
     {
       "id": "owner",
-      "title": "Who runs the site?",
-      "body": "Blur Face is an independent site run by its owner. [Contact the owner](/contact/) to report a detection problem."
+      "title": "Who runs it",
+      "body": "Blur Face is an independent site run by one person. [Write to the owner](/contact/) about a photo editing issue."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "About",
-        "item": "https://blurface.org/about/"
-      }
-    ]
+    "@type": "AboutPage",
+    "name": "About Blur Face"
   }
 }

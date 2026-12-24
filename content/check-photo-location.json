@@ -1,38 +1,71 @@
 {
-  "title": "How to check a photo for location clues | Blur Face",
-  "description": "Inspect GPS coordinates and visible street clues before sharing. Verify the exact file your recipient will open.",
-  "h1": "How to check a photo for location clues",
-  "heroText": "Inspect GPS coordinates and visible street clues before sharing. Verify the exact file your recipient will open.",
+  "title": "How to Check a Photo for Location Clues | Blur Face",
+  "description": "Learn how to check a photo for location clues in file details, street scenes and the post you plan to share.",
+  "h1": "How to Check a Photo for Location Clues",
+  "heroText": "Here’s how to check a photo for location clues before posting from home. Examine what travels inside the file, then look at the scene as someone who knows your neighbourhood might see it.",
+  "ctas": [],
   "sections": [
     {
-      "title": "Check the original",
-      "body": "Open the picture in Photos on iPhone and swipe up. Look for a map below the camera details. A pin can lead straight to a front door. No map means the app did not show a location, not that the file is safe.",
-      "id": "inspect"
+      "id": "file",
+      "title": "Start with the attachment",
+      "body": "Work with the exact copy you intend to send. A picture from a messaging thread and the original in your camera roll can look identical but carry different details.",
+      "steps": [
+        {
+          "title": "Look for a map",
+          "body": "Open the photo’s information view on your device. Note any place label or pin, but don’t assume the app read it from the file. An album can have its own location."
+        },
+        {
+          "title": "Check the JPEG itself",
+          "body": "Use [Remove EXIF data](/remove-exif-data/) to inspect recorded GPS fields. If the coordinates reveal a private place, switch to the cleaned copy and review its scan before attaching it."
+        }
+      ]
     },
     {
-      "title": "Read the scene like a stranger",
-      "body": "Imagine a rental listing with a street sign at the left edge and a house number reflected in a window. Crop the sign out. Open the cropped copy in [Blur Face](/) and use Add mask over the reflected number. Cover the whole line including any apartment letter.",
-      "id": "correct"
+      "id": "street",
+      "title": "A balcony view",
+      "body": "Suppose your picture shows a sunset over an apartment courtyard. No street name appears, but the view may still narrow the address down to a single building.",
+      "steps": [
+        {
+          "title": "Identify the broad area",
+          "body": "Read the destination on a passing bus and the logo on a shop awning. Together they may suggest which stretch of a route runs past the courtyard."
+        },
+        {
+          "title": "Follow the sightline",
+          "body": "Notice which side of the shop faces the camera. A clock tower directly behind the roof could help a local reader work out where the photographer stood."
+        },
+        {
+          "title": "Choose a tighter view",
+          "body": "Try a crop in your photo app that keeps the sky and leaves out the street. If one sign remains, [blur that part of the image](/blur-part-of-image/) and check whether you can still read it."
+        }
+      ]
     },
     {
-      "title": "Inspect the attachment",
-      "body": "Download the PNG and import that copy into Photos. Check its info panel again and zoom into the glass. If a map remains, remove the location in your device’s sharing options and verify another copy before sending. Avoid a shared album link that also exposes the original.",
-      "id": "review"
-    }
-  ],
-  "ctas": [
-    {
-      "label": "Open Blur Face",
-      "href": "/"
+      "id": "post",
+      "title": "Review the post",
+      "body": "Read the caption and check any place tag before publishing. A phrase like “back at our usual stop” can connect today’s view to an older post that names the street."
     }
   ],
   "faq": [
     {
-      "question": "Does a screenshot hide my address?",
-      "answer": "Not if the street name or map is visible. Inspect the pixels as well as the file details."
+      "question": "Can an indoor picture give away an address?",
+      "answer": "Yes. Check delivery labels on parcels and envelopes on the kitchen counter, including their reflections in mirrors."
+    },
+    {
+      "question": "What if I share several pictures together?",
+      "answer": "Review the sequence as a whole. A lobby photo can supply the building name missing from a close-up of a numbered door."
+    },
+    {
+      "question": "Does waiting to post help?",
+      "answer": "Waiting until you leave can reduce what viewers learn about your current whereabouts. It does little to protect a place you visit regularly."
+    },
+    {
+      "question": "Should I rename the attachment?",
+      "answer": "Yes, if its name includes a client address, venue or route. Use a neutral description of the subject instead."
     }
   ],
-  "schema": [
-    "Article"
-  ]
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Check a Photo for Location Clues"
+  }
 }

@@ -1,25 +1,24 @@
 {
-  "title": "Refund Policy — Blur Face",
-  "description": "Refund Policy for Blur Face: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Blur Face. Practices change only after this page is updated.",
+  "title": "Blur Face Refund Policy",
+  "description": "Request a review of a Blur Face charge. Find out what to send for a duplicate payment or a batch export that failed.",
+  "h1": "Refund policy",
+  "heroText": "Use the [contact form](/contact/) to request a refund review. Include your account email, payment date, amount and receipt reference. A request does not guarantee approval.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "billing",
+      "title": "Unexpected charges",
+      "body": "For a duplicate charge, list both transactions without sending card numbers. For a payment after cancellation, include the date on your [cancellation confirmation](/refunds/)."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "export",
+      "title": "Failed batch downloads",
+      "body": "Describe what happened after you approved your photos, including the error text and whether you received a ZIP file. Give the browser and device you used rather than sending the album."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-22"
+    "name": "Blur Face Refund Policy"
   }
 }

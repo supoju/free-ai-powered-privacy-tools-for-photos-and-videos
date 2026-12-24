@@ -1,31 +1,24 @@
 {
-  "title": "Blur Face Refunds and Cancellation | Manage a Subscription",
-  "description": "Stop your next renewal or ask the owner to review a past charge for missing access or duplicate billing.",
-  "h1": "Blur Face refunds and cancellation",
-  "heroText": "Cancellation stops future renewals. It does not automatically refund a charge you've already paid.",
+  "title": "Blur Face Refunds and Cancellation | Stop Renewal",
+  "description": "Find out how to request cancellation, check whether renewal has stopped and ask about a payment already made.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Cancellation stops future renewals. To ask for money back on a payment already made, follow the [refund policy](/refund/).",
   "ctas": [],
   "sections": [
     {
-      "id": "cancel",
-      "title": "Stop the next payment",
-      "body": "Sign in with the purchase account and choose Manage / cancel subscription on the [pricing page](/pricing/). Keep the confirmation and check the date your paid access ends."
+      "id": "stop",
+      "title": "Request cancellation",
+      "body": "Before your next billing date, use the [contact form](/contact/) to ask the owner to stop renewal. Include the account email and the plan name from your receipt so the owner can identify the subscription."
     },
     {
-      "id": "charge",
-      "title": "Question a past charge",
-      "body": "Check the [refund policy](/refund/) and [send a review request](/contact/) with your payment reference, amount and date. For duplicate payments, include both references; for missing access, describe what happened after sign-in."
+      "id": "confirm",
+      "title": "Check the effective date",
+      "body": "Ask for written confirmation showing when renewal stops and when paid access ends. Keep that confirmation with your receipt in case another payment appears."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Refunds",
-        "item": "https://blurface.org/refunds/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Blur Face Refunds and Cancellation"
   }
 }

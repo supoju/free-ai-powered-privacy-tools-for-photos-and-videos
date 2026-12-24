@@ -1,150 +1,77 @@
 {
   "title": "Blur Part of an Image with a Brush | Blur Face",
-  "description": "Blur part of an image for free. Paint around irregular shapes, erase stray strokes and save a flattened PNG while keeping nearby details sharp.",
+  "description": "Blur part of an image with freehand strokes. Follow a curved edge, erase stray marks and save a PNG with the surrounding details clear.",
   "h1": "Blur Part of an Image",
-  "heroText": "Blur part of an image for free when a rectangle would cover too much. Follow a curved strap, a handwritten note or the outline of a reflection while keeping the rest of the photo sharp.",
-  "ctas": [
-    {
-      "label": "Blur part of my image",
-      "href": "/blur-part-of-image/#tool",
-      "primary": true
-    }
-  ],
+  "heroText": "Blur part of an image for free by painting over the detail you want to soften. A brush can follow a curved tattoo or a handwritten note without covering a whole rectangle.",
+  "ctas": [],
   "sections": [
     {
       "id": "brush",
-      "title": "Follow a curve with the brush",
-      "body": "Choose a JPEG, PNG or WebP photo. Imagine covering a tattoo that winds around a wrist without losing the stitching on a watch strap. Start in the middle of the ink, where you have room to move.",
+      "title": "Follow the outline",
+      "body": "Start with the area where a stray mark would matter most, such as the gap between a signature and a printed date.",
       "steps": [
         {
-          "title": "Set the width",
-          "body": "Brush diameter runs from 1% to 40% of the shorter side of your picture. Choose a width just narrower than the design. A wide pass saves time on a large patch of color."
+          "title": "Trace the inside edge",
+          "body": "Work in short strokes along the ink. Stop at each bend and change direction rather than cutting across a corner into the next line."
         },
         {
-          "title": "Paint in short strokes",
-          "body": "Drag across the center, then reduce the diameter as you approach the strap. Overlap your strokes so a thin stripe of the original picture doesn’t show through."
+          "title": "Fill the middle",
+          "body": "Overlap each pass slightly. Look for narrow strips of sharp detail between strokes, especially where two lines of handwriting cross."
         },
         {
-          "title": "Recover an edge",
-          "body": "Switch to Erase and trace the strap from the clear side. Undo takes back the last stroke, including an eraser stroke. Return to Paint before filling any gaps."
+          "title": "Erase the spill",
+          "body": "Approach from the clear side and erase stray blur along the date. Check the nearest letter of the signature again in case the correction exposed it."
         }
       ]
     },
     {
-      "id": "parcel",
-      "title": "What to hide on a parcel photo",
-      "body": "A seller might need to show a dent in the box without publishing a home address. Before you paint, decide what the recipient actually needs to see. A closer photo of the damage may leave the entire label out of frame.",
-      "steps": [
-        {
-          "title": "Find every copy",
-          "body": "Look for a second address on the return sticker or a packing slip under clear tape. Follow the label around the corner of the box for numbers printed sideways."
-        },
-        {
-          "title": "Leave the evidence clear",
-          "body": "Keep the crease and the torn cardboard visible. Use separate strokes on either side of the tear rather than sweeping a wide brush across both."
-        },
-        {
-          "title": "Treat codes separately",
-          "body": "Barcode lines, QR patterns and short tracking numbers can still be readable after blur. Crop them out or use an opaque cover before sending the picture to anyone else."
-        }
-      ]
-    },
-    {
-      "id": "privacy",
-      "title": "When a soft edge isn’t enough",
-      "body": "Painting blurs the pixels under your stroke in this browser. The brush doesn’t recognize secrets or decide whether a detail is safe to share. Make the decision based on who will see the picture.",
+      "id": "example",
+      "title": "A support screenshot",
+      "body": "Suppose a support agent needs the error message but not the account holder’s name. Compare the screenshot before and after editing at the size the agent will read it.",
       "items": [
         {
-          "title": "Screenshots",
-          "body": "Someone familiar with a conversation might recognize a contact by the length of their name or the colors in their avatar. Remove account names, message previews and notification banners from the crop."
+          "title": "Keep the diagnosis useful",
+          "body": "Leave the error code and the field label legible so the reader knows which entry failed. Check the last digit where the message meets the account panel."
         },
         {
-          "title": "Reflections",
-          "body": "A dark monitor behind a desk can show the same document you just covered. Inspect glossy surfaces as separate parts of the picture."
-        },
-        {
-          "title": "Sensitive records",
-          "body": "For a password, patient ID or banking detail, leave the field out entirely. A softened outline can still reveal the number of characters or the shape of a digit."
+          "title": "Find repeated details",
+          "body": "Look beyond the form. The same name might appear in the browser tab, a greeting in the sidebar or a notification floating over the bottom corner."
         }
       ]
     },
     {
       "id": "save",
-      "title": "Check the full-size PNG",
-      "body": "A phone screen can make a light blur look stronger than it is. Check the file you intend to send at its original pixel size.",
-      "steps": [
-        {
-          "title": "Create the copy",
-          "body": "Select Download PNG and wait for the full-size picture to finish rendering. Use the download link to save it separately from your original."
-        },
-        {
-          "title": "Inspect the boundary",
-          "body": "Open the copy and zoom in where one stroke meets another. Look for sharp fragments and spots you erased by mistake."
-        },
-        {
-          "title": "Replace an earlier draft",
-          "body": "If you paint again, create a fresh PNG. Remove the old attachment from your message before adding the corrected copy."
-        }
-      ]
+      "title": "Check the saved PNG",
+      "body": "Download the flattened PNG and open it outside the editor. The strokes are part of the picture rather than a separate layer the recipient can hide."
     },
     {
       "id": "return",
-      "title": "Blur a detail in your photo",
-      "body": "Start with the widest part of the area you want to soften."
+      "title": "Ready to paint?",
+      "body": "[Brush over a detail](#editor)"
     }
   ],
   "faq": [
     {
-      "question": "Can I change the width halfway through?",
-      "answer": "Yes. A new diameter applies to the next stroke. Your earlier strokes keep their widths."
+      "question": "Is blur enough for a password?",
+      "answer": "No. Short strings may still be easy to guess. Leave secrets out of the capture entirely or replace them with dummy values before taking the screenshot."
     },
     {
-      "question": "Why does Erase bring back the original picture?",
-      "answer": "Erase removes your brush mask, not the underlying pixels. It’s useful for restoring an edge before you save."
+      "question": "What if I only need to hide faces?",
+      "answer": "Use the [Blur Face photo editor](/) to find faces without tracing each one by hand."
     },
     {
-      "question": "Can I undo a blur in a PNG I opened again?",
-      "answer": "No. The saved picture has no editable stroke history. Keep your original somewhere private if you might need another version."
+      "question": "Can I keep an example of my handwriting private?",
+      "answer": "Check the rest of the page for initials and margin notes. Even a few uncovered words can show the distinctive way you form letters."
+    },
+    {
+      "question": "Does brushing over a street sign hide the photo’s location?",
+      "answer": "A file can carry coordinates separately from the picture. Follow the [photo location check](/guides/check-photo-location/) before sharing a view from home."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Blur Face",
-        "url": "https://blurface.org/blur-part-of-image/",
-        "applicationCategory": "MultimediaApplication"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I cover a license plate at an angle?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the license plate editor to match the four corners of the plate."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to trace every face in a crowd?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The Blur Face photo editor detects faces and lets you reveal selected people."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I check whether a photo contains location data?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Inspect the original JPEG with the EXIF data remover."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Blur Part of an Image",
+    "applicationCategory": "MultimediaApplication"
   }
 }

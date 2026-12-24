@@ -21,5 +21,6 @@ _(none yet)_
 - 2026-12-19 · QA keeps finding: commerce:site-payment-unwired:pro:/pricing/ — the pricing page sells the "pro" plan but has no checkout link for it: give that plan's call to action <a href="/api/pay/checkout?plan=pro" data-shipsite-ch — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 7×] (from run_55f2e7f8-bd9-infra-qa)
 
 ## Lessons
+- 2026-12-24 · 毕业照示例按实际检测框绘制，不能照搬设计稿示意坐标。 — why: 首页绘图的示意遮罩偏到肩部，不能作为真实遮脸效果。 (from run_6294d3f6-0cb-design)
 - 2026-12-22 · 手机上传区先放可用的选图键，图形后置，导入后另挂处理键。 — why: 390宽草图中图形前置令选图起点落到466像素，复用同键还会混淆可选图与不可处理。 (from run_1e4cb6eb-7ed-design)
 - 2026-12-15 · Keep the WebKit main-thread tile drawing path and recheck WASM memory limits when updating ONNX Runtime. — why: WebKit failed real group-photo detection before these changes; desktop and phone tests now detect three faces without WebGPU. (from run_f526ae89-a96)

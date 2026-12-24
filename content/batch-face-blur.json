@@ -1,129 +1,66 @@
 {
-  "title": "Batch Face Blur and Photo Review | Blur Face",
-  "description": "Use batch face blur to review photos individually, correct missed faces and retry failures. Download approved full-size PNGs in one ZIP with a verified subscription.",
+  "title": "Batch Face Blur for Photo Albums | Blur Face",
+  "description": "Use batch face blur to check each photo, correct missed faces and download approved full-size PNGs in one ZIP with a verified subscription.",
   "h1": "Batch Face Blur",
-  "heroText": "Use batch face blur to prepare a whole event album for delivery. Once Blur Face verifies your subscription, you can download just the photos you approve as full-size PNGs in one ZIP file.",
-  "ctas": [
-    {
-      "label": "Blur faces in multiple photos",
-      "href": "/batch-face-blur/#tool",
-      "primary": true
-    }
-  ],
+  "heroText": "Use batch face blur to review a whole album without losing track of which photos still need work. Downloading the approved set requires a verified subscription. [Compare batch plans](/pricing/) before you start.",
+  "ctas": [],
   "sections": [
     {
-      "id": "queue",
-      "title": "Review an album one photo at a time",
-      "body": "Choose photos from the same event together. A batch saves you from opening a new editor for every frame, but each photo still needs a decision. A person who consented to a portrait may be standing beside someone who did not.",
-      "steps": [
-        {
-          "title": "Sort the originals",
-          "body": "Put the shots intended for the same audience in one folder. Remove duplicates, test exposures and pictures you already know you can’t publish. Choose up to 50 JPEG, PNG or WebP files on Pro or 200 on Studio, within your remaining monthly allowance."
-        },
-        {
-          "title": "Check each face",
-          "body": "Select a picture in the queue. Inspect the suggested masks, leave the right people visible and drag over anyone the scan missed. If you’re unsure about permission, keep that photo out of the approved set."
-        },
-        {
-          "title": "Approve the PNG",
-          "body": "Open the finished picture for review and inspect it at 100%. Choose Approve PNG when it’s ready. The approved count tells you how many pictures will go into the archive, not how many you selected at the start."
-        }
-      ]
+      "id": "group",
+      "title": "Group photos by audience",
+      "body": "Choose several photos for the same audience. For a sports day, keep the public highlights separate from the pictures intended only for parents so you can apply one sharing rule at a time."
     },
     {
-      "id": "example",
-      "title": "Follow one graduate across three frames",
-      "body": "A photographer has permission to post one graduate’s portrait. The next three shots look nearly identical in a contact sheet, but the people change places between exposures.",
+      "id": "review",
+      "title": "Review each photo",
+      "body": "The tool tracks corrections and review status separately for each picture. Use the original as a reference when you compare faces before and after blur.",
       "steps": [
         {
-          "title": "The formal portrait",
-          "body": "The graduate stands in the middle of the group. Keep that face clear and check both classmates, including the edges of their cheeks under the caps. Approve this version only after inspecting the rendered file."
+          "title": "Count people first",
+          "body": "Start at the back of the crowd and work toward the camera. Compare the people you can see with the areas face detection covered, including spectators behind a fence."
         },
         {
-          "title": "The candid shot",
-          "body": "The graduate turns toward a friend. A mask that worked for the first picture could now hide the wrong person. Find the graduate again before deciding which faces to uncover."
+          "title": "Correct missed faces",
+          "body": "Check the runner looking sideways at the finish line. If the blur stops at the cheek, extend coverage to include the exposed eye and jaw before approving that frame."
         },
         {
-          "title": "The wide shot",
-          "body": "A parent appears in the doorway behind the group. Add a mask if the scan missed them. If you can’t tell whether someone in the doorway needs protection, skip this frame and continue reviewing the others."
-        }
-      ]
-    },
-    {
-      "id": "privacy",
-      "title": "What else could identify someone?",
-      "body": "An album can reveal more than any individual picture. Read the sequence as someone unfamiliar with the event would. Look for clues in one image that explain who appears in another.",
-      "items": [
-        {
-          "title": "Race photos",
-          "body": "A bib number may lead to a public list of finishers. Check the front of each runner’s shirt and the timing board behind the finish line."
-        },
-        {
-          "title": "School events",
-          "body": "Check certificates, desk labels and displays of student work. A handwritten name on a drawing can be legible in the full-size picture even when you can’t read it in the preview."
-        },
-        {
-          "title": "Workshops",
-          "body": "Look at badges and projected slides for contact details. If you need to cover a name as well as a face, use a rectangular solid mask over the text."
-        }
-      ]
-    },
-    {
-      "id": "retry",
-      "title": "When one photo needs another pass",
-      "body": "If you notice a missed face after approval, go back to that picture in the queue. Editing it removes its approval. You don’t need to approve the untouched pictures again.",
-      "steps": [
-        {
-          "title": "Correct the problem",
-          "body": "If detection failed but the image opened, place the masks manually. If the file itself won’t open, check that it displays in a photo viewer and export a new JPEG or PNG for a separate pass."
-        },
-        {
-          "title": "Review the replacement",
-          "body": "Reopen the PNG and check the corrected area. Before approving it again, look at the other faces too. Changing an effect can alter more than the mask you were looking at."
-        },
-        {
-          "title": "Rebuild the archive",
-          "body": "Choose Package approved photos again. An older ZIP already saved to your device won’t change with the editor. Move it out of the delivery folder to prevent a mix-up."
+          "title": "Retry failed photos",
+          "body": "If a file fails, retry it and inspect the result. If it still fails, note the filename so you can account for the missing picture when handing over the album."
         }
       ]
     },
     {
       "id": "delivery",
-      "title": "Check the ZIP before sending it",
-      "body": "Keep the browser tab open until you’ve saved the archive. The originals and edited pictures stay on this device, so signing back in can restore plan access but won’t retrieve a closed editing session.",
-      "steps": [
-        {
-          "title": "Compare counts",
-          "body": "If you selected twelve files and left two for later, expect ten approved pictures. Resolve any difference before packaging. Pro covers up to 500 photos per month and Studio covers up to 2,000, including smaller batches."
-        },
-        {
-          "title": "Extract the files",
-          "body": "Choose Download ZIP and unpack it into an empty folder. Count the PNG files and open the wide shots first. Check the background at full resolution rather than relying on file thumbnails."
-        },
-        {
-          "title": "Share just the reviewed copies",
-          "body": "Attach the archive or share the extracted folder, not its parent directory. If you use a shared drive, check what a recipient can see before distributing the link."
-        }
-      ]
+      "title": "Check the ZIP contents",
+      "body": "The ZIP contains full-size PNG files for approved photos. Extract it into an empty folder and compare the number of pictures with your approval count before sending the folder to anyone else."
+    },
+    {
+      "id": "questions",
+      "title": "Album questions",
+      "body": "A final privacy check goes beyond faces, especially when several pictures tell the same story."
     },
     {
       "id": "return",
-      "title": "Ready to review the next set?",
-      "body": "Choose the photos for one audience at a time."
+      "title": "Start your album review",
+      "body": "[Blur faces in multiple photos](#top)"
     }
   ],
   "faq": [
     {
-      "question": "Can I try the editor before subscribing?",
-      "answer": "Yes. Open a single photo in the [free face editor](/) and download a full-size result without signing in. Multiple photos and ZIP packaging require batch access."
+      "question": "Can I edit one photo for free?",
+      "answer": "Yes. Use the [free Blur Face photo editor](/) for a single group photo when you want to keep one person clear."
     },
     {
-      "question": "Does approval carry over to the next shot?",
-      "answer": "No. Each approval belongs to one edited PNG. A burst of similar photos still needs a separate check for every frame."
+      "question": "Can two safe photos reveal a name together?",
+      "answer": "Yes. A jersey number visible in one shot might appear beside a surname on a scoreboard in another. Leave one picture out if the pair identifies someone."
     },
     {
-      "question": "What if I already paid but see a batch limit?",
-      "answer": "Sign in with the account used for payment and check the remaining allowance. If the subscription is missing, [contact support](/contact/) with your receipt reference rather than paying again."
+      "question": "Should I rename the files?",
+      "answer": "Rename copies if the filenames include student names or class lists. Neutral labels such as race-start and race-finish help recipients put the pictures in order."
+    },
+    {
+      "question": "How do I get square blocks instead?",
+      "answer": "Use [pixel face blur](/pixel-face-blur/) for an individual picture. Adjust the block size to suit the face and check the saved result at full size."
     }
   ],
   "schema": {
@@ -141,26 +78,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What if I only need one picture?",
+            "name": "Can I edit one photo for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the free single-photo editor for a one-off edit. You can reopen the finished image there before saving it."
+              "text": "Yes. Use the free Blur Face photo editor for a single group photo when you want to keep one person clear."
             }
           },
           {
             "@type": "Question",
-            "name": "Which plan fits an 80-photo shoot?",
+            "name": "Can two safe photos reveal a name together?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Studio fits the shoot in one batch. With Pro, split it into two groups of 40. Compare pricing and monthly allowances if you cover several events a month."
+              "text": "Yes. A jersey number visible in one shot might appear beside a surname on a scoreboard in another. Leave one picture out if the pair identifies someone."
             }
           },
           {
             "@type": "Question",
-            "name": "How should I review a wide shot on a phone?",
+            "name": "Should I rename the files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Turn the phone sideways and inspect the back row in small sections. If the faces are still too small to judge, wait until you can check the image on a larger screen."
+              "text": "Rename copies if the filenames include student names or class lists. Neutral labels such as race-start and race-finish help recipients put the pictures in order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get square blocks instead?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use pixel face blur for an individual picture. Adjust the block size to suit the face and check the saved result at full size."
             }
           }
         ]

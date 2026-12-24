@@ -1,45 +1,35 @@
 {
   "title": "Family Photo Privacy Guide | Blur Face",
-  "description": "Prepare a family photo for public sharing. Decide who can appear, spot identifying details and check the copy you send.",
-  "h1": "Family Photo Privacy Guide",
-  "heroText": "Start with the audience. A birthday photo meant for grandparents may need a different edit for a public party announcement.",
+  "description": "Prepare a birthday photo for sharing. Check permission, hide guests’ faces and look for names or addresses before you send the file.",
+  "h1": "Family photo privacy guide",
+  "heroText": "Start with who will see the picture. A birthday photo shared with grandparents may need a different edit before it goes on a public school page.",
   "ctas": [],
   "sections": [
     {
-      "id": "permission",
-      "title": "Who can appear?",
-      "body": "Suppose your child wants to share a birthday picture with classmates in the background.",
+      "id": "birthday",
+      "title": "Edit a birthday photo",
+      "body": "Suppose the birthday child can appear in the school post, but the other families haven’t agreed to it.",
       "steps": [
         {
-          "title": "Ask about the specific post",
-          "body": "Check with the children and their guardians. Permission for a class chat may not extend to a public page."
+          "title": "Keep guests covered",
+          "body": "Open the [free Blur Face editor](/) and reveal only the birthday child. Use manual selection to cover a guest peeking around the cake."
         },
         {
-          "title": "Keep only agreed faces clear",
-          "body": "Open the [Blur Face photo editor](/). Reveal the birthday child if everyone agrees, and check for guests behind the cake or near the doorway."
+          "title": "Check the decorations",
+          "body": "Look for a surname on the banner or a street address on a gift label. [Blur part of the image](/blur-part-of-image/) if a detail gives away more than you intend."
         }
       ]
     },
     {
-      "id": "attachment",
-      "title": "Check what travels along",
-      "body": "A school crest on a jacket can give away the location even when every guest is blurred.",
-      "steps": [
-        {
-          "title": "Inspect the surroundings",
-          "body": "Choose another shot if the background reveals too much. For a small detail like a name on a gift tag, [blur part of the image](/blur-part-of-image/)."
-        },
-        {
-          "title": "Verify the attachment",
-          "body": "Open the file from the draft message. Check that you attached the edited copy and that the caption doesn't name anyone you covered."
-        }
-      ]
+      "id": "send",
+      "title": "Check the attachment",
+      "body": "Save the public copy in a separate folder. Open the attachment from the draft post and check that it shows the edited picture, especially if the original has a similar filename."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Family Photo Privacy Guide",
+    "headline": "Family photo privacy guide",
     "author": {
       "@type": "Organization",
       "name": "Blur Face"

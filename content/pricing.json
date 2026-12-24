@@ -1,16 +1,11 @@
 {
-  "title": "Blur Face Pricing | Single Photos and Batch Review",
-  "description": "Compare free single-photo editing with Pro and Studio batch limits, monthly and yearly billing, and ZIP downloads.",
-  "h1": "Blur Face pricing",
-  "heroText": "Choose a plan for an occasional portrait or a whole event album.",
+  "title": "Blur Face Pricing | Batch Photo Plans",
+  "description": "Compare Blur Face pricing for Pro and Studio by monthly photo allowance, batch size and billing period.",
+  "h1": "Blur Face Pricing",
+  "heroText": "Choose a batch plan to review event photos together and download approved pictures in one ZIP.",
   "ctas": [
     {
-      "label": "Edit a photo free",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Subscribe to Pro monthly",
+      "label": "Choose Pro monthly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -18,7 +13,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Subscribe to Pro yearly",
+      "label": "Choose Pro yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -26,7 +21,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Subscribe to Studio monthly",
+      "label": "Choose Studio monthly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -34,7 +29,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Subscribe to Studio yearly",
+      "label": "Choose Studio yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -46,57 +41,54 @@
     {
       "id": "plans",
       "title": "Monthly or yearly",
-      "body": "Photos stay on your device. Payments go through Stripe.",
+      "body": "Subscription verified before batch export.",
       "items": [
         {
           "title": "Free",
-          "body": "$0 · One photo at a time · No sign-in · Original dimensions · No watermark"
+          "body": "$0. [Edit one photo at a time](/) and download a full-size PNG."
         },
         {
           "title": "Pro",
-          "body": "$10 a month · Review each photo · Adjust masks individually · Download approved results together · 500 photos per month · 50 photos per batch"
+          "body": "$10 a month. Review individual photos, correct masks and retry failures. Full-size PNGs. 500 photos per month, 50 photos per batch."
         },
         {
           "title": "Pro (yearly)",
-          "body": "$7/month equivalent · Save 30% · Billed $84 yearly · Individual review, mask edits and grouped downloads · 500 photos per month · 50 photos per batch"
+          "body": "$7 a month, billed $84 yearly. Save 30%. Individual review, mask corrections and retries. Full-size PNGs. 500 photos per month, 50 photos per batch."
         },
         {
           "title": "Studio",
-          "body": "$30 a month · Review larger sets · Correct individual masks · Collect approved files together · 2000 photos per month · 200 photos per batch"
+          "body": "$30 a month. Review individual photos, correct masks and retry failures. Full-size PNGs. 2000 photos per month, 200 photos per batch."
         },
         {
           "title": "Studio (yearly)",
-          "body": "$23/month equivalent · Save about 23% · Billed $276 yearly · Large-set review, individual corrections and grouped downloads · 2000 photos per month · 200 photos per batch"
+          "body": "$23 a month, billed $276 yearly. Save 23%. Individual review, mask corrections and retries. Full-size PNGs. 2000 photos per month, 200 photos per batch."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Which plan fits?",
-      "body": "Match your usual shoot to the way you deliver it.",
+      "title": "Compare capacity",
+      "body": "Match your largest shoot to the batch size and your full calendar to the monthly allowance.",
       "table": {
-        "caption": "Photo delivery by plan",
+        "caption": "Photo limits",
         "columns": [
-          "Task",
-          "Free",
+          "Limit",
           "Pro",
           "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Download",
-              "Single PNG",
-              "ZIP of approved PNGs",
-              "ZIP of approved PNGs"
+              "Photos per batch",
+              "50",
+              "200"
             ]
           },
           {
             "cells": [
-              "Review a 75-photo shoot",
-              "Individually",
-              "Split into two batches",
-              "One batch"
+              "Photos per month",
+              "500",
+              "2000"
             ]
           }
         ]
@@ -105,42 +97,59 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Already paid? [Sign in to restore access](/api/auth/google/start) before starting another subscription."
+      "body": "Annual savings compare one yearly payment with twelve monthly payments for the same plan."
     }
   ],
   "faq": [
     {
       "question": "When will I be charged?",
-      "answer": "You pay at checkout and renew at the selected rate each month or year until you cancel."
+      "answer": "You pay today and renew at the listed rate each month or year until you cancel."
     },
     {
-      "question": "Can I use a year's allowance at once?",
-      "answer": "No. Usage resets monthly even when you pay annually. For a single image, use the [free photo editor](/)."
+      "question": "Does annual billing pool my allowance?",
+      "answer": "No. Your allowance resets monthly even when you pay for a year."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "On the pricing page, choose Manage / cancel subscription. Access continues through the paid period. See [refunds and cancellation](/refunds/)."
+      "answer": "Follow the [cancellation instructions](/refunds/) to stop the next charge. Access continues through the paid period."
     },
     {
       "question": "How do I request a refund?",
-      "answer": "Send the charge date and reason to [billing support](/contact/) for review under the [refund policy](/refund/)."
+      "answer": "Check the [refund policy](/refund/) and [contact support](/contact/) with your purchase date and receipt reference."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Blur Face",
+            "item": "https://blurface.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://blurface.org/pricing/"
+          }
+        ]
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Pricing",
-        "item": "https://blurface.org/pricing/"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When will I be charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You pay today and renew at the listed rate each month or year until you cancel."
+            }
+          }
+        ]
       }
     ]
   }

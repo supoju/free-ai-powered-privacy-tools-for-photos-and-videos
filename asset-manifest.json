@@ -2,8 +2,8 @@
   "available": [
     "/images/graduation.jpg",
     "/images/vision-manifest.json",
-    "/images/entities/uses-per-month.svg",
-    "/images/entities/photos-per-batch.svg"
+    "/images/entities/photos-per-batch.svg",
+    "/images/entities/photos-per-month.svg"
   ],
   "missing": []
 }

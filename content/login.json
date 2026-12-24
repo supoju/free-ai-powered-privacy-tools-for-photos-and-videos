@@ -1,8 +1,8 @@
 {
   "title": "Sign in to Blur Face",
-  "description": "Use your Google account to access your Blur Face subscription and check batch export access.",
+  "description": "Sign in to verify your subscription for batch photo exports.",
   "h1": "Sign in to Blur Face",
-  "heroText": "Choose the Google account you used for your subscription so Blur Face can check your access to batch exports.",
+  "heroText": "Use the account you subscribed with to verify access to batch exports.",
   "ctas": [
     {
       "label": "Sign in with Google",
@@ -13,14 +13,14 @@
   ],
   "sections": [
     {
-      "id": "access",
-      "title": "After sign-in",
-      "body": "Signing in does not start a subscription. If you already have a plan, continue to [batch face blur](/batch-face-blur/)."
+      "id": "account",
+      "title": "Plan missing?",
+      "body": "Compare your account address with the one on your receipt. If they match, [contact support](/contact/) before buying again."
     },
     {
-      "id": "help",
-      "title": "Plan missing?",
-      "body": "Use the [support form](/contact/) to describe what happened and include the purchase date and any error message. Never send passwords, sign-in codes or card details."
+      "id": "single",
+      "title": "Editing one photo?",
+      "body": "Open the free [Blur Face photo editor](/) without signing in."
     }
   ],
   "schema": {

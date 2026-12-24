@@ -1,136 +1,77 @@
 {
   "title": "Blur License Plate Numbers at an Angle | Blur Face",
-  "description": "Blur license plate numbers in a photo for free. Fit four corners to each angled plate, check the edges and download a flattened PNG.",
+  "description": "Blur license plate numbers on several vehicles in one photo. Fit each mask to the plate’s corners and save a flattened PNG.",
   "h1": "Blur License Plate Numbers",
-  "heroText": "Blur license plate numbers for free on your device. You choose which plates to cover by hand, so you can leave a show car’s display plate clear while hiding a visitor’s registration.",
-  "ctas": [
-    {
-      "label": "Blur my plate",
-      "href": "#tool",
-      "primary": true
-    },
-    {
-      "label": "See how to fit corners",
-      "href": "#corners",
-      "primary": false
-    }
-  ],
+  "heroText": "Blur license plate numbers for free while keeping the bumper and paintwork clear. Set four corners around each plate so the blur follows the angle of the car in your photo.",
+  "ctas": [],
   "sections": [
     {
-      "id": "corners",
-      "title": "Fit the mask to the plate",
-      "body": "Choose a photo of the car and press Add plate. The four handles mark the area to blur. A plate seen from the side looks narrower at one end, so follow the edges you see rather than trying to make a perfect rectangle.",
+      "id": "fit",
+      "title": "Fit an angled plate",
+      "body": "In a front three-quarter view, the far end of a registration plate can look shorter than the near end. Use the printed surface as your guide.",
       "steps": [
         {
-          "title": "Set the near edge",
-          "body": "Drag the two closest corners just outside the plate frame. Leave a little room past the first letter and the registration sticker. Keep the handles in the same order around the plate."
+          "title": "Start along the top",
+          "body": "Place the first pair of corners just outside the upper border. Follow its slope even if the road behind the vehicle looks level."
         },
         {
-          "title": "Follow the slope",
-          "body": "Move the far corners to match the angle of the bumper. On a motorcycle, check the lower line of characters as carefully as the upper one. Keep each edge outside the printing along its entire length."
+          "title": "Match the lower edge",
+          "body": "Bring the bottom corners down past the lowest row of print. Leave a small margin for narrow characters that sit close to the rim."
         },
         {
-          "title": "Make small corrections",
-          "body": "Focus a handle and use the arrow keys for finer control. If a stroke of a digit still shows, move the two corners on that side outward together. Check that the other edges still cover their rows."
-        }
-      ]
-    },
-    {
-      "id": "parking",
-      "title": "Check the rest of the street",
-      "body": "A listing photo can include several vehicles. Work across the frame in one direction so you know which ones you have already checked.",
-      "items": [
-        {
-          "title": "Parked cars",
-          "body": "Look between the main car and the curb. A gap under a wing mirror may show most of the number on a neighboring car. Press Add plate again and place a separate mask there."
-        },
-        {
-          "title": "Reflections",
-          "body": "Inspect shop windows, glossy paint and rearview mirrors. Reversed lettering can still be read. Fit the corners to the reflection even if it runs at a different angle from the original."
-        },
-        {
-          "title": "Partial plates",
-          "body": "Follow both edges of the photograph. A few visible letters beside a distinctive vehicle or business sign may identify the owner locally. Cover any fragment you do not intend to publish."
-        }
-      ]
-    },
-    {
-      "id": "output",
-      "title": "Inspect the downloaded PNG",
-      "body": "Download PNG makes a full-size copy in your browser. Open that file in a photo viewer before posting it. The handles in the editor do not appear on the saved image.",
-      "steps": [
-        {
-          "title": "Read at full size",
-          "body": "Inspect the plate at actual pixels, especially the corners and high-contrast lettering. A small preview can hide details that become obvious when a buyer enlarges the picture."
-        },
-        {
-          "title": "Correct a gap",
-          "body": "Return to the editor without changing photos. Adjust the corners, download a fresh PNG and set aside the earlier copy. If you can still read the number through the blur, crop it out or use another shot."
+          "title": "Inspect both ends",
+          "body": "Compare the plate before and after editing. Look closely at the last character on the narrow side and the regional mark on the wide side."
         }
       ]
     },
     {
       "id": "listing",
-      "title": "What else does the listing reveal?",
-      "body": "Before attaching the photo, look at it as someone who has never visited the location. Decide whether the background tells that person more than the listing should.",
+      "title": "A used car listing",
+      "body": "In a driveway photo, the car for sale might fill the frame while a neighbour’s van appears through a gap in the fence.",
       "items": [
         {
-          "title": "People",
-          "body": "Check the windshield for passengers and the mirror for the photographer. The [face editor](/) lets you cover people separately without obscuring the entire interior."
+          "title": "The car for sale",
+          "body": "Check that the blur stops short of scratches or dents a buyer needs to see. If damage touches the plate frame, include a separate close-up of that area."
         },
         {
-          "title": "The pickup address",
-          "body": "House numbers, street signs and delivery labels can give away the exact location. A tighter crop often keeps the wheels and bodywork visible while removing the address."
+          "title": "Other vehicles",
+          "body": "Give the van its own mask. Scan the road beyond it for parked motorcycles with two rows of characters rather than one long strip."
         }
       ]
     },
     {
+      "id": "export",
+      "title": "Review the listing photo",
+      "body": "Download the flattened PNG and open it at full size. If you can still read a number through the blur, use another angle or cover the plate physically and retake the picture."
+    },
+    {
       "id": "return",
-      "title": "Cover a plate in your photo",
-      "body": "Start with the clearest view of the vehicle."
+      "title": "Start with one vehicle",
+      "body": "[Blur a license plate](#editor)"
     }
   ],
   "faq": [
     {
-      "question": "Does the editor find license plates automatically?",
-      "answer": "No. You choose each plate and position all four corners. Nothing depends on the country, alphabet or registration format."
+      "question": "What if a bike rack hides one corner?",
+      "answer": "Extend the two visible edges in your mind until they meet. Place the missing corner there so the mask covers fragments between the bars."
     },
     {
-      "question": "Can I use the same mask on a second photo?",
-      "answer": "Change photo opens a new picture. Place the corners again because even a slight change in camera position can expose a character."
+      "question": "Should I check reflections?",
+      "answer": "Yes. A polished tailgate or showroom window can show a second, reversed copy of a registration that is outside the frame."
+    },
+    {
+      "question": "Does this also hide the driver?",
+      "answer": "No. Use the [Blur Face photo editor](/) for people visible through the windscreen."
+    },
+    {
+      "question": "What else could identify my driveway?",
+      "answer": "House numbers and distinctive entrance signs can give away the address. Use the [location checklist](/guides/check-photo-location/) for a wider review."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Blur License Plate Numbers | Blur Face",
-        "url": "https://blurface.org/blur-license-plate/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I use a dashcam clip?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use a still frame from the clip. Editing that picture won’t change the other frames or the recording itself."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which version should I keep after a collision?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Keep the untouched original for any private report. Ask the insurer what it needs before sending an edited image as evidence."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Blur License Plate Numbers",
+    "applicationCategory": "MultimediaApplication"
   }
 }
