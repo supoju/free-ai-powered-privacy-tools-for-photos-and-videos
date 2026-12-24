@@ -86,8 +86,9 @@ try {
         await shot(route);
         await p.getByRole('main').getByRole('link',{name:handoff,exact:true}).click();
         await p.waitForURL(url => url.pathname === '/');
-        // Confirm the handoff link, then load the editor directly before driving its file input.
-        await p.goto(p.url(), {waitUntil:'networkidle'});
+        // Drive the editor reached by the real handoff, after its client has hydrated.
+        await p.waitForLoadState('networkidle');
+        await p.locator('input[type=file][data-tool-input]').first().waitFor({state:'attached'});
         await size();
       }
       // Seed a real photo with known metadata when its source has none.
@@ -129,6 +130,10 @@ try {
         await press('Add mask');
       }else if(route==='pixel-face-blur'){
         await l('[data-tool-input=block]').fill('24');await press('Compare sizes');await shot('compare');await press('Compare sizes');
+      }
+      if (['pixel-face-blur','batch-face-blur'].includes(route) && await l('.mask[aria-pressed=true]').count()===0) {
+        await press('Add mask');
+        check(`${route}: manual cover is active`, await l('.mask[aria-pressed=true]').count() > 0);
       }
       await size();await run.click();if(['pixel-face-blur','batch-face-blur'].includes(route))await press('Approve PNG');
       const link=l('a[download]');await link.waitFor({timeout:480000});await size();await shot(handoff ? route+'-result' : route);
