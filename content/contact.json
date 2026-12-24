@@ -1,34 +1,55 @@
 {
-  "title": "Contact Blur Face Support",
-  "description": "Report a photo editing problem, suggest a feature or ask about a charge or data deletion.",
-  "h1": "Contact Blur Face Support",
-  "heroText": "Use this form to send the owner a message. Include an address for the reply, but leave out private photos and payment details.",
+  "title": "Blur Face: Contact Support",
+  "description": "Use the support form for face covers, PNG export, suggestions, billing or privacy requests.",
+  "h1": "Contact support",
+  "heroText": "Use the form on this page to tell us what you need help with.",
   "ctas": [],
   "sections": [
     {
-      "id": "editor",
-      "title": "Photo editing help",
-      "body": "Support cannot recover a local file you lost.",
+      "id": "message",
+      "title": "What to include",
+      "body": "Describe the issue without attaching a private photo or sharing a password.",
       "items": [
         {
-          "title": "Unexpected result",
-          "body": "Name the tool, device, browser and input format. Describe what you expected and what appeared in the saved picture instead."
+          "title": "Editing or exporting",
+          "body": "Name your browser, device and file type. Tell us what the [photo editor](/) did and what you expected instead."
         },
         {
-          "title": "Missing feature",
-          "body": "Describe the photo task you couldn't finish and what you need the final image to look like."
+          "title": "A feature suggestion",
+          "body": "Describe the photo editing job you cannot finish today."
+        },
+        {
+          "title": "A payment question",
+          "body": "Give the charge date and receipt reference. For next steps, see [refunds and cancellation](/refund/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Tell us which account or support message the request concerns and what you want done with it."
         }
       ]
     },
     {
-      "id": "requests",
-      "title": "Billing and privacy",
-      "body": "For a charge, include the plan, date and receipt reference. For a privacy or deletion request, identify the account or message and specify the data involved."
+      "id": "limits",
+      "title": "What we cannot recover",
+      "body": "We cannot restore an original photo from an exported copy or remove copies someone has posted elsewhere."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Blur Face Support"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blur Face",
+        "item": "https://blurface.org/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://blurface.org/contact/"
+      }
+    ]
   }
 }

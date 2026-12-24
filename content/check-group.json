@@ -1,0 +1,55 @@
+{
+  "title": "Group Photo Privacy Checklist | Blur Face",
+  "description": "Use a group photo privacy checklist to decide who can appear, inspect the background and review the file before posting.",
+  "h1": "Group Photo Privacy Checklist",
+  "heroText": "Use this group photo privacy checklist before you post an event, club or class picture. Decide whose faces can appear based on who will see the post.",
+  "ctas": [
+    {
+      "label": "Prepare a group photo",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "checklist",
+      "title": "Review the whole frame",
+      "body": "Work from the people the photo is meant to show to the details a viewer could spot at full size.",
+      "steps": [
+        {
+          "title": "Match permission to the audience",
+          "body": "Someone who agreed to a photo in a private club chat may not want to appear on a public event page. Keep faces visible for people who agreed to that audience; cover others or pick a different frame."
+        },
+        {
+          "title": "Look beyond the front row",
+          "body": "Scan the back row, edges and reflections for faces. Then look for name badges, school logos and signs that could identify someone even after their face is hidden."
+        },
+        {
+          "title": "Read the post as a stranger",
+          "body": "Check the caption and tags for names tied to people you covered. If the venue is sensitive, [check the saved photo for location clues](/guides/check-photo-location/) before attaching it."
+        }
+      ]
+    },
+    {
+      "id": "multiple-photos",
+      "title": "Review an album separately",
+      "body": "With subscriber batch export, review covers on each photo before packaging the album. A person who is outside the frame in one shot may appear at the edge of the next."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the group photo has already been posted?",
+      "answer": "Replace or remove the post where you control it. If others reposted the original, ask them directly to remove or replace their copies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Group Photo Privacy Checklist",
+    "url": "https://blurface.org/guides/check-group-photos/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Blur Face"
+    }
+  }
+}

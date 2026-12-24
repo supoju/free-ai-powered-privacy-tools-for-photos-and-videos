@@ -1,7 +1,7 @@
 {
   "name": "Blur Face",
   "short_name": "Blur Face",
-  "description": "Choose who stays visible, cover bystanders and check your edited photo before downloading a full-size PNG.",
+  "description": "Choose which faces stay visible, cover missed faces, and download a watermark-free PNG without location metadata. Your photo stays on your device.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffda43",

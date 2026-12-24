@@ -1,24 +1,28 @@
 {
-  "title": "Pixel Face Blur | Blur Face",
-  "description": "Use pixel face blur to cover faces with square blocks and check the exported photo before downloading.",
-  "h1": "Pixel Face Blur",
-  "heroText": "[Pixel face blur](/pixel-face-blur/) starts with square blocks. Adjust their size on your device until facial features are hard to distinguish.",
+  "title": "Pixelate a Face | Blur Face",
+  "description": "Face pixelation is not available here. If you only need to conceal a face, use the free photo cover editor.",
+  "h1": "Pixelate a Face",
+  "heroText": "Face pixelation is not available here. If your image needs the look of a mosaic, a plain cover is a different result.",
   "ctas": [],
   "sections": [
     {
-      "id": "faces",
-      "title": "Choose who stays visible",
-      "body": "Keep a friend clear by revealing their face. Draw a mask over any profile that face detection missed."
+      "id": "alternative",
+      "title": "When a cover works",
+      "body": "For a photo of a speaker with an audience behind them, you can [cover audience faces in the free editor](/) while keeping the speaker visible."
     },
     {
-      "id": "file",
-      "title": "Compare before and after",
-      "body": "The editor reopens the full-size PNG or JPEG so you can compare it with the original and confirm the result before download. Editing cancels the old download link, not copies already saved."
+      "id": "context",
+      "title": "Look beyond the face",
+      "body": "Clothing, name tags and the setting can still identify someone. For a public event photo, use the [group photo privacy checklist](/guides/check-group-photos/) to review those clues."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Pixel Face Blur"
+    "@type": "WebPage"
   }
 }

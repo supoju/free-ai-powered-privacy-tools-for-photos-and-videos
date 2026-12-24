@@ -1,0 +1,23 @@
+{
+  "title": "Pixelate a Face: Legacy Address | Blur Face",
+  "description": "This older address leads to the current face pixelation information. Use the free photo editor if a face cover works for your photo.",
+  "h1": "Pixelate a Face",
+  "heroText": "This is an older address for face pixelation. See [pixelation availability](/pixelate-face/) before choosing how to conceal a face.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "single-photo-option",
+      "title": "Cover a face instead",
+      "body": "If you only need to hide the face and do not need a mosaic, use the [free photo editor](/)."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

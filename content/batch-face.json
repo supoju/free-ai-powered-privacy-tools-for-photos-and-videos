@@ -1,0 +1,48 @@
+{
+  "title": "Batch Face Blur | Blur Face",
+  "description": "Batch face blur for event photos: review each photo separately and package the finished PNGs in one ZIP with a subscription.",
+  "h1": "Batch Face Blur",
+  "heroText": "Batch face blur is for event sets that need a separate privacy decision for each frame. The batch editor is not open for use from this page.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "workflow",
+      "title": "Review an event set",
+      "body": "The subscription workflow uses local processing for JPEG, PNG or WebP photos. At a school awards night, for example, a presenter may stay visible while children in the background need covers.",
+      "steps": [
+        {
+          "title": "Group the delivery",
+          "body": "Separate the files destined for a public recap from photos you intend to send privately. The audience determines which faces you need to cover."
+        },
+        {
+          "title": "Review each frame",
+          "body": "Check the face candidates for that photo. Keep the people you intend to show visible and use manual masks for anyone the editor misses."
+        },
+        {
+          "title": "Save the set",
+          "body": "Batch export packages the reviewed full-size PNGs in a ZIP, with no watermark and without source location metadata."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Check the delivered copies",
+      "body": "Open the ZIP before sending it and check the exported frames, not the originals. If you only need to deliver one image, use the [free photo editor](/)."
+    },
+    {
+      "id": "entitlements",
+      "title": "Plan limits",
+      "body": "See [subscription pricing and batch limits](/pricing/) to compare plans. This is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I review near-duplicate event photos?",
+      "answer": "Yes. A guest who is behind a speaker in one frame may be visible in the next. Review each image you send, even when the photos were taken seconds apart."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
