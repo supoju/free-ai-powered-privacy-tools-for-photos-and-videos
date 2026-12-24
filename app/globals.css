@@ -89,3 +89,5 @@ html .ss-header,html .ss-footer,html .ss-tool{font-family:'Public Sans Variable'
 .samplePrints figcaption {font-weight:650;color:#004f4b}
 
 .drawDrop .drawSample{background:none;color:#004f4b;text-decoration:underline;min-height:44px;cursor:pointer}.drawDrop .drawSample:hover{color:#001b18}
+/* Filled links use the same foreground as primary buttons, even on hover. */
+a.ss-primary:is(:hover,:focus-visible,:active){color:var(--on-accent,#fff)}
