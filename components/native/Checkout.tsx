@@ -16,7 +16,7 @@ export function Restore(){
    set(active?u.bfRestored:u.bfRestoreHelp);track('restore_result',{active});
   }catch{set(u.bfRestoreError);track('restore_error')}
  }
- return <><button type="button" className="underline" disabled={message===u.bfRestoreChecking} onClick={refresh}>{u.bfRestore}</button> <span role="status">{message}</span></>
+ return <><button type="button" className="underline" data-shipsite-restore-purchase="" disabled={message===u.bfRestoreChecking} onClick={refresh}>{u.bfRestore}</button> <span role="status">{message}</span></>
 }
 let pending: Promise<Record<string,string>> | undefined;
 function activeOffers() {

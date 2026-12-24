@@ -69,7 +69,14 @@ async function readAccount(): Promise<void> {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+      if (signedIn) {
+        // The billing lookup also resolves purchases made as a guest.
+        const entitlement = await fetch("/api/pay/plan", { credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(4000) })
+          .then((res) => res.ok ? res.json() : null).catch(() => null);
+        const plan = entitlement?.active === true && typeof entitlement.plan === "string" ? entitlement.plan : signedIn.plan;
+        publish({ status: "signed-in", ...signedIn, plan, subscription: plan !== "free" });
+        return;
+      }
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
