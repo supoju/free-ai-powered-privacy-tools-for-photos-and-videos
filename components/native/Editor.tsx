@@ -117,8 +117,10 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
     setOpt(defaults);
     setZoom(1);
   }
-  async function load(files: FileList | File[] | null, cached?: Box[], keep=false) {
+  const sampleRun = useRef(false);
+  async function load(files: FileList | File[] | null, cached?: Box[], keep=false, isSample = false) {
     if (!files?.length) return;
+    sampleRun.current = isSample;
     reset(keep);
     const token = job.current;
     if (files.length > 1 && Array.from(files).every(file => /^image\/(png|jpeg|webp)$/.test(file.type))) {
@@ -151,7 +153,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
       source.close();
       return;
     }
-    track("task_start", { tool: "face-proof" });
+    if (!sampleRun.current) track("task_start", { tool: "face-proof" });
     setImage(source);
     if (cached) {
       setPreset(true);
@@ -275,7 +277,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
         return;
       }
       setProof(url);
-      track("task_complete", { tool: "face-proof" });
+      if (!sampleRun.current) track("task_complete", { tool: "face-proof" });
       setZoom(1);
     } catch {
       if (token === job.current) setMessage("Could not create or verify this format. Your edits are still here. Try again.");
@@ -329,6 +331,10 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
               </label>
               <p>{u.bfHint}</p>
             </Dropzone>
+
+          </div>
+        )}
+        {!image && !busy && !queue.length && (
             <button data-shipsite-sample="" data-sample="" data-example="graduates" onClick={async () => {
               const ticket = invalidate();
               setBusy(u.bfLoad);
@@ -345,10 +351,9 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                   {x:0.6583271391361203, y:0.10017883025010543, w:0.15845436613174835, h:0.16545370673097093, score:0.9345136421699074, on:true},
                   {x:0.4436653003381149, y:0.19093840446451063, w:0.17739763178747403, h:0.18461671207177352, score:0.9344833240155265, on:true},
                 ] : undefined;
-                if (ticket === job.current) await load(dt.files, cached);
+                if (ticket === job.current) await load(dt.files, cached, true, true);
               } catch { if(ticket === job.current) { setBusy(""); setMessage("Could not load the example. Check your connection and try again."); } }
             }}>{u.bfExample}</button>
-          </div>
         )}
         {image && (
           <div className="viewport" data-state={state}>
@@ -450,7 +455,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                     }catch{setMessage(u.bfPackError)}}}>{u.bfApprove}</button> : <a
                       className="ss-primary"
                       href={proof}
-                      data-download="" data-shipsite-export={ext}
+                      data-download="" data-shipsite-export={sampleRun.current ? undefined : ext}
                       download={`blur-face.${ext}`}
                     >
                       {label(u.bfDownload)}

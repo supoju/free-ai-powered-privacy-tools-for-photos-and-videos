@@ -91,3 +91,33 @@ html .ss-header,html .ss-footer,html .ss-tool{font-family:'Public Sans Variable'
 .drawDrop .drawSample{background:none;color:#004f4b;text-decoration:underline;min-height:44px;cursor:pointer}.drawDrop .drawSample:hover{color:#001b18}
 /* Filled links use the same foreground as primary buttons, even on hover. */
 a.ss-primary:is(:hover,:focus-visible,:active){color:var(--on-accent,#fff)}
+
+/* The photo editor's yellow work surface frames a quiet, bounded tool. */
+.bf-tool-page > .ss-hero { background: #ffda43; }
+.bf-tool-page .ss-hero h1 { color: #172e31; text-wrap: balance; }
+.bf-tool-page .studio { background: #fff; color: #172e31; border-color: #526260; }
+.bf-tool-page .studio :is(.ss-dropzone, .ss-drop) { background-color: #fff2af; border-color: #526260; }
+.bf-tool-answer .ss-lead, .bf-tool-answer p { max-width: 80ch; margin-inline: auto; text-wrap: pretty; }
+.bf-sample { margin-inline: auto; max-width: 44rem; }
+.bf-sample .samplePrints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 3vw, 1.5rem); }
+.bf-sample figure { min-width: 0; margin: 0; }
+.bf-sample img { display: block; width: 100%; height: auto; }
+
+.bf-pricing .display-intro { padding-bottom: 0; }
+.bf-pricing .bf-tier strong[data-shipsite-price] { font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.18; font-variant-numeric: tabular-nums; }
+.bf-billing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-block: 1rem; }
+.bf-billing-actions :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; }
+.bf-account-panel { background: #fff2af; border-radius: 12px; padding: clamp(1rem, 4vw, 2rem); max-width: 38rem; margin-inline: auto; display: grid; justify-items: start; gap: 1rem; text-align: left; }
+.bf-login .ss-lead { margin-inline: auto; max-width: 76ch; }
+
+/* Shared photo-editor chrome */
+html .bf-header { background:#ffda43;color:#172e31;border:0 }
+html .bf-header .ss-header-row { min-height:64px }
+.bf-header .ss-header-nav { gap:clamp(12px,2vw,28px) }
+.bf-header :is(.ss-header-drop,.ss-header-drawer) { background:#fff;color:#172e31;border:1px solid #526260;border-radius:12px;padding:10px }
+.bf-header :is(.ss-header-nav a,.ss-header-group summary,.ss-header-drawer a):hover { text-decoration:underline;text-underline-offset:.25em }
+.bf-header .ss-header-menu summary:hover { background:#fff2af }
+html .bf-footer { background:#fff2af;color:#172e31;border:0 }
+.bf-footer .ss-footer-columns a { min-height:24px;align-content:center }
+.bf-footer .ss-footer-columns a:hover { text-decoration:underline;text-underline-offset:.25em }
+@media(max-width:400px){html .bf-header .ss-header-row{min-height:56px}.bf-header .brand{gap:4px}}
