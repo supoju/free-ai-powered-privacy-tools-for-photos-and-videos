@@ -321,7 +321,7 @@ export async function api(request, env) {
       !/^[-\da-f]{36}$/i.test(b.request_id)
     )
       return fail("invalid_input");
-    const expires = new Date(Date.now() + 900000).toISOString();
+    const expires = new Date(Math.min(Date.now() + 900000, Date.parse(resets_at), Date.parse(sub.expires))).toISOString();
     await sql(
       `INSERT OR IGNORE INTO batches SELECT ?,?,?,?,?,?,'held',0 FROM (${usage}) WHERE used+reserved+?<=?`,
       uid(),
@@ -344,6 +344,7 @@ export async function api(request, env) {
     if (
       !row ||
       row.status !== "held" ||
+      row.period !== period ||
       row.expires <= now ||
       row.reserved !== b.count
     )
@@ -363,11 +364,12 @@ export async function api(request, env) {
     if (!Number.isInteger(count) || count < (p === "batch/complete" ? 1 : 0))
       return fail("invalid_input");
     const consume = sql(
-      `UPDATE batches SET charged=?,status=? WHERE id=? AND owner=? AND status='held' AND reserved>=? AND expires>? RETURNING *`,
+      `UPDATE batches SET charged=?,status=? WHERE id=? AND owner=? AND period=? AND status='held' AND reserved>=? AND expires>? RETURNING *`,
       count,
       count ? "complete" : "released",
       b.batch_id,
       owner,
+      period,
       count,
       now,
     );

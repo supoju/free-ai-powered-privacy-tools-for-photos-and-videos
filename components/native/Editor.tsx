@@ -76,22 +76,30 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
   },[]);
   useEffect(()=>()=>{if(bundle) URL.revokeObjectURL(bundle)},[bundle]);
   const offer={id:'pro',tierId:'pro',href:'/api/pay/checkout?plan=pro',button:u.bfPro,terms:u.bfTerms};
+  // A lost completion response must not charge the same reviewed set twice.
+  const pendingZip=useRef<{files:Blob[],request:string,id?:string}|null>(null);
   async function pack(){
     setMessage('');setBusy(u.bfPacking);
-    let id='';
     try{
-      const file=await archive(results.current);
-      const successful=results.current.size;
-      id=(await batchRequest('authorize',{request_id:crypto.randomUUID(),count:successful})).batch_id;
-      await batchRequest('complete',{batch_id:id,successful});
+      const snapshot=new Map(results.current);
+      const files=[...snapshot.values()];
+      const file=await archive(snapshot);
+      const successful=files.length;
+      let pending=pendingZip.current;
+      if(!pending || pending.files.length!==successful || pending.files.some((blob,i)=>blob!==files[i])){
+        pending=pendingZip.current={files,request:crypto.randomUUID()};
+      }
+      pending.id ??= (await batchRequest('authorize',{request_id:pending.request,count:successful})).batch_id;
+      await batchRequest('complete',{batch_id:pending.id,successful});
+      pendingZip.current=null;
       setBundle(URL.createObjectURL(file));
-    }catch{
-      if(id) batchRequest('release',{batch_id:id}).catch(()=>{});
+    }catch(error){
+      if(error instanceof Error && error.message==='409') pendingZip.current=null;
       setMessage(u.bfPackError);
     }finally{setBusy('')}
   }
   function reset(keep=false) {
-    if(!keep){edits.current.clear();setQueue([]);setIndex(0);results.current.clear();setBundle('')}
+    if(!keep){pendingZip.current=null;edits.current.clear();setQueue([]);setIndex(0);results.current.clear();setBundle('')}
     setApproved('');
     invalidate(false);
     setLimit(false);

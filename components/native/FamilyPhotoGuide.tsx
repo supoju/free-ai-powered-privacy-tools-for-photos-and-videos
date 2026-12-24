@@ -9,7 +9,7 @@ export default function FamilyPhotoGuide({ content: c, config, route }: NativeRo
       <SiteHeader config={config} route={route} />
       <main id="main">
         <Section className="[&_h1]:text-5" title={c.h1} level={1} lead={inline(c.heroText)}>
-          <p>Last updated <time dateTime="2026-12-20" itemProp="dateModified">December 20, 2026</time></p>
+          {route.path.startsWith("/guides/") ? <p>Last updated <time dateTime="2026-12-24">December 24, 2026</time></p> : <p>Last updated <time dateTime="2026-12-20" itemProp="dateModified">December 20, 2026</time></p>}
         </Section>
         {c.sections.map((s, i) => (
           <Section key={s.id} id={s.id} title={s.title} band={i === 0} lead={inline(s.body)}>

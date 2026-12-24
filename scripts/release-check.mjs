@@ -60,3 +60,27 @@ if(process.env.NEXT_PUBLIC_BUILD_ENV==='production'){
  }
  console.log(JSON.stringify({stage:'production export, not deployment',checkedAt:new Date(),pages:pages.map(r=>[r.path,r.lastModified])}));
 }
+if(production){
+ const {createServer}=await import('node:http');
+ const server=createServer((req,res)=>{
+  const file=`dist${req.url}index.html`;
+  if(!/^\/(?:[a-z0-9-]+\/)*$/.test(req.url)||!fs.existsSync(file)){res.writeHead(404);res.end();return}
+  res.setHeader('Content-Type','text/html');fs.createReadStream(file).pipe(res);
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+ const xml=fs.readFileSync('dist/sitemap.xml','utf8');
+ for(const {path,state,approvedCommit} of queue){
+  const response=await fetch(`http://127.0.0.1:${server.address().port}${path}`);
+  assert.equal(response.status,state==='released'?200:404,path);
+  if(state==='released'){
+   const body=await response.text();
+   assert(/<h1\b/.test(body),path);
+   assert(path.startsWith('/guides/')?/<h2\b/.test(body):/<input\b[^>]*type="file"/.test(body),path);
+   const record=xml.split('<url>').find(x=>x.includes(`<loc>${new URL(path,process.env.NEXT_PUBLIC_SITE_URL).href}</loc>`));
+   assert.equal(Date.parse(record?.match(/<lastmod>([^<]+)/)?.[1]),Date.parse(site.routes.find(r=>r.path===path).lastModified),path);
+  }
+  console.log(JSON.stringify({stage:'local export HTTP',path,state,status:response.status,approvedCommit,checkedAt:new Date()}));
+ }
+ }finally{server.close()}
+}
