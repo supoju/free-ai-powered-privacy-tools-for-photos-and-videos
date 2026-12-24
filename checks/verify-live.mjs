@@ -83,7 +83,15 @@ try {
       await p.goto(new URL('/'+route+'/',base).href);await p.waitForLoadState('networkidle');await p.waitForTimeout(600);await size();
       const original=await sharp(file).metadata(),start=Date.now();
       await l('input[type=file]').first().setInputFiles(file);
-      const run=l('[data-tool-run]');await run.waitFor({timeout:120000});
+      const run=l('[data-tool-run]');
+      try { await run.waitFor({timeout:120000}); } catch (cause) {
+        const status = await l('main').innerText().catch(() => 'Main content unavailable');
+        const selection = await l('input[type=file]').first().evaluate(input => ({
+          count: input.files?.length ?? 0,
+          bytes: input.files?.[0]?.size ?? 0,
+        })).catch(() => null);
+        throw new Error(`${p.url()} did not become ready at ${width}px; selected: ${JSON.stringify(selection)}; ${status.slice(0, 320)}`, {cause});
+      }
       if(route==='blur-part-of-image'){
         await l('input[type=range]').press('ArrowRight');
         const c=l('main canvas').first();await c.scrollIntoViewIfNeeded();const {x,y,width:w,height:h}=await c.boundingBox();
