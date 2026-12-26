@@ -1,0 +1,7 @@
+# Contact form delivery
+
+The form saves to the existing D1 contact table before attempting to send. Apply `0004_contact_mail.sql` to each environment before deploying. `CONTACT_EMAIL` is the native Cloudflare send binding, restricted to `support@blurface.org`; it does not use a mail API key. The visitor address is used only as Reply-To, never as the sender or destination.
+
+Once the account's existing Email Sending authorization and exact sender have been confirmed, set `CONTACT_EMAIL_FROM` on the appropriate Worker using its server-side secret settings. Do not guess a sender, create a new subscription, or expose the value through a `NEXT_PUBLIC_` setting. Leave the sender unset in environments that should only save messages. Verify Cloudflare accepts the destination-restricted binding during deployment. See [Worker API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/) and [binding restrictions](https://developers.cloudflare.com/email-service/configuration/send-bindings/).
+
+A Cloudflare message ID means acceptance, not inbox receipt. Only explicit pre-acceptance rejections are eligible for retry. Unknown errors and interrupted sends keep the D1 claim: retrying them could deliver a duplicate, so the visitor is directed to the existing email link. The saved record remains available in all these cases. Never test by submitting fabricated messages on production.

@@ -1,3 +1,4 @@
+import { deliverContact } from "./contact-mail.mjs";
 import { billing } from "./billing.mjs";
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -93,6 +94,7 @@ export async function api(request, env) {
       ) ||
       email.length > 254 ||
       !/^\S+@[^@\s]+\.\S+$/.test(email) ||
+      !/^[^@\s,<>\x00-\x1f\x7f]+@[^@\s,<>\x00-\x1f\x7f]+\.[^@\s,<>\x00-\x1f\x7f]+$/.test(email) ||
       subject.length > 150 ||
       message.length > 4000
     )
@@ -110,15 +112,22 @@ export async function api(request, env) {
       ).hits > 10
     )
       return fail("rate_limited", 429);
-    const id = uid();
-    await sql(
-      "INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)",
-      id,
-      "/contact/",
-      JSON.stringify({ email, subject, message }),
-      now,
+    if (b.submissionId !== undefined && (
+      typeof b.submissionId !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(b.submissionId)
+    )) return fail("invalid_submission_id");
+    const id = b.submissionId ?? uid();
+    const payload = JSON.stringify({ email, subject, message });
+    const inserted = await sql(
+      "INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?) ON CONFLICT(id) DO NOTHING",
+      id, "/contact/", payload, now,
     ).run();
-    return json({ ok: true, id, stored: true });
+    if (!inserted.meta.changes) {
+      const saved = await sql("SELECT payload FROM shipsite_contact_messages WHERE id=?", id).first();
+      if (saved?.payload !== payload) return fail("submission_conflict", 409);
+    }
+    const delivery = await deliverContact(env, sql, id, email, message);
+    return json({ ok: true, id, stored: true, delivery });
   }
   const ready = !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
     cookie = (name) =>

@@ -74,3 +74,11 @@ database_id = "5f447687-000c-48e5-a887-6c3893b50830"
 binding = "DB"
 database_name = "blurface-9f11136e-production"
 database_id = "6f684821-b663-4340-b990-ddf511b38f64"
+
+[[env.preview.send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "support@blurface.org"
+
+[[env.production.send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "support@blurface.org"
