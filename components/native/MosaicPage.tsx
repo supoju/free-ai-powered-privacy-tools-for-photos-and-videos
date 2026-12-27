@@ -1,9 +1,11 @@
+import { Fragment } from "react";
 import {ToolSection} from "./HomePage";
 import type { NativeRouteProps } from "./registry";
 import { HeroTool, Section, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Editor from "./Editor";
+import pixelate from "@/content/pixelate-face.json";
 export default function MosaicPage({
   content: c,
   config,
@@ -26,7 +28,16 @@ export default function MosaicPage({
           </HeroTool>
         )}
         {!availabilityOnly && <Section className="bf-tool-answer"><p>{inline(c.heroText)}</p></Section>}
-        {c.sections.map((s) => <ToolSection key={s.id} s={s} c={c} mode="mosaic" u={u}/>)}
+        {c.sections.map((s) => {
+          const section = <ToolSection key={s.id} s={s} c={c} mode="mosaic" u={u}/>;
+          // The legacy pixelate URL redirects here with its fragment intact.
+          if (availabilityOnly || s.id !== "single-photo-option") return section;
+          const context = pixelate.sections.find(item => item.id === "context");
+          return <Fragment key={s.id}>
+            <div id="alternative">{section}</div>
+            {context && <ToolSection s={context} c={c} mode="mosaic" u={u}/>}
+          </Fragment>;
+        })}
       </main>
       <SiteFooter config={config} />
     </>
