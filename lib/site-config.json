@@ -1179,6 +1179,10 @@
           "href": "/contact/"
         },
         {
+          "label": "support@blurface.org",
+          "href": "mailto:support@blurface.org"
+        },
+        {
           "label": "Sign In",
           "href": "/login/"
         },

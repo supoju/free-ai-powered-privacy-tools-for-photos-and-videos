@@ -87,55 +87,55 @@
     },
     {
       "id": "review-regions",
-      "title": "Catch the faces a scan misses",
-      "body": "Work across the frame rather than returning to the biggest face. Small, turned or partly hidden faces still need a decision.",
+      "title": "Where to look again",
+      "body": "Scan the entire frame in a consistent order. Starting at a corner and moving across each row helps you finish the check without continually returning to the people in front.",
       "items": [
         {
-          "title": "Frame edges",
-          "body": "Look for guests cut off at the sides or at the bottom of the crop."
+          "title": "At the edges",
+          "body": "Look where the frame cuts through a head. Half a face near the border can matter as much to the person in it as a face in the center."
         },
         {
-          "title": "Back rows",
-          "body": "Zoom into crowds and check between shoulders for small faces."
+          "title": "Behind the front row",
+          "body": "Check the gaps between shoulders. Someone standing farther from the camera may show only an eye and a cheek between two people nearer the lens."
         },
         {
-          "title": "Side profiles",
-          "body": "A nose or jaw can remain clear even when a mask is centered over the eyes."
+          "title": "In reflections",
+          "body": "Check mirrors, shop windows, and shiny display cases. A person standing out of frame can still be visible in the picture through the glass."
         },
         {
-          "title": "Reflections",
-          "body": "Inspect mirrors, windows and polished surfaces separately from the people standing in front of them."
+          "title": "On screens and posters",
+          "body": "Background monitors or wall photos can contain recognizable faces too. Decide whether those people belong in the version you are sharing, even if they were not at the event."
         },
         {
-          "title": "Background pictures",
-          "body": "Look for people on screens, posters and photos within the image."
+          "title": "Under hats and in shadows",
+          "body": "A cap brim or dim light can hide part of a face from an automatic scan. Spend extra time on people looking sideways or down."
         }
       ]
     },
     {
       "id": "sharing-context",
-      "title": "Choose a version for the audience",
-      "body": "A photo for the participants and a photo for a public event recap may need different covers. Decide who needs to be visible before you send either version.",
+      "title": "When to cover a face",
+      "body": "Decide who the image is for before you edit. A private album for participants and a publicly searchable event recap do not necessarily need the same version.",
       "items": [
         {
-          "title": "Class photos",
-          "body": "Check the school’s sharing rules. Cover faces of students who should not appear in a public copy."
+          "title": "School and club updates",
+          "body": "A photo of a prize table can show what students made without showing each student. Check the school’s publication policy before using a photo of children in a newsletter."
         },
         {
-          "title": "Event recaps",
-          "body": "Distinguish the people featured in the story from guests who happened to walk through the frame."
+          "title": "Bystanders in event photos",
+          "body": "In a street fair recap, keep the focus on the stallholder who agreed to be featured. Consider covering passersby who happened to cross behind the stall."
         },
         {
-          "title": "Private groups",
-          "body": "Treat the image as something that can be forwarded. Do not rely on a chat’s membership to protect a sensitive detail."
+          "title": "Sales and rental listings",
+          "body": "Review photos of furnished rooms for family portraits left on the wall. A listing is about the property, and displaying the people who live there rarely adds useful information."
         },
         {
-          "title": "Work photos",
-          "body": "Look for visitor badges, computer screens and wall notices that the face masks did not touch."
+          "title": "Public team updates",
+          "body": "For a work event, match the image to what the caption actually announces. A speaker portrait may do the job better than a wide shot that includes several attendees."
         },
         {
-          "title": "Public reports",
-          "body": "If an identity cannot be protected by covering it, consider cropping out the detail or choosing a different photo."
+          "title": "Images used as documentation",
+          "body": "When a photo documents a repair or incident, keep the original separately. Use the edited copy for the audience that needs to see the condition, not everybody who was nearby."
         }
       ]
     },
