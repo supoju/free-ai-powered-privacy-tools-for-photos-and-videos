@@ -38,7 +38,12 @@ export default function PrivacyPage({
                     <a href="/">Blur faces in a photo</a>
                   </p>
                 )}
-                {i === 3 ? <a href="/contact/">{u.bfRights}</a> : null}
+                {s.id === "rights-contact" && (
+                  <p>
+                    <a href="/contact/">{u.bfRights}</a> or email{" "}
+                    <a href="mailto:support@blurface.org">support@blurface.org</a>.
+                  </p>
+                )}
               </Section>
             ))}
           </div>

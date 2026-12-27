@@ -31,6 +31,12 @@ export default function TermsPage({
                 band={i === 5}
                 lead={inline(s.body)}
               >
+                {s.id === "changes-to-these-terms" && (
+                  <p>
+                    Questions about these terms? Email{" "}
+                    <a href="mailto:support@blurface.org">support@blurface.org</a>.
+                  </p>
+                )}
                 {i === 6 ? <a href="/">{u.bfReturn}</a> : null}
               </Section>
             ))}
