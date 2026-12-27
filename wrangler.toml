@@ -40,6 +40,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+CONTACT_EMAIL_FROM = "contact@blurface.org"
 SHIPSITE_PROJECT_ID = "prj_9f11136e-a23"
 NEXT_PUBLIC_SITE_URL = "https://prj-9f11136e-a23-free-ai-powered.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -61,6 +62,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+CONTACT_EMAIL_FROM = "contact@blurface.org"
 SHIPSITE_PROJECT_ID = "prj_9f11136e-a23"
 NEXT_PUBLIC_SITE_URL = "https://blurface.org"
 SHIPSITE_ENVIRONMENT = "production"
