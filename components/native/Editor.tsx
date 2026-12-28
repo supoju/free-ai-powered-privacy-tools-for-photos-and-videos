@@ -182,12 +182,20 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
         copy.close();
         return;
       }
-      const scan = (worker.current = new Worker("/vision/scan.mjs", {
+      const scan = new Worker("/vision/scan.mjs", {
         type: "module",
-      }));
-      scan.onerror = () => fail(true);
+      });
+      // Let module startup finish even on immediate cancellation. Never transfer
+      // the photo until the detector is listening and this job is still active.
+      scan.onerror = () => { copy.close(); scan.terminate(); fail(true); };
       scan.onmessage = ({ data }) => {
-        if (token !== job.current) return;
+        if (token !== job.current) { copy.close(); scan.terminate(); return; }
+        if (data.ready) {
+          worker.current = scan;
+          try { scan.postMessage({ image: copy, deep }, [copy]); }
+          catch { copy.close(); fail(); }
+          return;
+        }
         if (data.error) {
           fail(data.load);
           return;
@@ -209,7 +217,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
         setBusy(deep?"Deep Scan":u.bfScan);
         setProgress(data.step / data.total);
         if (data.step === data.total) {
-          scan.terminate();
+          if (worker.current === scan) worker.current = null;
           if (rescan) {
             setHistory([...history.slice(-39), boxes]);
             setBoxes([...data.boxes, ...boxes.filter(b => b.score === undefined)]);
@@ -218,7 +226,6 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
           setBusy("");
         }
       };
-      scan.postMessage({image:copy,deep}, [copy]);
     } catch {
       fail();
     }

@@ -59,16 +59,27 @@ async function scan(image,gpu){
   }
   const outputs=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',buffer,[1,3,size,size])});
   decode(outputs,x,y,scale,w,h,boxes);
-  postMessage({boxes:distinct(boxes),step:i+1,total:tiles.length});
+  const report={boxes:distinct(boxes),step:i+1,total:tiles.length};
+  if(report.step===report.total){
+   await session.release();
+   return report;
+  }
+  postMessage(report);
  }
  await session.release();
 }
 self.onmessage=async({data:{image:data,deep}})=>{
   thorough=deep;
- try{
-  if(navigator.gpu && await navigator.gpu.requestAdapter().catch(()=>null)){
-   try{await scan(data,true);return}catch{}
-  }
-  await scan(data,false);
- }catch(e){postMessage({error:String(e),load:e.message==="load"})}finally{data.close()}
+  let report;
+  try{
+   if(navigator.gpu && await navigator.gpu.requestAdapter().catch(()=>null)){
+    try{report=await scan(data,true)}catch{}
+   }
+   if(!report) report=await scan(data,false);
+  }catch(e){report={error:String(e),load:e.message==="load"}}
+  data.close();
+  postMessage(report);
+  self.close();
 };
+
+postMessage({ready:true});

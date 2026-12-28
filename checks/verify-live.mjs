@@ -51,6 +51,16 @@ try {
         consoleErrors.push(m.text());
     });
     p.on("pageerror", (e) => consoleErrors.push(e.message));
+    // networkidle may already have fired before an export emits its events.
+    // Beacon completion is not observable after a document unload. Give
+    // each export a fresh network quiet interval before leaving its page.
+    let lastEvent = 0;
+    p.on('request', r => {
+      if (new URL(r.url()).pathname === '/api/_site/events') lastEvent = Date.now();
+    });
+    async function drainEvents() {
+      do { await p.waitForTimeout(500); } while (Date.now() - lastEvent < 1200);
+    }
     p.on("requestfailed", (r) => {
       if (r.url().startsWith(base)) failedRequests.push([r.url(), r.failure()]);
     });
@@ -80,10 +90,12 @@ try {
     };
     async function extra(route,file,real=false){
       await p.waitForLoadState('networkidle');
+      await drainEvents();
       await p.goto(new URL('/'+route+'/',base).href);await p.waitForLoadState('networkidle');await p.waitForTimeout(600);await size();
       const handoff = {'blur-license-plate':'Cover a plate by hand','remove-exif-data':'Create a sharing copy'}[route];
       if (handoff) {
         await shot(route);
+        await drainEvents();
         await p.getByRole('main').getByRole('link',{name:handoff,exact:true}).click();
         await p.waitForURL(url => url.pathname === '/');
         // Drive the editor reached by the real handoff, after its client has hydrated.
@@ -98,9 +110,16 @@ try {
         : file;
       const original=await sharp(input).metadata(),start=Date.now();
       if (route === 'remove-exif-data') check('EXIF present in source', Boolean(original.exif?.length));
-      await l('input[type=file]').first().setInputFiles(typeof input === 'string' ? input : {
-        name:'photo-with-exif.jpg', mimeType:'image/jpeg', buffer:input,
+      const bytes = typeof input === 'string' ? await fs.readFile(input) : input;
+      const picker = l('input[type=file]').first();
+      await picker.evaluate(el => el.addEventListener('change', () => {
+        window.selectedBytes = el.files?.[0]?.size;
+      }, {once:true}));
+      await picker.setInputFiles({
+        name:typeof input === 'string' ? path.basename(input) : 'photo-with-exif.jpg',
+        mimeType:`image/${original.format}`, buffer:bytes,
       });
+      check(`${route}: original file selected`, bytes.length>0 && await p.evaluate(()=>window.selectedBytes)===bytes.length);
       const run=l('[data-tool-run]');
       try { await run.waitFor({timeout:120000}); } catch (cause) {
         const status = await l('main').innerText().catch(() => 'Main content unavailable');
@@ -140,6 +159,7 @@ try {
       const [d]=await Promise.all([p.waitForEvent('download'),link.click()]);const b=await fs.readFile(await d.path()),out=await sharp(b).metadata();
       const ok=b.readUInt32BE(0)===0x89504e47&&out.width===original.width&&out.height===original.height&&!out.exif&&(await sharp(b).stats()).channels[0].stdev>5;
       downloads.push({name:route,ok,type:out.format,bytes:b.length});check(route,ok);
+      await drainEvents();
       if(real)realInput.push({tool:route==='remove-exif-data'?'exif':'brush',fixtures:['photo-water-lilies'],ok,finished:true,seconds:(Date.now()-start)/1000,detail:`${out.width}x${out.height} PNG`});
     }
     if(engine==='chromium'&&!realInput.length&&process.env.SHIPSITE_FIXTURES){const src=process.env.SHIPSITE_FIXTURES;const m=JSON.parse(src.trim().startsWith("{")?src:await fs.readFile(src,"utf8"));for(const task of ['blur-part-of-image','remove-exif-data'])await extra(task,path.resolve(m.dir,m.fixtures['photo-water-lilies'].file),true)}
@@ -242,6 +262,7 @@ try {
       await p.waitForLoadState("networkidle");
       await size();
       await shot(route);
+      await drainEvents();
     }
     await l("input[type=email]").fill("test@example.org");
     await l("textarea").fill("QA form delivery check. No reply needed.");
@@ -253,6 +274,7 @@ try {
     );
     check("contact", true);
     await p.waitForLoadState("networkidle");
+    await drainEvents();
     await p.close();
   }
 } catch (e) {
