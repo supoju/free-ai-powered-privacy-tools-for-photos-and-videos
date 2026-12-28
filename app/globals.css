@@ -143,3 +143,12 @@ html .bf-footer { background:#fff2af;color:#172e31;border:0 }
 :is(.bf-refunds,.bf-cookies) > .ss-section:first-child { background: #fff2af; }
 .bf-policy > nav { max-inline-size: 78ch; margin: 1.5rem auto 0; gap: .5rem 1rem; }
 .bf-policy > nav a { display: inline-flex; align-items: center; min-block-size: 32px; text-decoration: underline; text-underline-offset: .2em; }
+/* Mint proof sheet, dark working surface and yellow photo picker */
+html body,html body .ss-header{background:#f4faf7;color:#103934}
+html body .bf-tool-page .studio.ss-tool:has(.ss-drop){background:#00544f;color:white}
+html body .bf-tool-page .studio .ss-drop{background:#00544f;color:white;border:2px dashed #aaddce;text-align:center}
+html body .bf-tool-page .studio .ss-drop:hover{background:#00443f}
+html body .bf-tool-page .studio .ss-drop.drag-over{background:#003932;border:2px solid #ffda55}
+html body .studio .ss-drop .ss-primary{background:#ffda55;color:#103934;border-radius:10px}
+html body .studio .ss-drop .ss-primary:hover{background:#ffc438}
+html body .studio .ss-drop .ss-primary:active{background:#eca720;transform:translateY(2px)}
