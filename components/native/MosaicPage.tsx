@@ -5,14 +5,15 @@ import { HeroTool, Section, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Editor from "./Editor";
-import pixelate from "@/content/pixelate-face.json";
-export default function MosaicPage({
+import { loadPageContent } from "@/lib/content-loader";
+export default async function MosaicPage({
   content: c,
   config,
   route,
 }: NativeRouteProps) {
   const u = uiStringsFor(config.language);
   const availabilityOnly = route.path === "/pixelate-face/";
+  const reflection = availabilityOnly ? undefined : (await loadPageContent("pixelate-face")).sections.find(item => item.id === "reflection");
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -31,11 +32,10 @@ export default function MosaicPage({
         {c.sections.map((s) => {
           const section = <ToolSection key={s.id} s={s} c={c} mode="mosaic" u={u}/>;
           // The legacy pixelate URL redirects here with its fragment intact.
-          if (availabilityOnly || s.id !== "single-photo-option") return section;
-          const context = pixelate.sections.find(item => item.id === "context");
+          if (availabilityOnly || s.id !== "guest") return section;
           return <Fragment key={s.id}>
             <div id="alternative">{section}</div>
-            {context && <ToolSection s={context} c={c} mode="mosaic" u={u}/>}
+            {reflection && <ToolSection s={reflection} c={c} mode="mosaic" u={u}/>}
           </Fragment>;
         })}
       </main>

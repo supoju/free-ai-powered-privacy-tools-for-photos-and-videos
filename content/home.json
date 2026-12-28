@@ -14,12 +14,40 @@
     {
       "id": "editor",
       "title": "Start with one photo",
-      "body": "Choose a JPEG, PNG or WebP from your device. The editor looks for faces in your browser and suggests covers. Check each suggestion against the people you want to protect. Add a cover by hand if someone is missing, then open the PNG for review. Your original stays unchanged."
+      "body": "Choose a JPEG, PNG or WebP from your device. The editor looks for faces in your browser and suggests covers. Check each suggestion against the people you want to protect. Add a cover by hand if someone is missing, then open the PNG for review. Your original stays unchanged.",
+      "steps": [
+        {
+          "title": "Pick the right frame",
+          "body": "If you took several shots in a row, look at the people behind your subject before picking the one to edit. A small change in camera angle can put a passerby behind a pillar or bring a whole family into view."
+        },
+        {
+          "title": "Check the file type",
+          "body": "On an iPhone or Android phone, look at the picture’s details if you can’t open it. For a file marked HEIC, export a JPEG copy from a photo app that supports conversion. Changing the letters at the end of the filename won’t convert the image."
+        },
+        {
+          "title": "Match suggestions to people",
+          "body": "Blur Face suggests possible faces in your picture. Compare each suggestion with the person underneath it and decide who needs coverage. If a pattern in the background gets marked, you can leave that part of the scene clear."
+        }
+      ]
     },
     {
       "id": "example",
       "title": "Keep one graduate visible",
-      "body": "Try the graduation sample. Imagine the graduate in the middle has agreed to appear in a newsletter and the other two haven’t. Remove the middle cover and check both sides of the picture. If you picked the wrong person, restore the cover before you export."
+      "body": "Try the graduation sample. Imagine the graduate in the middle has agreed to appear in a newsletter and the other two haven’t. Remove the middle cover and check both sides of the picture. If you picked the wrong person, restore the cover before you export.",
+      "steps": [
+        {
+          "title": "Find the middle face",
+          "body": "Imagine you want a portrait of the graduate in the center but like the way the group frames the shot. Use left and right as you see them on screen, even if the picture looks like a mirrored selfie."
+        },
+        {
+          "title": "Correct a stray tap",
+          "body": "Picked the wrong person? If the graduate on the left is now visible, tap that same face again. Pause when all three faces are covered. Going straight to the center would leave two people visible."
+        },
+        {
+          "title": "Reveal your subject",
+          "body": "Now tap the graduate in the middle. Look across the line of caps from one side to the other. You should see the center graduate’s expression between two blurred faces, with the gowns and the rest of the scene still in view."
+        }
+      ]
     },
     {
       "id": "audience",
@@ -47,7 +75,25 @@
     {
       "id": "missed",
       "title": "Find faces between rows",
-      "body": "Scan the back row from left to right. Come back along the next row in the other direction. Pause at each gap between shoulders: a partly hidden profile may not have a suggested cover. Include the hairline and chin when placing a cover by hand. For a crowded picture, follow the [group photo checklist](/guides/check-group-photos/)."
+      "body": "Scan the back row from left to right. Come back along the next row in the other direction. Pause at each gap between shoulders: a partly hidden profile may not have a suggested cover. Include the hairline and chin when placing a cover by hand. For a crowded picture, follow the [group photo checklist](/guides/check-group-photos/).",
+      "steps": [
+        {
+          "title": "Trace the back row",
+          "body": "Start at the highest head on the left and work across to the right. Look into the gaps between shoulders. Someone standing a step behind the group may have only their eyes and the top of their nose in view."
+        },
+        {
+          "title": "Work back along the front",
+          "body": "Follow the next row in the opposite direction. Include anyone seated below the standing group, especially children looking down at something in their hands. Finish at the bottom edge where a face might enter the picture from below the camera."
+        },
+        {
+          "title": "Draw over a missed face",
+          "body": "For a manual correction, draw a cover over the visible features. On a side profile, allow room for the tip of the nose and the line of the chin. A narrow area centered on the eye can leave most of the profile exposed."
+        },
+        {
+          "title": "Look for a second appearance",
+          "body": "Trace reflective surfaces separately. In a salon picture, for example, a customer facing away from the camera may be looking directly into the wall mirror. Treat the reflection as a separate face in the picture."
+        }
+      ]
     },
     {
       "id": "limits",
@@ -75,7 +121,21 @@
     {
       "id": "save",
       "title": "Check the saved copy",
-      "body": "Open the full-size PNG before sending it. It has no watermark or source location metadata. Street signs and house numbers are still part of the picture, so check the background too. Save finished copies in a separate folder and attach the PNG from there, not the original from your camera roll. If a shared copy looks different, [check which file the recipient sees](/guides/blurred-face/)."
+      "body": "Open the full-size PNG before sending it. It has no watermark or source location metadata. Street signs and house numbers are still part of the picture, so check the background too. Save finished copies in a separate folder and attach the PNG from there, not the original from your camera roll. If a shared copy looks different, [check which file the recipient sees](/guides/blurred-face/).",
+      "steps": [
+        {
+          "title": "Open the download separately",
+          "body": "Find the new file in your browser’s downloads and open it in a photo viewer. If you started from a small screenshot, compare its dimensions with the download. Full size refers to the file you supplied, not the camera image behind the screenshot."
+        },
+        {
+          "title": "Inspect the actual pixels",
+          "body": "View the saved file at full size. Move across the picture in overlapping sections so a person at the boundary doesn’t slip between views. For each person, compare what you can see with the decision you made for that audience."
+        },
+        {
+          "title": "Set the finished file apart",
+          "body": "Give the checked version a distinctive name such as ceremony-public.png and put it in a folder reserved for pictures ready to send. Keep rejected edits out of that folder so similar thumbnails don’t become a guessing game."
+        }
+      ]
     },
     {
       "id": "sets",
