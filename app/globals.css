@@ -152,3 +152,14 @@ html body .bf-tool-page .studio .ss-drop.drag-over{background:#003932;border:2px
 html body .studio .ss-drop .ss-primary{background:#ffda55;color:#103934;border-radius:10px}
 html body .studio .ss-drop .ss-primary:hover{background:#ffc438}
 html body .studio .ss-drop .ss-primary:active{background:#eca720;transform:translateY(2px)}
+/* Give the reading pages the editor’s palette, keeping photographs unfiltered. */
+html body .ss-header .brand { color:#00544f; font-weight:800; letter-spacing:-.035em }
+html body .ss-header nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.42em;text-decoration-color:#007668}
+html body .ss-footer,html body .bf-tool-answer,html body .bf-policy > .ss-section:first-child,html body .bf-adjacent-intro:not(.bf-baby-face-intro){background:#dcefe8;color:#103934}
+html body .ss-footer a{color:#00544f}
+html body .ss-footer a:hover{color:#002d27;text-decoration:underline}
+html body .bf-sample figure img{border-radius:12px}
+html body .bf-sample figcaption{font-weight:650;color:#103934}
+html body :is(.bf-editorial,.bf-policy,.bf-contact,.bf-tool-page) :is(h1,h2,h3){text-wrap:balance;letter-spacing:-.032em}
+html body :is(.bf-editorial,.bf-policy,.bf-contact,.bf-tool-page) p{text-wrap:pretty}
+html body [data-billing] strong{font-variant-numeric:tabular-nums}

@@ -3,7 +3,12 @@
   "description": "Save a PNG without the original photo’s location metadata. Find out what to check if you also need to remove camera or date fields.",
   "h1": "Remove EXIF Data: Check Your Export",
   "heroText": "Blur Face exports a PNG without the source photo’s location metadata. If you need every EXIF field removed, check the other fields separately before sharing.",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Create a sharing copy",
+      "href": "/#tool"
+    }
+  ],
   "sections": [
     {
       "id": "copy",
@@ -28,7 +33,7 @@
     {
       "id": "start",
       "title": "Save a separate PNG",
-      "body": "[Open a photo to export](#tool)"
+      "body": "[Open a photo to export](/#tool)"
     }
   ],
   "schema": {

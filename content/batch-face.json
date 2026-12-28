@@ -7,33 +7,33 @@
   "sections": [
     {
       "id": "review",
-      "title": "Follow people across photos",
-      "body": "Suppose the speaker stands on the left in the first shot and moves to the right in the next. Review the suggested faces in each shot so you keep the speaker visible rather than the person in the same spot.",
+      "title": "Follow the speaker, not the spot",
+      "body": "In a sequence of awards photos, the speaker may move from the lectern to the other side of the stage. Check the suggested faces in each frame before approving it. Leave the speaker visible and cover the people who stepped into the previous position.",
       "items": [
         {
-          "title": "A missed face",
-          "body": "If someone turns sideways and the editor misses them, make a manual correction by covering the exposed profile."
+          "title": "Side profiles",
+          "body": "Look along the edges of the group. Draw a cover over any profile the detector skipped, including the visible eye and cheek."
         },
         {
-          "title": "An overlapping cover",
-          "body": "When two people lean together, adjust the cover to hide the bystander’s entire face. If that also hides the speaker, choose another shot."
+          "title": "Overlapping faces",
+          "body": "Check where two people lean together. If you can’t cover the bystander without hiding the speaker, leave that photo out of the set."
         }
       ]
     },
     {
       "id": "archive",
-      "title": "Inspect the ZIP",
-      "body": "The ZIP contains the reviewed photos as full-size PNGs without watermarks or source location metadata. Extract them into a separate folder and open each one at full size to check the result before distributing the set."
+      "title": "Check the files in the ZIP",
+      "body": "Extract the archive into an empty folder so originals can’t get mixed in. Open each reviewed PNG at full size. The files have no watermark or source location metadata, but a street sign in the background can still give away a location."
     },
     {
       "id": "size",
-      "title": "Choose a batch size",
-      "body": "Pro allows 50 photos per batch and Studio allows 200. [Compare plan pricing](/pricing/) for recurring work or use the [free photo face editor](/) for one picture."
+      "title": "How many photos fit?",
+      "body": "Pro takes up to 50 photos per batch and Studio takes up to 200. [Compare plan pricing](/pricing/) for regular shoots. For a single photo, use the [free photo face editor](/)."
     },
     {
       "id": "start",
       "title": "Ready to review?",
-      "body": "[Start reviewing your photos](#editor)"
+      "body": "[Choose photos for a batch](#editor)"
     }
   ],
   "schema": {

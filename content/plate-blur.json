@@ -3,7 +3,12 @@
   "description": "Cover an angled plate manually, keep the bumper visible and check for reflected numbers before posting a car listing.",
   "h1": "Blur a License Plate",
   "heroText": "Open a car photo on your device for free and cover the plate by hand. Face detection doesn’t tell you where the plate is.",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Cover a plate by hand",
+      "href": "/#tool"
+    }
+  ],
   "sections": [
     {
       "id": "angle",
@@ -27,7 +32,7 @@
     {
       "id": "start",
       "title": "Hide the plate number",
-      "body": "[Choose a car photo](#tool)"
+      "body": "[Choose a car photo](/#tool)"
     }
   ],
   "schema": {

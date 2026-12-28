@@ -1,5 +1,5 @@
 import type { NativeRouteProps } from "./registry";
-import { Section, Faq, inline } from "../Layout";
+import { Section, Points, Faq, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 
 export default function PlatesPage({ content: c, config, route }: NativeRouteProps) {
@@ -14,6 +14,7 @@ export default function PlatesPage({ content: c, config, route }: NativeRoutePro
           {c.sections.map(s => (
             <Section key={s.id} id={s.id} title={s.title} className="bf-reading-section bf-adjacent-section">
               <p>{inline(s.body)}</p>
+              {s.steps?.length ? <Points ordered items={s.steps.map(step => ({ title: step.title, text: inline(step.body) }))} /> : null}
             </Section>
           ))}
         </div>
