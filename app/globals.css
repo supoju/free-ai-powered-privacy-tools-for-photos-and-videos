@@ -127,7 +127,6 @@ html .bf-footer { background:#fff2af;color:#172e31;border:0 }
 .bf-editorial-intro h1 { text-wrap: balance; }
 .bf-editorial-intro .ss-lead, .bf-editorial p, .bf-contact p { text-wrap: pretty; }
 .bf-editorial .ss-band, .bf-contact .ss-band { background: #fff2af; }
-.bf-contact-desk .ss-body[data-aside] { align-items: start; }
 .bf-contact-form { background: #fff; border-radius: 12px; padding: clamp(1rem, 3vw, 2rem); }
 .bf-text-action { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
 :is(.bf-editorial, .bf-contact) .ss-points.bf-linear-points { grid-template-columns: minmax(0,1fr); }
