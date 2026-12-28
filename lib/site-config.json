@@ -553,6 +553,17 @@
       "copyContractRef": "copy:dff9d8d5e8046341bce43120735018bf9fcc9dfe0a295e19c2cd46d5fb749bd5",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/guides/blurred-face/",
+      "contentKey": "guides-blurred-face",
+      "role": "guide",
+      "title": "Why a Blurred Face Looks Clear in a Shared Photo",
+      "description": "Find out whether a face was left clear in your saved photo, you attached the wrong copy, or you shared a link to the original. See how to fix it.",
+      "index": true,
+      "navLabel": "Check which photo you shared",
+      "lastModified": "2026-12-28",
+      "canonical": "/guides/blurred-face/"
     }
   ],
   "nav": [
@@ -1164,6 +1175,10 @@
         {
           "label": "Check Photo Location",
           "href": "/guides/check-photo-location/"
+        },
+        {
+          "label": "Check which photo you shared",
+          "href": "/guides/blurred-face/"
         }
       ]
     },
