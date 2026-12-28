@@ -1,23 +1,35 @@
 {
-  "title": "Pixelate a Face | Blur Face",
-  "description": "Pixelate faces in a photo on your device, adjust the block size, and review the exported PNG before sharing.",
-  "h1": "Pixelate a Face",
-  "heroText": "Add a photo, check which faces the editor found, and adjust the pixel blocks before exporting a PNG.",
+  "title": "Pixelate a Face in an Interview Photo? | Blur Face",
+  "description": "See how to cover a guest in profile while keeping the interviewer visible, and when you need a dedicated mosaic effect.",
+  "h1": "Pixelate a Face in an Interview Photo?",
+  "heroText": "If you need square pixels, use a photo editor with a mosaic effect. For a privacy cover, open a JPEG, PNG or WebP photo here for free on your device.",
   "ctas": [],
   "sections": [
     {
-      "id": "single-photo-option",
-      "title": "Cover a face instead",
-      "body": "If you only need to hide the face and do not need a mosaic, use the [free photo editor](/)."
+      "id": "guest",
+      "title": "Keep the interviewer visible",
+      "body": "In a side-by-side interview, the guest may be facing away from the camera. Review the suggested faces and add a manual cover if the editor misses the guest.",
+      "steps": [
+        {
+          "title": "Follow the profile",
+          "body": "Include the tip of the nose and the chin, especially if the guest is leaning toward a microphone."
+        },
+        {
+          "title": "Inspect the saved PNG",
+          "body": "Look for a visible eye at the edge of the cover. If the microphone carries the guest’s name, [cover that area too](/blur-part-of-image/)."
+        }
+      ]
     },
     {
-      "id": "ownership",
-      "title": "Who runs this site",
-      "body": "This is an independent site run by its owner."
+      "id": "start",
+      "title": "Cover the guest’s face",
+      "body": "[Open your interview photo](#tool)"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "SoftwareApplication",
+    "name": "Blur Face",
+    "url": "https://blurface.org/pixel-face-blur/"
   }
 }

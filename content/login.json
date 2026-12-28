@@ -1,11 +1,11 @@
 {
-  "title": "Sign In | Blur Face",
-  "description": "Sign in to manage your subscription, or get help finding the account used for billing.",
-  "h1": "Sign In",
-  "heroText": "Use the account associated with your subscription. This is an independent site run by its owner.",
+  "title": "Blur Face: Sign In",
+  "description": "Sign in to access your Blur Face subscription for batch photo editing, or go straight to the free single-photo editor.",
+  "h1": "Sign In to Blur Face",
+  "heroText": "Use the account linked to your subscription to continue to [Batch Face Blur](/batch-face-blur/).",
   "ctas": [
     {
-      "label": "Continue with Google",
+      "label": "Sign in with Google",
       "href": "/login/",
       "primary": true,
       "action": "google_login"
@@ -13,14 +13,14 @@
   ],
   "sections": [
     {
-      "id": "account-help",
-      "title": "Find your subscription",
-      "body": "Use the Google account that received your subscription receipt. If your plan still doesn’t appear, [contact support](/contact/) with the receipt reference. Do not include your password."
+      "id": "single",
+      "title": "Editing one photo?",
+      "body": "Go straight to the [free photo face editor](/) to cover faces in a single picture."
     },
     {
-      "id": "billing-help",
-      "title": "Manage a renewal",
-      "body": "See the [refund and cancellation policy](/refund/) before your next charge. No account is needed to edit a single image in the [free photo editor](/)."
+      "id": "access",
+      "title": "Plan missing after sign-in?",
+      "body": "Compare the signed-in address with the one on your receipt before paying again. If they match, [contact support](/contact/) with the plan name and the message you see."
     }
   ],
   "schema": {

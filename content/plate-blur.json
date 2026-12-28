@@ -1,36 +1,39 @@
 {
-  "title": "Blur a License Plate in a Photo | Blur Face",
-  "description": "Learn how to cover a license plate in a photo and check for readable characters before you post it.",
-  "h1": "Blur a License Plate in a Photo",
-  "heroText": "For a listing or street photo, you can cover a plate by hand in the photo editor. There is no dedicated plate detector or four-corner plate adjustment.",
-  "ctas": [
-    {
-      "label": "Cover a plate by hand",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Blur a License Plate in a Car Photo | Blur Face",
+  "description": "Cover an angled plate manually, keep the bumper visible and check for reflected numbers before posting a car listing.",
+  "h1": "Blur a License Plate",
+  "heroText": "Open a car photo on your device for free and cover the plate by hand. Face detection doesn’t tell you where the plate is.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cover",
-      "title": "Cover every corner",
-      "body": "Open the listing or street photo and drag a manual cover over the plate. For a plate shot at an angle, extend the cover past the far corners too. Check the gaps around the plate frame before exporting."
+      "id": "angle",
+      "title": "Work from the corners",
+      "body": "In a three-quarter view of a parked car, one end of the plate can sit much higher in the picture than the other.",
+      "steps": [
+        {
+          "title": "Allow for the slope",
+          "body": "Extend the cover from the highest corner to the lowest, with room beyond the first and last characters."
+        },
+        {
+          "title": "Check the listing photo",
+          "body": "Zoom in on the exported PNG. If the cover hides a bumper scratch a buyer should see, photograph the scratch separately."
+        },
+        {
+          "title": "Look across the street",
+          "body": "Check shop windows for a reversed plate number and [cover any reflected text](/blur-part-of-image/)."
+        }
+      ]
     },
     {
-      "id": "review",
-      "title": "Read the saved PNG",
-      "body": "Open the downloaded PNG and zoom in along the edges of the cover. If any character is still readable, return to the editor, enlarge the cover and export again. Check the replacement before posting; a small thumbnail can hide a gap that appears at full size."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Should I check reflections too?",
-      "answer": "Yes. A mirror, window or glossy panel can show the same plate elsewhere in the frame. Cover that view separately if it’s readable."
+      "id": "start",
+      "title": "Hide the plate number",
+      "body": "[Choose a car photo](#tool)"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "SoftwareApplication",
+    "name": "Blur Face",
     "url": "https://blurface.org/blur-license-plate/"
   }
 }

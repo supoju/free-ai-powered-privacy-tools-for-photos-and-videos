@@ -1,46 +1,40 @@
 {
   "title": "Remove EXIF Data: Check Your Export | Blur Face",
-  "description": "Find out what to verify when you remove EXIF data before sharing a photo.",
-  "h1": "Remove EXIF Data From a Photo",
-  "heroText": "Need to remove EXIF data? To share a copy without the source location data, use the photo editor’s PNG export. This page does not offer standalone metadata removal or inspection.",
-  "ctas": [
-    {
-      "label": "Create a sharing copy",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "description": "Save a PNG without the original photo’s location metadata. Find out what to check if you also need to remove camera or date fields.",
+  "h1": "Remove EXIF Data: Check Your Export",
+  "heroText": "Blur Face exports a PNG without the source photo’s location metadata. If you need every EXIF field removed, check the other fields separately before sharing.",
+  "ctas": [],
   "sections": [
     {
-      "id": "scope",
-      "title": "Choose the right file",
-      "body": "Use the editor’s PNG when a recipient only needs a shareable image. If a submission requires JPEG or the removal of specific camera fields, use a workflow that meets those requirements and inspect its output before sending."
-    },
-    {
-      "id": "verify",
-      "title": "Check both files",
-      "body": "Use a metadata viewer you trust. Inspect the downloaded PNG rather than the editor preview.",
+      "id": "copy",
+      "title": "Make a separate copy",
+      "body": "Open a JPEG, PNG or WebP on your device for free and decide which faces to keep visible.",
       "steps": [
         {
-          "title": "Check the original",
-          "body": "Open a photo that shows GPS coordinates or a location map in your viewer. Save the PNG under a different name so you won’t accidentally send the original."
+          "title": "Save the export",
+          "body": "Give the full-size copy a distinct name, such as garden-public.png, so you can tell it apart from the camera original."
         },
         {
-          "title": "Check the PNG",
-          "body": "Open it in the same viewer. The GPS fields that appeared in the original should not appear in this copy. If the viewer cannot display details for PNG files, follow the [photo location checklist](/guides/check-photo-location/) before sharing."
+          "title": "Check your requirements",
+          "body": "Use a metadata reader that supports PNG to inspect camera details and capture time. If a field you must remove remains, use a dedicated metadata cleaner."
         }
       ]
-    }
-  ],
-  "faq": [
+    },
     {
-      "question": "Does a new export change a photo I already sent?",
-      "answer": "No. Exporting creates a separate file. It does not change a photo already attached to a message or saved by someone else."
+      "id": "location",
+      "title": "What about street signs?",
+      "body": "A place name printed on a sign is part of the picture. [Cover the sign manually](/blur-part-of-image/) or [check the photo for location clues](/guides/check-photo-location/)."
+    },
+    {
+      "id": "start",
+      "title": "Save a separate PNG",
+      "body": "[Open a photo to export](#tool)"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "SoftwareApplication",
+    "name": "Blur Face",
     "url": "https://blurface.org/remove-exif-data/"
   }
 }

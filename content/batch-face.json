@@ -1,48 +1,46 @@
 {
-  "title": "Batch Face Blur | Blur Face",
-  "description": "Batch face blur for event photos: review each photo separately and package the finished PNGs in one ZIP with a subscription.",
+  "title": "Blur Face: Batch Face Blur for Photo Sets",
+  "description": "Review faces in multiple JPEG, PNG or WebP photos on your device and download the edited PNGs together in a ZIP with a Blur Face subscription.",
   "h1": "Batch Face Blur",
-  "heroText": "Batch face blur is for event sets that need a separate privacy decision for each frame. This page is in preview; batch ZIP export requires an active subscription.",
+  "heroText": "Subscribers can open multiple JPEG, PNG or WebP photos on their device and choose who stays visible in each picture.",
   "ctas": [],
   "sections": [
     {
-      "id": "workflow",
-      "title": "Review an event set",
-      "body": "The subscription workflow uses local processing for JPEG, PNG or WebP photos. At a school awards night, for example, a presenter may stay visible while children in the background need covers.",
-      "steps": [
+      "id": "review",
+      "title": "Follow people across photos",
+      "body": "Suppose the speaker stands on the left in the first shot and moves to the right in the next. Review the suggested faces in each shot so you keep the speaker visible rather than the person in the same spot.",
+      "items": [
         {
-          "title": "Group the delivery",
-          "body": "Separate the files destined for a public recap from photos you intend to send privately. The audience determines which faces you need to cover."
+          "title": "A missed face",
+          "body": "If someone turns sideways and the editor misses them, make a manual correction by covering the exposed profile."
         },
         {
-          "title": "Review each frame",
-          "body": "Check the face candidates for that photo. Keep the people you intend to show visible and use manual masks for anyone the editor misses."
-        },
-        {
-          "title": "Save the set",
-          "body": "Batch export packages the reviewed full-size PNGs in a ZIP, with no watermark and without source location metadata."
+          "title": "An overlapping cover",
+          "body": "When two people lean together, adjust the cover to hide the bystander’s entire face. If that also hides the speaker, choose another shot."
         }
       ]
     },
     {
-      "id": "delivery",
-      "title": "Check the delivered copies",
-      "body": "Open the ZIP before sending it and check the exported frames, not the originals. If you only need to deliver one image, use the [free photo editor](/)."
+      "id": "archive",
+      "title": "Inspect the ZIP",
+      "body": "The ZIP contains the reviewed photos as full-size PNGs without watermarks or source location metadata. Extract them into a separate folder and open each one at full size to check the result before distributing the set."
     },
     {
-      "id": "entitlements",
-      "title": "Plan limits",
-      "body": "See [subscription pricing and batch limits](/pricing/) to compare plans. This is an independent site run by its owner."
-    }
-  ],
-  "faq": [
+      "id": "size",
+      "title": "Choose a batch size",
+      "body": "Pro allows 50 photos per batch and Studio allows 200. [Compare plan pricing](/pricing/) for recurring work or use the [free photo face editor](/) for one picture."
+    },
     {
-      "question": "Should I review near-duplicate event photos?",
-      "answer": "Yes. A guest who is behind a speaker in one frame may be visible in the next. Review each image you send, even when the photos were taken seconds apart."
+      "id": "start",
+      "title": "Ready to review?",
+      "body": "[Start reviewing your photos](#editor)"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "SoftwareApplication",
+    "name": "Blur Face",
+    "applicationCategory": "PhotographyApplication",
+    "operatingSystem": "Web"
   }
 }

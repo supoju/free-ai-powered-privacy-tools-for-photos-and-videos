@@ -1,37 +1,23 @@
 {
   "title": "Blur Face: Where to Find the Refund Policy",
-  "description": "Find the official Blur Face policy for refund requests and subscription cancellation.",
-  "h1": "Refunds and cancellation",
-  "heroText": "Read the [refund and cancellation policy](/refund/) for subscription payments.",
+  "description": "Follow the current Blur Face refund policy link and match a payment to the right subscription period.",
+  "h1": "Refunds: Find the Current Policy",
+  "heroText": "If you followed an older bookmark, use [Refunds and Cancellation](/refund/) for the current request instructions.",
   "ctas": [],
   "sections": [
     {
-      "id": "renewal",
-      "title": "Unexpected renewal",
-      "body": "Look for the subscription receipt first so you can identify the billing period and the account used for the purchase."
+      "id": "period",
+      "title": "Match the billing period",
+      "body": "Look for monthly or yearly billing on your receipt. Compare the total with the corresponding period on the [pricing page](/pricing/), rather than comparing an annual payment with a monthly rate."
     },
     {
-      "id": "billing-help",
-      "title": "Billing help",
-      "body": "If a payment does not match your receipt, [contact support](/contact/) with the amount shown on your statement."
+      "id": "missing",
+      "title": "Missing a receipt?",
+      "body": "Search the inbox you used at checkout for Blur Face. If you still can’t identify the purchase, [contact support](/contact/) with the wording of the charge as it appears on your statement."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Refunds",
-        "item": "https://blurface.org/refunds/"
-      }
-    ]
+    "@type": "WebPage"
   }
 }

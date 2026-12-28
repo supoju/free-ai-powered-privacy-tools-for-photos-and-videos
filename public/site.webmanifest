@@ -1,11 +1,11 @@
 {
   "name": "Blur Face",
   "short_name": "Blur Face",
-  "description": "Choose which faces stay visible, cover missed faces, and download a watermark-free PNG without location metadata. Your photo stays on your device.",
+  "description": "Use Blur Face free to cover faces in a photo and save a clean copy for sharing.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffda43",
-  "theme_color": "#ffda43",
+  "background_color": "#f4faf7",
+  "theme_color": "#f4faf7",
   "icons": [
     {
       "src": "/favicon.svg",

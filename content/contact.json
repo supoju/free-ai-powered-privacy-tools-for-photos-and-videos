@@ -1,55 +1,28 @@
 {
   "title": "Blur Face: Contact Support",
-  "description": "Use the support form for face covers, PNG export, suggestions, billing or privacy requests.",
-  "h1": "Contact support",
-  "heroText": "Use the form on this page to tell us what you need help with.",
+  "description": "Report an editing problem, suggest a feature or ask about a payment or data request without sending your photo.",
+  "h1": "Contact Blur Face support",
+  "heroText": "Use the form to write to the site owner. Include a reply address, but leave private photos and passwords out of your message.",
   "ctas": [],
   "sections": [
     {
-      "id": "message",
-      "title": "What to include",
-      "body": "Describe the issue without attaching a private photo or sharing a password.",
-      "items": [
-        {
-          "title": "Editing or exporting",
-          "body": "Name your browser, device and file type. Tell us which step in the [photo editor](/) went wrong and include the error text if there is any."
-        },
-        {
-          "title": "Feature suggestions",
-          "body": "Describe the editing task you cannot finish and what you would expect to happen."
-        },
-        {
-          "title": "Payment questions",
-          "body": "Include the charge date and receipt reference, not your card number. See the [refund policy](/refund/) before sending a refund request."
-        },
-        {
-          "title": "Privacy requests",
-          "body": "Tell us which account or support message the request concerns and what you want done with it."
-        }
-      ]
+      "id": "editing",
+      "title": "Photo editing feedback",
+      "body": "For a wrong result, describe the input format, browser, expected cover and what appeared in the download. For a feature request, describe the task you couldn’t finish."
     },
     {
-      "id": "limits",
-      "title": "What we cannot recover",
-      "body": "We cannot restore an original photo from an exported PNG or remove copies someone has posted elsewhere."
+      "id": "account",
+      "title": "Billing and privacy",
+      "body": "For a charge, include the plan, payment date and receipt reference, never your card number. For a [privacy request](/privacy/), identify the account or message and say what you want reviewed or deleted."
+    },
+    {
+      "id": "outside",
+      "title": "Photos posted elsewhere",
+      "body": "Support can’t remove pictures from other services. If an original went out by mistake, [check which photo you shared](/guides/blurred-face/) and contact the service hosting it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Blur Face",
-        "item": "https://blurface.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Contact",
-        "item": "https://blurface.org/contact/"
-      }
-    ]
+    "@type": "ContactPage"
   }
 }

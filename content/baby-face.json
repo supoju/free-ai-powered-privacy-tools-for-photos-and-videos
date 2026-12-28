@@ -1,24 +1,19 @@
 {
-  "title": "AI Baby Face Generator | Blur Face",
-  "description": "Blur Face does not generate baby portraits or predict a child's appearance. Edit an existing photo instead.",
-  "h1": "AI Baby Face Generator",
-  "heroText": "This address does not offer a generator or predict what a child will look like.",
+  "title": "Blur Face: Baby Face Generator Availability",
+  "description": "Blur Face does not generate baby portraits. Find out how to cover a child’s face in an existing family photo before sharing it.",
+  "h1": "Is There a Baby Face Generator?",
+  "heroText": "No. Blur Face edits existing pictures and cannot predict a baby’s appearance from photos of the parents.",
   "ctas": [],
   "sections": [
     {
-      "id": "existing-photos",
-      "title": "Edit a photo you have",
-      "body": "If you want to share a family photo without showing a child's face, use the [free photo face editor](/). You do not need a second portrait for that task."
+      "id": "family",
+      "title": "Protect a family photo",
+      "body": "If you want to share a family picture without showing a child’s face, use the [free photo face editor](/). For a baby partly hidden by a blanket, check the visible profile and add a manual cover if needed."
     },
     {
-      "id": "family-sharing",
-      "title": "Review the whole frame",
-      "body": "Before posting a family photo, check for identifying details on school uniforms, badges and signs. The [group photo privacy checklist](/guides/check-group-photos/) gives you a starting point."
-    },
-    {
-      "id": "ownership",
-      "title": "Who runs this site",
-      "body": "This is an independent site run by its owner."
+      "id": "details",
+      "title": "Check the background",
+      "body": "Look for names on a hospital wristband or a nursery door. If the picture includes other families, use the [group photo checklist](/guides/check-group-photos/) before posting."
     }
   ],
   "schema": {

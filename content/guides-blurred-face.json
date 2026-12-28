@@ -1,113 +1,104 @@
 {
-  "title": "Why a Blurred Face Looks Clear in a Shared Photo",
-  "description": "Find out whether a face was left clear in your saved photo, you attached the wrong copy, or you shared a link to the original. See how to fix it.",
-  "h1": "Why a blurred face looks clear in a shared photo: check which copy you sent",
-  "heroText": "Reopen your saved photo and compare it with the actual attachment or the image your shared link opens. If the face is clear in the saved file, fix the coverage in the editor. If it’s covered there but clear in the shared photo, change which copy you share.",
-  "ctas": [
-    {
-      "label": "Open the photo editor",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Why a Blurred Face Looks Clear in a Shared Photo | Blur Face",
+  "description": "Find out why a blurred face looks clear in a shared photo. Compare the saved PNG with the attachment or album your recipient can open.",
+  "h1": "Why a blurred face looks clear in a shared photo: check which photo you shared",
+  "heroText": "To find out why a blurred face looks clear in a shared photo, start with the file on your device. If it looks right there, the recipient may have received an earlier edit or access to the original.",
+  "ctas": [],
   "sections": [
     {
-      "id": "check-the-saved-photo",
-      "title": "Start with the photo you saved",
-      "body": "Imagine you’re preparing a graduation group photo for a public event page. Only the middle graduate has agreed to appear. You want to keep that face clear and cover the graduates immediately to the left and right. Throughout this example, left and right mean as you look at the photo.",
-      "items": [
+      "id": "saved-copy",
+      "title": "Inspect the saved copy",
+      "body": "Imagine a graduation photo with three people. Only the middle face should be clear, but a friend says they can see the graduate on the right.",
+      "steps": [
         {
-          "title": "Open the download outside the editor",
-          "body": "Find the PNG in the folder where your browser saved it. Open it in your device’s photo viewer and switch to full size. If the whole group no longer fits on screen, move across the picture to inspect each face. Leave the viewer open so you can use this file for comparison later."
+          "title": "Find the download",
+          "body": "Open your browser’s download history and locate the PNG from that editing session. Use the entry to find the file in storage. A picture at the top of your camera roll might be the original, especially if you took several shots in quick succession."
         },
         {
-          "title": "Inspect the left, middle and right faces",
-          "body": "Start on the left. Can you still make out the graduate’s features beneath the cap? Move to the middle and check that the coverage hasn’t crossed onto the face you meant to keep clear. Finish on the right. If that graduate is turned toward the middle, look along the edge of the covered area for an exposed eye or profile."
+          "title": "Match the frame",
+          "body": "Look for a detail outside the faces, such as the angle of a tassel or a hand on a shoulder. If that detail differs from the one in the editor, you may be comparing two shots taken seconds apart."
         },
         {
-          "title": "Decide whether the coverage needs work",
-          "body": "A face can be recognizable even when part of it looks blurred. Suppose the left graduate’s face is covered, but on the right only the lower half of the face is obscured. You can still see the graduate’s eyes and the bridge of their nose. That’s a problem with the saved picture itself. Choosing that file again won’t fix it."
+          "title": "Check the edges",
+          "body": "View the image at actual size. Start at the right temple and follow the edge down to the chin. If one eye sits outside the covered area, the problem is already in the export. A small preview can hide that gap."
+        },
+        {
+          "title": "Correct a missed area",
+          "body": "Return to the [free photo editor](/) to cover faces the first pass missed. Add a manual cover over exposed features. Save the correction under a distinct name such as ceremony-reviewed.png and keep it separate from earlier attempts."
         }
       ]
     },
     {
-      "id": "fix-the-coverage",
-      "title": "Make a replacement if either neighbor is recognizable",
-      "body": "Return to the [photo editor](/) if coverage is missing or doesn’t hide enough of a face. In the graduation example, start from the original so you can see where each face ends and how close the graduates are standing.",
-      "items": [
+      "id": "attachment",
+      "title": "Open the sent attachment",
+      "body": "A correct download gives you a reference for checking the message. Use the conversation where your friend saw the problem, including the exact time of the post.",
+      "steps": [
         {
-          "title": "Choose who stays visible",
-          "body": "Select “Choose a photo” and open the group shot. Review the faces the editor finds against the people in the picture. Keep the middle graduate visible and select both neighbors for coverage. If the editor missed the graduate on the right, use “Cover missed faces” to draw over that face manually."
+          "title": "Identify the disputed picture",
+          "body": "Ask your friend which position the photo occupies in the message and which person they can see. A description like “second picture, graduate on the right” is enough. They don’t need to forward a private image to show you what happened."
         },
         {
-          "title": "Check the edges before saving",
-          "body": "Use “Open PNG for review” to see the result. Pay particular attention to the space between the right graduate’s nearer eye and the middle graduate’s cheek. If you can still recognize the right graduate, go back and adjust the area you covered. Check that the adjustment leaves the middle graduate’s features clear."
+          "title": "Compare at equal size",
+          "body": "Open that attachment from the sent message and enlarge it until the heads are the same size as in your reference. Compare where the cover ends relative to the graduate’s ear. A matching filename alone cannot distinguish revisions saved under the same name."
         },
         {
-          "title": "Reopen the replacement",
-          "body": "Choose “Save the reviewed copy” and open the new download in your photo viewer. Repeat the full-size check across all three positions. Once the result matches your choices, close the earlier download so you don’t use it as your reference by mistake."
+          "title": "Check the whole message",
+          "body": "Swipe through adjacent attachments. If one frame shows the original and the next shows your edit, both versions went out. Use the messaging service’s removal option for everyone if available. Deleting your local copy won’t recall someone else’s download."
+        },
+        {
+          "title": "Replace the attachment",
+          "body": "Start a fresh draft and attach the reviewed file from its folder rather than forwarding the previous message. Inspect the draft for extra images before sending. Ask recipients to delete any earlier copies and avoid passing them on."
         }
       ]
     },
     {
-      "id": "compare-the-attachment",
-      "title": "Open the attachment in your draft",
-      "body": "Select the attached photo in the message or post you’re preparing. Open it large enough to see facial features. A thumbnail may show little more than a row of graduation caps, especially if the faces occupy a small part of the frame.",
-      "items": [
+      "id": "shared-link",
+      "title": "Test the shared link",
+      "body": "An album can open on the corrected picture while still letting visitors browse the rest of the shoot. Check what the address grants access to.",
+      "steps": [
         {
-          "title": "Saved copy: covered, clear, covered",
-          "body": "In the reopened file, the graduate on the left has no recognizable facial features. The middle graduate’s smile is visible. On the right, the coverage now extends over the eyes as well as the lower half of the face."
+          "title": "Use the recipient’s view",
+          "body": "Copy the address from the original post into a private browser window where you’re signed out. If it asks for permission, that tells you only what an anonymous visitor sees. For restricted albums, check the access list and ask an invited viewer what opens."
         },
         {
-          "title": "Selected attachment: clear, clear, clear",
-          "body": "Now suppose you open the attachment and can see all three graduates smiling. The middle face looks exactly as expected in both pictures, so checking only the person the post is about would have missed the mistake. The faces on either side tell you the draft contains a different copy."
-        }
-      ]
-    },
-    {
-      "id": "check-the-shared-link",
-      "title": "Follow the link to see what it opens",
-      "body": "If you’re sharing a link, open the address you put in the draft. Go past the link preview and open the graduation photo at its destination. Compare the left graduate, the middle graduate and the right graduate with your saved copy.",
-      "items": [
-        {
-          "title": "If the link opens the original",
-          "body": "Saving an edited photo on your device doesn’t change the picture at an existing web address. Put the checked copy in the service you’re sharing from and replace the old link with one that opens that photo directly."
+          "title": "Look beyond the landing photo",
+          "body": "Try the next image and the parent folder if either is available. Check any download option too. A collection download might include files that don’t appear in the cover preview, including an untouched camera original."
         },
         {
-          "title": "If the link opens an album",
-          "body": "Look at what else a recipient can open from the shared album. The checked photo might be the cover picture while the original sits beside it. Use a link that gives recipients access only to the intended version. Check the replacement link from the recipient’s view if the service offers that option."
-        }
-      ]
-    },
-    {
-      "id": "select-the-checked-copy",
-      "title": "Replace the wrong attachment before sending",
-      "body": "Remove the incorrect attachment from your draft first. Otherwise, adding the right file could leave both pictures in the message.",
-      "items": [
-        {
-          "title": "Make the checked copy easy to pick out",
-          "body": "In your file manager, give the file you just checked a distinctive name such as graduation-middle-clear.png, or put it in a separate folder for photos ready to post. This helps when the original and the download appear next to each other in the photo picker."
-        },
-        {
-          "title": "Inspect the new selection",
-          "body": "Attach the file from its new location or select it by name. Open the newly selected attachment from the draft and compare it with the picture still open in your viewer. If the service won’t let you inspect the selection and you can’t confirm which copy it picked, don’t send it."
-        }
-      ]
-    },
-    {
-      "id": "after-sharing",
-      "title": "If you already shared the wrong photo",
-      "body": "Restrict access to the original or revoke the shared link where possible. If you posted the graduation photo or sent it as an attachment, remove the incorrect post or attachment if the service permits. Check whether the removal applies to everyone or only hides the message from your own view.",
-      "items": [
-        {
-          "title": "Tell recipients which picture to delete",
-          "body": "Identify the photo by the event and the message it came in, without attaching it again. For example: “Please delete the graduation group photo I sent earlier, including any copies you saved. I shared the original by mistake. If you forwarded it, please ask those recipients to delete it too.”"
-        },
-        {
-          "title": "Know what removing access can do",
-          "body": "Revoking a link can prevent further access through that address. It can’t guarantee recall of photos people have already saved or forwarded, even if the original post is no longer visible."
+          "title": "Narrow access",
+          "body": "If the original is reachable, disable the old link where possible. Share a separate folder containing only reviewed exports. Before inviting the group, use the [group photo checklist](/guides/check-group-photos/) to catch identifying details elsewhere in the frame."
         }
       ]
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Why a Blurred Face Looks Clear in a Shared Photo",
+        "author": {
+          "@type": "Organization",
+          "name": "Blur Face"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Blur Face",
+            "item": "https://blurface.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Check which photo you shared",
+            "item": "https://blurface.org/guides/blurred-face/"
+          }
+        ]
+      }
+    ]
+  }
 }

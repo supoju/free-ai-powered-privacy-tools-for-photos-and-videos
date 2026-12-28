@@ -1,55 +1,40 @@
 {
-  "title": "Group Photo Privacy Checklist | Blur Face",
-  "description": "Use a group photo privacy checklist to decide who can appear, inspect the background and review the file before posting.",
-  "h1": "Group Photo Privacy Checklist",
-  "heroText": "Use this group photo privacy checklist before you post an event, club or class picture. Decide whose faces can appear based on who will see the post.",
-  "ctas": [
-    {
-      "label": "Prepare a group photo",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Group Photo Checklist Before You Share | Blur Face",
+  "description": "Review a group photo row by row, match people to sharing permissions and look for names that could identify someone behind a cover.",
+  "h1": "Group Photo Checklist",
+  "heroText": "Start with the audience. Someone who agreed to a class chat photo may not want to appear on a public school page.",
+  "ctas": [],
   "sections": [
     {
-      "id": "checklist",
-      "title": "Review the whole frame",
-      "body": "Start with the people the photo is meant to show, then check what someone could see if they opened it at full size.",
+      "id": "rows",
+      "title": "Count people by row",
+      "body": "For a graduation photo with three students seated and four standing, make a separate tally for each row.",
       "steps": [
         {
-          "title": "Match permission to the audience",
-          "body": "Permission to appear in a private club chat does not imply permission to appear on a public event page. Keep visible the faces of people who agreed to that audience. Cover the rest in the [photo editor](/) or choose a different frame."
+          "title": "Start at the back",
+          "body": "Find all four standing students from left to right. Look between shoulders for visitors who weren’t part of the pose."
         },
         {
-          "title": "Check beyond the front row",
-          "body": "Scan the back row, edges and reflections for faces. At full size, look for name badges and school logos that still identify people after their faces are covered."
-        },
-        {
-          "title": "Read the caption and tags",
-          "body": "Remove names or tags tied to people you covered. If the venue is sensitive, [check the saved file for location clues](/guides/check-photo-location/) before attaching it."
+          "title": "Match the front row",
+          "body": "If the middle face belongs to a student who declined, use the [free photo editor](/) to cover that student. Check both neighbors against your list before moving on."
         }
       ]
     },
     {
-      "id": "multiple-photos",
-      "title": "Review each photo in an album",
-      "body": "If you use subscriber batch export, approve each photo before packaging the ZIP. Someone who is outside the frame in one shot may be visible at the edge of the next."
-    }
-  ],
-  "faq": [
+      "id": "context",
+      "title": "Read the scene",
+      "body": "A certificate can identify a student even when their face is hidden. [Cover the printed name](/blur-part-of-image/) and check the caption for matching tags."
+    },
     {
-      "question": "What if the group photo has already been posted?",
-      "answer": "Replace or remove the post where you control it. If others shared copies of the original, ask them to remove or replace their copies."
+      "id": "decision",
+      "title": "Decide whether to post",
+      "body": "Compare the saved copy with your tally. If you can’t match a person to their permission, leave the photo out until you can ask."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Group Photo Privacy Checklist",
-    "url": "https://blurface.org/guides/check-group-photos/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Blur Face"
-    }
+    "headline": "Group Photo Checklist",
+    "url": "https://blurface.org/guides/check-group-photos/"
   }
 }

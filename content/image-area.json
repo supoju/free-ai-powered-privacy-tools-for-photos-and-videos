@@ -1,33 +1,35 @@
 {
   "title": "Blur Part of an Image | Blur Face",
-  "description": "Want to blur part of an image? Use a manual cover for a selected area if you do not need a soft blur.",
-  "h1": "Blur Part of an Image",
-  "heroText": "If you want to blur part of an image, first decide whether a cover will do. The editor can cover a selected area, but this page does not offer a separate soft-blur tool.",
+  "description": "Cover a shipping label by hand without hiding the damage you need to show. Check the saved photo for readable details.",
+  "h1": "Blur an Image Area",
+  "heroText": "Open one JPEG, PNG or WebP image on your device for free. Use a manual cover to hide a private detail while keeping the rest of the scene in view.",
   "ctas": [],
   "sections": [
     {
-      "id": "manual-area",
-      "title": "Cover a street number",
-      "body": "Say you want to share a porch photo without revealing the house number. In the [free photo editor](/), place a manual cover over the complete number, including any digits near its edge."
+      "id": "parcel",
+      "title": "Show a damaged parcel",
+      "body": "Suppose you need to show a crushed corner in a public review. Keep the tear visible so readers can see where the box split.",
+      "steps": [
+        {
+          "title": "Find the label edges",
+          "body": "Follow the paper around the fold of the box. Include the return address and any tracking barcode in the covered area."
+        },
+        {
+          "title": "Read the saved copy",
+          "body": "Open the PNG at full size and look for digits on a second sticker. If the label overlaps the tear, take another photo from the opposite side."
+        }
+      ]
     },
     {
-      "id": "inspect-copy",
-      "title": "Inspect the saved copy",
-      "body": "Open your saved image and zoom in on the edited area. Check that the cover has not left part of a character visible around its boundary."
-    },
-    {
-      "id": "location-clues",
-      "title": "Check the location separately",
-      "body": "A visible address and embedded location data are different clues. The [photo location guide](/guides/check-photo-location/) shows what to inspect before sharing."
-    },
-    {
-      "id": "ownership",
-      "title": "Who runs this site",
-      "body": "This is an independent site run by its owner."
+      "id": "start",
+      "title": "Cover a private detail",
+      "body": "[Choose an image area to hide](#tool)"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "SoftwareApplication",
+    "name": "Blur Face",
+    "url": "https://blurface.org/blur-part-of-image/"
   }
 }

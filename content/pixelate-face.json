@@ -1,28 +1,39 @@
 {
-  "title": "Pixelate a Face | Blur Face",
-  "description": "Open the face pixelation editor to add a mosaic, or choose the free photo editor for a solid cover.",
-  "h1": "Pixelate a Face",
-  "heroText": "Use the [face pixelation editor](/pixel-face-blur/) to place a mosaic over faces in a photo. A solid cover gives a different result.",
+  "title": "Pixelate a Face in a Mirror Photo? | Blur Face",
+  "description": "Check a mirror selfie for a second view of a bystander. Cover the reflection manually and review the exported photo.",
+  "h1": "Pixelate a Face in a Mirror Photo?",
+  "heroText": "You can cover someone in a mirror selfie for free on your device. If the picture needs a blocky mosaic pattern, choose an editor that offers pixelation.",
   "ctas": [],
   "sections": [
     {
-      "id": "alternative",
-      "title": "When a solid cover works",
-      "body": "If the goal is to hide a face rather than give the photo a mosaic look, use the [free photo editor](/). Open a JPEG, PNG or WebP, adjust the cover until it fully conceals the face, and open the exported PNG to review it before sharing."
+      "id": "reflection",
+      "title": "Find both views",
+      "body": "A shopper behind you might appear beside your shoulder and again in a fitting-room mirror.",
+      "steps": [
+        {
+          "title": "Start with the shopper",
+          "body": "Review the faces the editor finds in your photo. Leave your own face visible if you plan to share it."
+        },
+        {
+          "title": "Trace the mirror frame",
+          "body": "Look inside each panel and add a separate manual cover over any reflected face the editor missed."
+        },
+        {
+          "title": "Check the background",
+          "body": "Open the full-size PNG and inspect the smaller reflection first. For a crowd, use the [group photo checklist](/guides/check-group-photos/)."
+        }
+      ]
     },
     {
-      "id": "context",
-      "title": "Check what the cover leaves visible",
-      "body": "Look at the photo at its intended sharing size. A jacket, name badge or the location in the background may still identify someone even when their face is hidden. If you specifically need visible pixel blocks, a solid cover will not give you that effect."
-    },
-    {
-      "id": "ownership",
-      "title": "Use a photo you can share",
-      "body": "Use a photo you have permission to edit and publish. Keep the original private and share only the copy you have reviewed."
+      "id": "start",
+      "title": "Cover a reflection",
+      "body": "[Open your mirror photo](#tool)"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "SoftwareApplication",
+    "name": "Blur Face",
+    "url": "https://blurface.org/pixelate-face/"
   }
 }

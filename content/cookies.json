@@ -1,25 +1,23 @@
 {
-  "title": "Cookie Policy — Blur Face",
-  "description": "Cookie Policy for Blur Face: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Blur Face. Practices change only after this page is updated.",
+  "title": "Blur Face: Cookies and Browser Storage",
+  "description": "Check which cookies your browser stores for Blur Face and what clearing them can mean for signed-in access.",
+  "h1": "Cookies and Browser Storage",
+  "heroText": "Cookies are small records a browser can use to remember a signed-in session as you move between pages.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "inspect",
+      "title": "Check this site",
+      "body": "Open your browser’s privacy settings and search site data for blurface.org. Removing those records may mean you need to sign in again to use your subscription."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "files",
+      "title": "Photos on your device",
+      "body": "Clearing cookies does not delete PNGs or ZIP files in your downloads folder. For questions about a specific record, read the [privacy policy](/privacy/) or [send its name to support](/contact/) without including its value."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-24"
+    "@type": "WebPage"
   }
 }

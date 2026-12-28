@@ -1,25 +1,23 @@
 {
-  "title": "Refund Policy — Blur Face",
-  "description": "Refund Policy for Blur Face: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Blur Face. Practices change only after this page is updated.",
+  "title": "Blur Face: Refunds and Cancellation",
+  "description": "Find out how to request cancellation or ask Blur Face to review a payment. See what to include and which details to keep private.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "Cancellation concerns future renewals. If you also want a refund for a payment already made, ask for both in your message.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "renewal",
+      "title": "Stop a renewal",
+      "body": "Use the [contact form](/contact/) to request cancellation before your next billing date. Include the account email and plan name, and ask for confirmation of the effective date."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "payment",
+      "title": "Request a refund",
+      "body": "Identify the charge by date, amount and receipt reference. Explain what went wrong, such as two charges for the same billing period, without sending card details or private photos."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-24"
+    "@type": "WebPage"
   }
 }
