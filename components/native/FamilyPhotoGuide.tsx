@@ -6,6 +6,11 @@ import { inline } from "./inline";
 
 export default function FamilyPhotoGuide({ content: c, config, route }: NativeRouteProps) {
   const u = uiStringsFor(config.language);
+  const sharedPhoto = "/guides/blurred-face/";
+  const related = config.routes.filter(page =>
+    page.path.startsWith("/guides/") && page.path !== route.path &&
+    (route.path === sharedPhoto || page.path === sharedPhoto)
+  );
   return (
       <>
         <SiteHeader config={config} route={route} />
@@ -18,7 +23,12 @@ export default function FamilyPhotoGuide({ content: c, config, route }: NativeRo
             </Section>
           ))}
           {c.faq?.length ? <Section title={u.bfFaq}><Faq items={c.faq} /></Section> : null}
-          {c.ctas.length ? <Section className="bf-guide-actions">{c.ctas.map(action => <a className="ss-primary" key={action.href} href={action.href}>{action.label}</a>)}</Section> : null}
+          {c.ctas.length || related.length ? (
+            <Section className="bf-guide-actions">
+              {c.ctas.map(action => <a className="ss-primary" key={action.href} href={action.href}>{action.label}</a>)}
+              {related.map(page => <div className="ss-action" key={page.path}><a className="ss-secondary" href={page.path}>{page.navLabel}</a></div>)}
+            </Section>
+          ) : null}
         </main>
         <SiteFooter config={config} />
       </>

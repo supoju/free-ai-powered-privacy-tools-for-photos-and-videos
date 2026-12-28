@@ -43,6 +43,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/guides/check-group-photos/": FamilyPhotoGuide,
   "/guides/check-photo-location/": FamilyPhotoGuide,
+  "/guides/blurred-face/": FamilyPhotoGuide,
   "/login/": LoginPage,
   "/pixel-face-blur/": MosaicPage,
   "/pixelate-face/": MosaicPage,

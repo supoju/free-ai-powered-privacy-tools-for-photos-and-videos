@@ -50,6 +50,7 @@ export function ToolSection({s,c,mode,u}:{s:NativeRouteProps['content']['section
               <p>{inline(s.body)}</p>
               {c.faq?.length && ["questions","faq"].includes(s.id) ? <Faq items={c.faq}/> : null}
               <Points ordered={!!s.steps} items={(s.steps || s.items || []).map(p => ({title:p.title,text:inline(p.body)}))}/>
+              {s.id === "saved-copy" ? <div className="ss-action"><a className="ss-secondary" href="/guides/blurred-face/">Check which photo you shared</a></div> : null}
             </Section>
           )
         )}
