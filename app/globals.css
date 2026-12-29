@@ -93,7 +93,7 @@ html .ss-header,html .ss-footer,html .ss-tool{font-family:'Public Sans Variable'
 a.ss-primary:is(:hover,:focus-visible,:active){color:var(--on-accent,#fff)}
 
 /* The photo editor's yellow work surface frames a quiet, bounded tool. */
-.bf-tool-page > .ss-hero { background: #ffda43; }
+.bf-tool-page:not(.bf-mode-batch) > .ss-hero { background: #ffda43; }
 .bf-tool-page .ss-hero h1 { color: #172e31; text-wrap: balance; }
 .bf-tool-page .studio { background: #fff; color: #172e31; border-color: #526260; }
 .bf-tool-page .studio :is(.ss-dropzone, .ss-drop) { background-color: #fff2af; border-color: #526260; }
@@ -140,7 +140,6 @@ html .bf-footer { background:#fff2af;color:#172e31;border:0 }
 /* Policy reading pages: a narrow document column and a quiet index. */
 :is(.bf-privacy,.bf-terms,.bf-refund,.bf-refunds,.bf-cookies) .ss-section > .ss-container { max-inline-size: 78ch; inline-size: 100%; }
 :is(.bf-privacy,.bf-terms,.bf-refund,.bf-refunds,.bf-cookies) .ss-lead { text-wrap: pretty; }
-:is(.bf-refunds,.bf-cookies) > .ss-section:first-child { background: #fff2af; }
 .bf-policy > nav { max-inline-size: 78ch; margin: 1.5rem auto 0; gap: .5rem 1rem; }
 .bf-policy > nav a { display: inline-flex; align-items: center; min-block-size: 32px; text-decoration: underline; text-underline-offset: .2em; }
 /* Mint proof sheet, dark working surface and yellow photo picker */

@@ -21,6 +21,6 @@ export function PlanFeatures({ plan, features }: {plan: string; features: string
       if (feature.endsWith('photos per batch')) text = `${batch.toLocaleString('en-US')} photos per batch`;
       if (feature.endsWith('photos per month')) text = `${limits.monthly_limit.toLocaleString('en-US')} photos per month`;
     }
-    return <li key={feature}>{text}</li>;
+    return <li key={feature}>{plan !== "free" && (feature.endsWith("per batch") || feature.endsWith("per month") || feature.endsWith("ZIP")) ? <small>{text}</small> : text}</li>;
   })}</ul>;
 }

@@ -9,7 +9,7 @@ export default function LoginPage({ content: c, config, route }: NativeRouteProp
   return <>
     <SiteHeader config={config} route={route} />
     <main id="main" className="bf-login">
-      <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1} band>
+      <Section className="display-intro [&_h1]:text-display" title={c.h1} level={1}>
         <div className="bf-account-panel">
           <p>{inline(c.heroText)}</p>
           <AccountArea labels={{upgrade:uiStringsFor(config.language).bfPricing, signIn: c.ctas[0]?.label}} />
