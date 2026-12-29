@@ -24,7 +24,7 @@
         },
         {
           "title": "Correct a missed area",
-          "body": "Return to the [free photo editor](/) to cover faces the first pass missed. Add a manual cover over exposed features. Save the correction under a distinct name such as ceremony-reviewed.png and keep it separate from earlier attempts."
+          "body": "Return to the [free photo editor](/) to cover faces the first pass missed. Add a manual cover over exposed features. Save the correction under a distinct name such as ceremony-reviewed.png and keep it separate from earlier attempts. Reopen the exported PNG at full size and check both outer faces."
         }
       ]
     },
@@ -39,7 +39,7 @@
         },
         {
           "title": "Compare at equal size",
-          "body": "Open that attachment from the sent message and enlarge it until the heads are the same size as in your reference. Compare where the cover ends relative to the graduate’s ear. A matching filename alone cannot distinguish revisions saved under the same name."
+          "body": "Open that attachment from the sent message and enlarge it until the heads are the same size as in your reference. Compare where the cover ends relative to the graduate’s ear. If only the middle face is clear in the PNG but all three are clear in the attachment, you sent the wrong file. A matching filename alone cannot distinguish revisions saved under the same name."
         },
         {
           "title": "Check the whole message",
@@ -66,7 +66,7 @@
         },
         {
           "title": "Narrow access",
-          "body": "If the original is reachable, disable the old link where possible. Share a separate folder containing only reviewed exports. Before inviting the group, use the [group photo checklist](/guides/check-group-photos/) to catch identifying details elsewhere in the frame."
+          "body": "If the original is reachable, disable the old link where possible. Limiting access cannot recall copies people already saved. Share a separate folder containing only reviewed exports. Before inviting the group, use the [group photo checklist](/guides/check-group-photos/) to catch identifying details elsewhere in the frame. Even with both outer faces covered, a name on a sash or a distinctive outfit can give someone away. Crop or cover those clues before sharing."
         }
       ]
     }

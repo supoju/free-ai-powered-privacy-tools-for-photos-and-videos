@@ -22,8 +22,14 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
     if (!candidate) continue;
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
-      const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(JSON.parse(JSON.stringify(parsed).replace(/\[([^\]]+)\]\((\/[^)]+)\)/g,(link,label,path)=>published(path.split('#')[0])?link:label)));
+      // Match Markdown only inside strings: JSON array brackets are not link labels.
+      const parsed = JSON.parse(raw, (_, value) => {
+        if (typeof value !== "string") return value;
+        return value.replace(/\[([^\[\]]+)\]\((\/[^)]+)\)/g, (link, label, href) =>
+          published(href.split("#")[0]) ? link : label
+        );
+      }) as PageContent;
+      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
     } catch {
       continue;
     }
