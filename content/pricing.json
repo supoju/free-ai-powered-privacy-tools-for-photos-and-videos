@@ -42,7 +42,7 @@
     {
       "id": "plans",
       "title": "Monthly or yearly",
-      "body": "Photos stay on your device during editing.",
+      "body": "Photos stay on your device during editing. Pro and Studio include full-size PNGs in a ZIP.",
       "items": [
         {
           "title": "Free",
@@ -50,19 +50,19 @@
         },
         {
           "title": "Pro",
-          "body": "$10 a month · Save time after an event by downloading all your reviewed photos at once. · 50 photos per batch · 500 photos per month · Full-size PNGs in a ZIP"
+          "body": "$10 a month · Save time after an event by downloading all your reviewed photos at once. · 50 photos per batch · 500 photos per month"
         },
         {
           "title": "Pro (yearly)",
-          "body": "$7 a month · Save time after an event by downloading all your reviewed photos at once. · Save 30% · Billed $84 yearly. · 50 photos per batch · 500 photos per month · Full-size PNGs in a ZIP"
+          "body": "$7 a month · Save 30% · Billed $84 yearly. · 50 photos per batch · 500 photos per month"
         },
         {
           "title": "Studio",
-          "body": "$30 a month · Finish a large gallery in fewer batches so you spend less time sorting downloads. · 200 photos per batch · 2,000 photos per month · Full-size PNGs in a ZIP"
+          "body": "$30 a month · Finish a large gallery in fewer batches so you spend less time sorting downloads. · 200 photos per batch · 2,000 photos per month"
         },
         {
           "title": "Studio (yearly)",
-          "body": "$23 a month · Finish a large gallery in fewer batches so you spend less time sorting downloads. · Save 23.3% · Billed $276 yearly. · 200 photos per batch · 2,000 photos per month · Full-size PNGs in a ZIP"
+          "body": "$23 a month · Save 23.3% · Billed $276 yearly. · 200 photos per batch · 2,000 photos per month"
         }
       ]
     },
