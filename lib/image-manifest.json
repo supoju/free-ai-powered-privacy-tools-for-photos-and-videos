@@ -111,6 +111,38 @@
       }
     ]
   },
+  "/images/profile-before.png": {
+    "width": 240,
+    "height": 180,
+    "variants": [
+      {
+        "src": "/images/derived/profile-before.w240.avif",
+        "width": 240,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/profile-before.w240.webp",
+        "width": 240,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/profile-download.png": {
+    "width": 240,
+    "height": 180,
+    "variants": [
+      {
+        "src": "/images/derived/profile-download.w240.avif",
+        "width": 240,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/profile-download.w240.webp",
+        "width": 240,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/profile-editor.png": {
     "width": 540,
     "height": 722,
@@ -123,6 +155,22 @@
       {
         "src": "/images/derived/profile-editor.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/profile-masked.png": {
+    "width": 240,
+    "height": 180,
+    "variants": [
+      {
+        "src": "/images/derived/profile-masked.w240.avif",
+        "width": 240,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/profile-masked.w240.webp",
+        "width": 240,
         "format": "webp"
       }
     ]
