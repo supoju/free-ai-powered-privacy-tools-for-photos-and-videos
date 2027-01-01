@@ -28,6 +28,7 @@ export default function HomePage({
                 </figure>)}
               </div>
               <small><a href="https://www.pexels.com/photo/three-female-graduates-in-traditional-attire-33568693/">Skylight Views</a>, <a href="https://www.pexels.com/license/">Pexels</a></small>
+            <a href="/new-page/">Compare two blur areas on a side portrait</a>
           </div>}
         </Section>
         {c.sections.map((s) => <ToolSection key={s.id} s={s} c={c} mode={mode} u={u}/>)}

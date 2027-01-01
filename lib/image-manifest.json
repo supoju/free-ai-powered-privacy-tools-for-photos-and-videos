@@ -1,4 +1,68 @@
 {
+  "/images/close-chin.png": {
+    "width": 128,
+    "height": 112,
+    "variants": [
+      {
+        "src": "/images/derived/close-chin.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/close-chin.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/close-hair.png": {
+    "width": 128,
+    "height": 112,
+    "variants": [
+      {
+        "src": "/images/derived/close-hair.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/close-hair.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/close-nose.png": {
+    "width": 128,
+    "height": 112,
+    "variants": [
+      {
+        "src": "/images/derived/close-nose.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/close-nose.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/close-profile.png": {
+    "width": 900,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/derived/close-profile.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/close-profile.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/collage-covered.png": {
     "width": 720,
     "height": 860,
@@ -202,6 +266,70 @@
       },
       {
         "src": "/images/derived/profile.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/wide-chin.png": {
+    "width": 128,
+    "height": 112,
+    "variants": [
+      {
+        "src": "/images/derived/wide-chin.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/wide-chin.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/wide-hair.png": {
+    "width": 128,
+    "height": 112,
+    "variants": [
+      {
+        "src": "/images/derived/wide-hair.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/wide-hair.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/wide-nose.png": {
+    "width": 128,
+    "height": 112,
+    "variants": [
+      {
+        "src": "/images/derived/wide-nose.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/wide-nose.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/wide-profile.png": {
+    "width": 900,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/derived/wide-profile.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/wide-profile.w480.webp",
         "width": 480,
         "format": "webp"
       }

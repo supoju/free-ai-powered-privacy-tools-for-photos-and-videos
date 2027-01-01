@@ -6,7 +6,7 @@ import { useState, useRef, useEffect, type PointerEvent } from "react";
 import { ToolFrame, Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "@/lib/ui-strings";
 import { activeMasks, render, reopen, type Box, type Options } from "./photo";
-export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
+export default function Editor({ u,mode,portrait=false }: { portrait?:boolean; u: UiStrings;mode:string }) {
  const [sizes,showSizes]=useState<number[] | null>(null);
  const [subject,setSubject]=useState("");
  useEffect(()=>{
@@ -342,10 +342,17 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
           </div>
         )}
         {!image && !busy && !queue.length && (
-            <button data-shipsite-sample="" data-sample="" data-example="graduates" onClick={async () => {
+            <button data-shipsite-sample="" data-sample="" data-example={portrait?"profile":"graduates"} onClick={async () => {
               const ticket = invalidate();
               setBusy(u.bfLoad);
               try {
+                if (portrait) {
+                  const response = await fetch('/images/side-30892505.jpg');
+                  if (!response.ok) throw Error();
+                  const file = new File([await response.blob()], 'profile.jpg', {type:'image/jpeg'});
+                  if (ticket === job.current) await load([file], [{x:302/900,y:302/1350,w:122/900,h:184/1350,on:true,score:1}],true,true);
+                  return;
+                }
                 const res = await fetch('/images/graduation.jpg');
                 if (!res.ok) throw Error();
                 const dt = new DataTransfer();
@@ -360,7 +367,7 @@ export default function Editor({ u,mode }: { u: UiStrings;mode:string }) {
                 ] : undefined;
                 if (ticket === job.current) await load(dt.files, cached, true, true);
               } catch { if(ticket === job.current) { setBusy(""); setMessage("Could not load the example. Check your connection and try again."); } }
-            }}>{u.bfExample}</button>
+            }}>{portrait?"Try the side portrait":u.bfExample}</button>
         )}
         {image && (
           <div className="viewport" data-state={state}>

@@ -45,6 +45,16 @@
       "lastModified": "2026-12-28"
     },
     {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "title": "Face Blur Effect: Close vs. Wide Portrait Coverage | Blur Face",
+      "description": "Compare two full-size PNGs of one side portrait. Check the nose, chin and hairline at 100%, then draw your own blur area in the local editor.",
+      "h1": "Which face blur effect suits your photo?",
+      "navLabel": "Portrait blur comparison",
+      "index": true,
+      "lastModified": "2027-01-01"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Blur Face Pricing: Compare Photo Plans",
@@ -1274,6 +1284,10 @@
         {
           "label": "Check which photo you shared",
           "href": "/guides/blurred-face/"
+        },
+        {
+          "label": "Portrait blur comparison",
+          "href": "/new-page/"
         }
       ]
     },
